@@ -50,6 +50,8 @@ We work like a small product team: nothing reaches `main` without a review from 
    `main` is protected, so direct pushes are blocked.
 8. **Deploy** the module on Streamlit Community Cloud (below), then update the table above.
 
+The full rules are in [`CONTRIBUTING.md`](CONTRIBUTING.md).
+
 ### Deploying a module to Streamlit Community Cloud
 
 1. Go to [share.streamlit.io](https://share.streamlit.io) → **Create app** → *Deploy a public app from GitHub*.
@@ -70,6 +72,7 @@ ml-journey/
 │   ├── notebooks/  data/  src/  models/
 ├── docs/README_TEMPLATE.md      # template every module README follows
 ├── .github/                     # CI workflow, PR and issue templates
+├── CONTRIBUTING.md              # working rules: branches, PRs, commits, modules, deploy
 ├── requirements-dev.txt         # dev tools: ruff, jupyterlab
 └── ruff.toml                    # lint config (CI uses it)
 ```
