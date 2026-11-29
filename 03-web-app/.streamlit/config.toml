@@ -1,0 +1,15 @@
+# Fasal Salah theme: India green for buttons and sliders, saffron accents, warm off-white page.
+# Streamlit reads this file because it sits next to app.py, even when the app is started from
+# the repo root (`streamlit run 03-web-app/app.py`, as Streamlit Community Cloud does).
+[theme]
+base = "light"
+primaryColor = "#138808"
+backgroundColor = "#FFFBF5"
+secondaryBackgroundColor = "#FDF0E0"
+textColor = "#2B2B2B"
+borderColor = "#F0D9BD"
+linkColor = "#B85C00"
+orangeColor = "#FF9933"
+orangeTextColor = "#B85C00"
+greenColor = "#138808"
+chartCategoricalColors = ["#FF9933", "#138808", "#000080"]
