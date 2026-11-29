@@ -63,6 +63,11 @@ The final price model misses by US$ 1.49 per bushel on average and explains 96% 
 - **Encoding:** we use `OneHotEncoder` and `DayOfYear` inside a pipeline, where the solution uses `pd.get_dummies` and `Month`.
 - **Color model:** the encoders and the model sit in one pipeline fitted on training rows only, with a stratified split. The solution encodes all rows before splitting. Its scores are 0.92 accuracy, 0.75 white F1 and 0.975 AUC on a different, unstratified split.
 
+### Limitations
+
+- **Package is both a feature and part of the target's conversion.** The per-bushel price is computed from the package size (÷ 1.111 for 1 1/9 bushel, × 2 for half-bushels), and `Package` is also a model input. So part of Package's effect, and of the R² gain when it is added (0.86 → 0.93 for the linear model), comes from that conversion rather than from what buyers actually pay.
+- **The dataset is small and US-only.** There are 1,757 raw rows, of which 415 are used for price and 991 for color, all from USDA reports for US city markets in 2016–2017. The price model only saw late August to mid December. Expect weaker results for other countries, years or seasons, and for rare variety, city and package combinations.
+
 ## How to run locally
 
 Requires Python 3.12.
