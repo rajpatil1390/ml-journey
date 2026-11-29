@@ -50,6 +50,12 @@ def train_price_model(raw) -> dict:
         "numeric": numeric,
         "categorical": categorical,
         "options": dict(zip(categorical, categories, strict=True)),
+        # The model only saw these days of the year, so the app keeps its date picker inside them.
+        "season": (int(pumpkins["DayOfYear"].min()), int(pumpkins["DayOfYear"].max())),
+        # Category combinations that appear in the data; the app flags any other combination.
+        "seen_combinations": sorted(set(pumpkins[categorical].itertuples(index=False, name=None))),
+        # The most frequent combination, used as the app's starting inputs.
+        "default_choices": pumpkins[categorical].value_counts().idxmax(),
         "test_metrics": {key: float(best[key]) for key in ("MAE", "RMSE", "R2", "CV RMSE")},
         "rows": len(pumpkins),
         "sklearn_version": sklearn.__version__,
