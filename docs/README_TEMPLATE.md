@@ -1,7 +1,7 @@
 <!--
   MODULE README TEMPLATE
   ======================
-  Every <module>/README.md follows this file (see CLAUDE.md). Keep the section order.
+  Every <module>/README.md follows this file (see CONTRIBUTING.md). Keep the section order.
 
   1. Replace every {{TOKEN}}:
        {{TITLE}}          project name, e.g. "Pumpkin Price Predictor"
