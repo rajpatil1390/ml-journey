@@ -1,6 +1,6 @@
 """Load and clean the US pumpkin market data used in the 2-Regression lessons."""
 
-from datetime import date
+from datetime import date, timedelta
 from pathlib import Path
 
 import pandas as pd
@@ -68,6 +68,11 @@ def clean_color_data(raw: pd.DataFrame) -> pd.DataFrame:
     pumpkins = raw.loc[:, [*COLOR_FEATURES, "Color"]].dropna()
     pumpkins = pumpkins[pumpkins["Color"].isin(["ORANGE", "WHITE"])]
     return pumpkins.reset_index(drop=True)
+
+
+def day_to_date(day_of_year: int, year: int = 2016) -> date:
+    """Calendar date of a day-of-year number (1 = 1 January); 2016 is the year most reports are from."""
+    return date(year, 1, 1) + timedelta(days=day_of_year - 1)
 
 
 def price_input_frame(sale_date: date, choices: dict[str, str]) -> pd.DataFrame:
