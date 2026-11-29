@@ -5,17 +5,17 @@
 ![Python](https://img.shields.io/badge/Python-3.12-3776AB?logo=python&logoColor=white)
 ![scikit-learn](https://img.shields.io/badge/scikit--learn-1.9-F7931E?logo=scikitlearn&logoColor=white)
 ![Streamlit](https://img.shields.io/badge/Streamlit-1.67-FF4B4B?logo=streamlit&logoColor=white)
-[![Live Demo](https://img.shields.io/badge/Live_Demo-coming_soon-lightgrey?logo=streamlit&logoColor=white)](#live-demo)
+[![Live Demo](https://img.shields.io/badge/Live_Demo-open_app-2ea44f?logo=streamlit&logoColor=white)](https://ml-journey-pumpkin.streamlit.app/)
 
 **Module 02: Regression**, part of [ML Journey](../README.md), our 10-day run through Microsoft's ML-For-Beginners where every module ships as a deployed app.
 
 ## Live Demo
 
-_TODO: add the Streamlit Community Cloud link after the first deploy._
+**[Open the app](https://ml-journey-pumpkin.streamlit.app/)**
 
 <!-- Save a screenshot of the running app as screenshot.png in this folder, then uncomment: -->
 <!-- ![Screenshot of the Pumpkin Price Predictor app](screenshot.png) -->
-_Screenshot: TODO, add after the first deploy._
+_Screenshot placeholder: a screenshot of the live app goes here. Save it as `screenshot.png` in this folder and uncomment the image line above._
 
 ## Problem
 
