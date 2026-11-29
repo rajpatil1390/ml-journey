@@ -1,4 +1,4 @@
-# CLAUDE.md: rules for every Claude Code session in ml-journey
+# Contributing to ml-journey
 
 This repo is a monorepo built by two developers working through Microsoft's
 ML-For-Beginners curriculum in 10 days. Every module becomes a deployed mini-project.
@@ -11,7 +11,8 @@ ML-For-Beginners curriculum in 10 days. Every module becomes a deployed mini-pro
 Module owners: Raj owns 02, 04, 06, 08. Bhavesh owns 03, 05, 07. Modules 01 (intro) and
 09 (real-world) are shared by both. The partner who did not write a change reviews it.
 
-These rules are not optional. If a request conflicts with them, stop and ask the user.
+These rules are not optional and apply to everyone working in this repo, people and AI assistants alike.
+If a task conflicts with them, stop and ask before going ahead.
 
 ## 1. Git and branches
 
@@ -28,7 +29,7 @@ These rules are not optional. If a request conflicts with them, stop and ask the
 
 - **Every change goes through a pull request** into `main`, using `.github/pull_request_template.md`.
 - The **partner reviews**: Raj reviews Bhavesh's PRs and the other way round. Request the partner as reviewer.
-- **Never self-merge.** The author never merges their own PR, and Claude never merges any PR.
+- **Never self-merge.** The author never merges their own PR, and an AI assistant never merges any PR.
   After approval, the reviewer merges (squash merge).
 - Link the module's issue in the PR body (`Closes #<n>`).
 
@@ -46,7 +47,7 @@ Use Conventional Commits, imperative mood, at most 72 characters in the subject:
 
 The scope in parentheses is the module folder. Leave it out for repo-wide changes.
 
-- **Attribution:** Commits must contain no co-author trailers; author must be the human running the session.
+- **Attribution:** Commits and PRs must contain no co-author trailers or 'Generated with' lines; the author must be the person doing the work.
 
 ## 4. Using the reference curriculum
 

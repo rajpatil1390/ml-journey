@@ -50,7 +50,7 @@ We work like a small product team: nothing reaches `main` without a review from 
    `main` is protected, so direct pushes are blocked.
 8. **Deploy** the module on Streamlit Community Cloud (below), then update the table above.
 
-The full rules, which Claude Code sessions in this repo also follow, are in [`CLAUDE.md`](CLAUDE.md).
+The full rules are in [`CONTRIBUTING.md`](CONTRIBUTING.md).
 
 ### Deploying a module to Streamlit Community Cloud
 
@@ -72,7 +72,7 @@ ml-journey/
 │   ├── notebooks/  data/  src/  models/
 ├── docs/README_TEMPLATE.md      # template every module README follows
 ├── .github/                     # CI workflow, PR and issue templates
-├── CLAUDE.md                    # working rules for humans and Claude Code
+├── CONTRIBUTING.md              # working rules: branches, PRs, commits, modules, deploy
 ├── requirements-dev.txt         # dev tools: ruff, jupyterlab
 └── ruff.toml                    # lint config (CI uses it)
 ```
@@ -88,7 +88,6 @@ ml-journey/
 | Apps and hosting | Streamlit, Streamlit Community Cloud |
 | Notebooks | JupyterLab |
 | Quality and CI | Ruff, GitHub Actions, branch protection with required reviews |
-| AI pair programming | Claude Code (rules in `CLAUDE.md`) |
 
 ## Running locally
 

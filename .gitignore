@@ -58,6 +58,3 @@ ENV/
 .DS_Store
 Thumbs.db
 desktop.ini
-
-# ---- Claude Code (personal settings) ----
-.claude/settings.local.json
