@@ -1,6 +1,6 @@
 streamlit==1.67.0
-scikit-learn==1.9.1
+scikit-learn==1.9.1  # must equal the version src/train.py used for models/ (stored in each bundle)
 pandas==3.1.1
-numpy==2.4.6
+numpy==2.4.6  # not imported directly; pinned because the saved models hold numpy arrays
 matplotlib==3.11.2
 joblib==1.6.0
