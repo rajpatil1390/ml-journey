@@ -20,7 +20,7 @@ covering the problem, data, approach and results.
 |---|---|---|---|---|
 | [01-intro](01-intro/) | Introduction to ML: workflow, history, fairness | Raj & Bhavesh (shared) | Coming soon | 📋 Planned |
 | [02-regression](02-regression/) | Regression: pumpkin price prediction | [Raj](https://github.com/rajpatil1390) | [Open app](https://ml-journey-pumpkin.streamlit.app/) | ✅ Live |
-| [03-web-app](03-web-app/) | Web App: UFO sighting country predictor | [Bhavesh](https://github.com/bhaveshvinodpatil20) | Coming soon | 📋 Planned |
+| [03-web-app](03-web-app/) | Web App: Fasal Salah crop recommender for Indian farmers | [Bhavesh](https://github.com/bhaveshvinodpatil20) | Coming soon | 👀 In review |
 | [04-classification](04-classification/) | Classification: cuisine classifier | [Raj](https://github.com/rajpatil1390) | Coming soon | 📋 Planned |
 | [05-clustering](05-clustering/) | Clustering: Nigerian music clusters | [Bhavesh](https://github.com/bhaveshvinodpatil20) | Coming soon | 📋 Planned |
 | [06-nlp](06-nlp/) | NLP: hotel review sentiment | [Raj](https://github.com/rajpatil1390) | Coming soon | 📋 Planned |
