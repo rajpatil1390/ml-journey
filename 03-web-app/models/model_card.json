@@ -1,0 +1,64 @@
+{
+  "model": "Random Forest",
+  "sklearn_version": "1.9.1",
+  "features": [
+    "N",
+    "P",
+    "K",
+    "temperature",
+    "humidity",
+    "ph",
+    "rainfall"
+  ],
+  "classes": [
+    "apple",
+    "banana",
+    "blackgram",
+    "chickpea",
+    "coconut",
+    "coffee",
+    "cotton",
+    "grapes",
+    "jute",
+    "kidneybeans",
+    "lentil",
+    "maize",
+    "mango",
+    "mothbeans",
+    "mungbean",
+    "muskmelon",
+    "orange",
+    "papaya",
+    "pigeonpeas",
+    "pomegranate",
+    "rice",
+    "watermelon"
+  ],
+  "rows": 2200,
+  "cv": [
+    {
+      "Model": "Random Forest",
+      "CV accuracy": 0.9938,
+      "CV accuracy std": 0.0055,
+      "CV macro F1": 0.9937
+    },
+    {
+      "Model": "Logistic Regression",
+      "CV accuracy": 0.9682,
+      "CV accuracy std": 0.0066,
+      "CV macro F1": 0.9678
+    },
+    {
+      "Model": "KNN (k=5)",
+      "CV accuracy": 0.9653,
+      "CV accuracy std": 0.0121,
+      "CV macro F1": 0.965
+    }
+  ],
+  "test": {
+    "rows": 440,
+    "accuracy": 0.9932,
+    "macro_f1": 0.9932
+  },
+  "note": "Test scores come from the model fitted on the training split; the saved model was then refitted on all rows."
+}
