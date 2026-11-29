@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Fasal Salah · Crop Recommender</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌾</text></svg>">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+</head>
+<body>
+  <div class="tricolour" aria-hidden="true"><span></span><span></span><span></span></div>
+
+  <main class="page">
+    <header>
+      <h1>🌾 Fasal Salah <span lang="hi">फ़सल सलाह</span></h1>
+      <p class="tagline">Crop recommender for Indian farmers: enter your soil and weather, get the three best-suited crops.</p>
+    </header>
+
+    <section class="examples" aria-label="Example fields">
+      <span>Try an example:</span>
+      {% for name in examples %}
+        <a href="{{ url_for('home', example=name) }}">{{ name }}</a>
+      {% endfor %}
+    </section>
+
+    <form action="{{ url_for('predict') }}" method="post" class="card">
+      {% if errors %}
+        <ul class="errors" role="alert">
+          {% for error in errors %}<li>{{ error }}</li>{% endfor %}
+        </ul>
+      {% endif %}
+
+      <div class="fields">
+        {% for f in features %}
+          <label>
+            <span class="name">{{ f.label }}{% if f.unit %} ({{ f.unit }}){% endif %}</span>
+            <input type="number" name="{{ f.name }}" value="{{ values[f.name] }}"
+                   min="{{ f.min }}" max="{{ f.max }}" step="{{ f.step }}" required>
+            <span class="hint">{{ '%g' % f.min }} – {{ '%g' % f.max }}</span>
+            <small>{{ f.help }}</small>
+          </label>
+        {% endfor %}
+      </div>
+
+      <button type="submit">Recommend crops</button>
+    </form>
+
+    {% if results %}
+      <section class="card results" aria-live="polite">
+        <h2>Top 3 crops for this field</h2>
+        <ol>
+          {% for crop in results %}
+            <li>
+              <div class="crop">
+                <strong>{{ crop.english }}</strong>
+                <span lang="hi">{{ crop.hindi }}</span>
+                <em>{{ crop.group }} · <span lang="hi">{{ crop.group_hindi }}</span></em>
+              </div>
+              <div class="bar" role="img" aria-label="{{ '%.0f' % (crop.probability * 100) }} percent">
+                <span style="width: {{ '%.1f' % (crop.probability * 100) }}%"></span>
+              </div>
+              <span class="pct">{{ '%.0f' % (crop.probability * 100) }}%</span>
+            </li>
+          {% endfor %}
+        </ol>
+        <p class="note">
+          Probabilities are the share of the {{ card.model | lower }}'s trees that vote for each crop.
+          Test accuracy {{ '%.1f' % (card.test.accuracy * 100) }}% on {{ card.test.rows }} held-out fields.
+        </p>
+      </section>
+    {% endif %}
+
+    <footer>
+      ML Journey · Module 03: Web App (Flask version) · Data: Crop Recommendation Dataset (Kaggle, Apache 2.0).
+      A learning project, not agronomic advice: check with your local Krishi Vigyan Kendra before sowing.
+    </footer>
+  </main>
+</body>
+</html>
