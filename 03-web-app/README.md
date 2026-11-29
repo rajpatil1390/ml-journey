@@ -6,7 +6,7 @@
 ![scikit-learn](https://img.shields.io/badge/scikit--learn-1.9-F7931E?logo=scikitlearn&logoColor=white)
 ![Streamlit](https://img.shields.io/badge/Streamlit-1.67-FF4B4B?logo=streamlit&logoColor=white)
 ![Flask](https://img.shields.io/badge/Flask-3.1-000000?logo=flask&logoColor=white)
-[![Live Demo](https://img.shields.io/badge/Live_Demo-coming_soon-lightgrey?logo=streamlit&logoColor=white)](#live-demo)
+[![Live Demo](https://img.shields.io/badge/Live_Demo-open_app-2ea44f?logo=streamlit&logoColor=white)](https://fasal-salah.streamlit.app/)
 
 **Module 03: Web App**, part of [ML Journey](../README.md), our 10-day run through Microsoft's ML-For-Beginners where every module ships as a deployed app.
 
@@ -17,7 +17,7 @@
 
 ## Live Demo
 
-_TODO: deploy `03-web-app/app.py` to Streamlit Community Cloud and add the link here._
+**[Open the app](https://fasal-salah.streamlit.app/)**
 
 ![Screenshot of the Fasal Salah app recommending rice for a wet kharif field](screenshot.png)
 
