@@ -31,7 +31,7 @@ Which crop should a farmer sow, given the field's soil test (nitrogen, phosphoru
 
 | | India track | Lesson track |
 |---|---|---|
-| **Dataset** | [Crop Recommendation Dataset](https://www.kaggle.com/datasets/atharvaingle/crop-recommendation-dataset/data) (`data/Crop_recommendation.csv`) | UFO sightings (`data/ufos.csv`, 80,332 reports) |
+| **Dataset** | [Crop Recommendation Dataset](https://www.kaggle.com/datasets/atharvaingle/crop-recommendation-dataset/data) (`data/Crop_recommendation.csv`, committed) | UFO sightings ([`ufos.csv`](https://github.com/microsoft/ML-For-Beginners/blob/main/3-Web-App/1-Web-App/data/ufos.csv), 80,332 reports; not committed, see below) |
 | **Origin** | Atharva Ingle on Kaggle, built by augmenting public Indian rainfall, climate and fertiliser data; [Apache License 2.0](https://www.apache.org/licenses/LICENSE-2.0) | [NUFORC](https://nuforc.org), the National UFO Reporting Center |
 | **Provided by** | Kaggle (downloaded, unchanged) | Microsoft [ML-For-Beginners](https://github.com/microsoft/ML-For-Beginners/tree/main/3-Web-App/1-Web-App) (MIT License) |
 | **Size** | 2,200 rows × 8 columns; no missing values or duplicates; 22 crops × 100 rows each | 25,863 rows × 4 columns after cleaning (sightings of 1–60 seconds with a country) |
@@ -39,7 +39,9 @@ Which crop should a farmer sow, given the field's soil test (nitrogen, phosphoru
 
 Inputs of the India track: `N`, `P`, `K` (ratios of nitrogen, phosphorus and potassium content in the soil, as the dataset states; no unit given), `temperature` (°C), `humidity` (relative, %), `ph` (soil pH) and `rainfall` (mm).
 
-**Credit and license:** the crop dataset is © Atharva Ingle, published on Kaggle under the Apache License 2.0, which allows redistribution with attribution and the license, so the unchanged CSV is committed here. `data/ufos.csv` is copied unchanged from `3-Web-App/1-Web-App/data/` in ML-For-Beginners. Dataset and lesson material credited to the [ML-For-Beginners](https://github.com/microsoft/ML-For-Beginners) curriculum by Microsoft.
+**Credit and license:** the crop dataset is the [Crop Recommendation Dataset](https://www.kaggle.com/datasets/atharvaingle/crop-recommendation-dataset/data) by Atharva Ingle, published on Kaggle under the [Apache License 2.0](https://www.apache.org/licenses/LICENSE-2.0). That license allows redistribution with attribution and a copy of or link to the license, so the unchanged CSV is committed in `data/`.
+
+**Where the UFO data comes from:** `ufos.csv` (14 MB) is not committed; `data/ufos.csv` is git-ignored (`03-web-app/.gitignore`). `notebooks/01_ufo_lesson.ipynb` reads it from the read-only ML-For-Beginners clone next to this repo (`../ML-For-Beginners/3-Web-App/1-Web-App/data/ufos.csv`, seen from the repo root) when that exists. Otherwise it downloads the same file from [GitHub](https://raw.githubusercontent.com/microsoft/ML-For-Beginners/main/3-Web-App/1-Web-App/data/ufos.csv), so the notebook also runs without the clone, given an internet connection. Dataset and lesson material credited to the [ML-For-Beginners](https://github.com/microsoft/ML-For-Beginners) curriculum by Microsoft.
 
 ## Approach
 
@@ -111,7 +113,7 @@ python 03-web-app/tests/test_app.py
 python 03-web-app/tests/test_flask_app.py
 ```
 
-To retrain the model, also run `pip install -r requirements-dev.txt`, then run the notebook in `03-web-app/notebooks/` top to bottom with the virtual environment active. It writes the model to `03-web-app/models/`.
+To retrain the model, also run `pip install -r requirements-dev.txt`, then run the notebook in `03-web-app/notebooks/` top to bottom with the virtual environment active. It writes the model to `03-web-app/models/`. The lesson notebook needs either the `../ML-For-Beginners` clone or an internet connection for `ufos.csv` (see [Dataset](#dataset)).
 
 ## Project structure
 
@@ -122,7 +124,7 @@ To retrain the model, also run `pip install -r requirements-dev.txt`, then run t
 ├── .streamlit/        # config.toml: saffron and green theme
 ├── flask_app/         # Flask version: app.py, templates/, static/css/, requirements.txt
 ├── notebooks/         # 01_ufo_lesson (lesson track), 02_crop_model (India track)
-├── data/              # Crop_recommendation.csv (Kaggle), ufos.csv (lesson)
+├── data/              # Crop_recommendation.csv (Kaggle); ufos.csv is git-ignored, see Dataset
 ├── src/               # crops.py (inputs, ranges, English + Hindi names), model.py (models, save/load)
 ├── models/            # crop_model, label_encoder, model_card.json; ufo-model.pkl from the lesson
 └── tests/             # AppTest tests for app.py, Flask test-client tests for flask_app/
