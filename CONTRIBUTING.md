@@ -30,7 +30,8 @@ If a task conflicts with them, stop and ask before going ahead.
 - **Every change goes through a pull request** into `main`, using `.github/pull_request_template.md`.
 - The **partner reviews**: Raj reviews Bhavesh's PRs and the other way round. Request the partner as reviewer.
 - **Never self-merge.** The author never merges their own PR, and an AI assistant never merges any PR.
-  After approval, the reviewer merges (squash merge).
+  After approval, the reviewer merges with **Rebase and merge**, never squash, so each
+  conventional commit lands on `main` as it is.
 - Link the module's issue in the PR body (`Closes #<n>`).
 
 ## 3. Commits
