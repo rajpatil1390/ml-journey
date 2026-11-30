@@ -1,0 +1,147 @@
+{
+  "dataset": "Lata Mangeshkar Songs on Spotify (Kaggle, rprkh15), CC0: Public Domain",
+  "songs": 176,
+  "features": [
+    "danceability",
+    "energy",
+    "valence",
+    "acousticness",
+    "tempo"
+  ],
+  "k": 5,
+  "silhouette": 0.2251,
+  "seed_agreement_ari": 0.9384,
+  "k_scan": [
+    {
+      "k": 1,
+      "inertia": 880.0,
+      "silhouette": NaN
+    },
+    {
+      "k": 2,
+      "inertia": 706.1787,
+      "silhouette": 0.194
+    },
+    {
+      "k": 3,
+      "inertia": 594.1654,
+      "silhouette": 0.1927
+    },
+    {
+      "k": 4,
+      "inertia": 502.26,
+      "silhouette": 0.2129
+    },
+    {
+      "k": 5,
+      "inertia": 425.4637,
+      "silhouette": 0.2251
+    },
+    {
+      "k": 6,
+      "inertia": 381.5734,
+      "silhouette": 0.21
+    },
+    {
+      "k": 7,
+      "inertia": 346.9118,
+      "silhouette": 0.2208
+    },
+    {
+      "k": 8,
+      "inertia": 324.1558,
+      "silhouette": 0.2042
+    },
+    {
+      "k": 9,
+      "inertia": 311.4437,
+      "silhouette": 0.2015
+    },
+    {
+      "k": 10,
+      "inertia": 293.9721,
+      "silhouette": 0.191
+    }
+  ],
+  "agglomerative": {
+    "silhouette": 0.1832,
+    "ari_vs_kmeans": 0.2563
+  },
+  "pca_explained_variance": [
+    0.2842,
+    0.268
+  ],
+  "moods": {
+    "0": {
+      "name": "Soulful & melancholic",
+      "icon": "🌙",
+      "songs": 39,
+      "stands_out_for": "low energy, low valence, high acousticness",
+      "description": "Quiet and acoustic, with a sad or wistful sound: the lowest energy and valence.",
+      "average": {
+        "danceability": 0.471,
+        "energy": 0.304,
+        "valence": 0.483,
+        "acousticness": 0.935,
+        "tempo": 106.722
+      }
+    },
+    "1": {
+      "name": "Slow romantic",
+      "icon": "🌹",
+      "songs": 43,
+      "stands_out_for": "low tempo, high energy, low danceability",
+      "description": "A slow, steady beat with a full, warm sound: tempo well below average, energy above it.",
+      "average": {
+        "danceability": 0.399,
+        "energy": 0.587,
+        "valence": 0.655,
+        "acousticness": 0.851,
+        "tempo": 89.44
+      }
+    },
+    "2": {
+      "name": "Upbeat & playful",
+      "icon": "🎉",
+      "songs": 43,
+      "stands_out_for": "high danceability, high valence",
+      "description": "The happiest and most danceable songs: high valence and danceability, medium tempo.",
+      "average": {
+        "danceability": 0.571,
+        "energy": 0.46,
+        "valence": 0.81,
+        "acousticness": 0.901,
+        "tempo": 120.256
+      }
+    },
+    "3": {
+      "name": "Modern studio sound",
+      "icon": "🎛️",
+      "songs": 14,
+      "stands_out_for": "very low acousticness",
+      "description": "Far less acoustic than the rest: electric instruments and newer production. This group is about how the song was recorded more than how it feels.",
+      "average": {
+        "danceability": 0.509,
+        "energy": 0.504,
+        "valence": 0.591,
+        "acousticness": 0.458,
+        "tempo": 109.287
+      }
+    },
+    "4": {
+      "name": "Lilting & swaying",
+      "icon": "🌊",
+      "songs": 37,
+      "stands_out_for": "high tempo, low danceability",
+      "description": "A fast measured tempo but hard to dance to; many are in 3/4 time, a swinging, lilting rhythm.",
+      "average": {
+        "danceability": 0.363,
+        "energy": 0.521,
+        "valence": 0.581,
+        "acousticness": 0.858,
+        "tempo": 152.846
+      }
+    }
+  },
+  "sklearn_version": "1.9.1"
+}
