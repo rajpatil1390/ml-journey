@@ -89,42 +89,68 @@ Lata Mangeshkar sang for Hindi films for over seven decades. Can we sort her son
 
 ## Results
 
-**Lesson track: 286 Nigerian songs, 3 genres.**
+Every number below is printed by the notebooks (`02_lata_clusters.ipynb` for the India track, `01_nigerian_lesson.ipynb` for the lesson track) and comes from the saved models in `models/`.
 
-| Model | Silhouette | Matched accuracy vs genre | ARI vs genre | Notes |
+### How to read this
+
+- **Silhouette score, from -1 to 1. Higher means better-separated clusters.** For each song it compares two distances: to the other songs in its own cluster, and to the songs of the nearest other cluster. Near 1, the song sits snugly inside its cluster. Near 0, it sits on the border between two clusters. Below 0, it is probably in the wrong one. The score is the average over all songs.
+- **Davies-Bouldin index, from 0 up. Lower is better.** For each cluster it divides how spread out the cluster is by how far away the most similar cluster is, then averages. 0 would mean tight clusters far apart.
+- **Inertia** is the total squared distance from every song to its cluster's centre. It always falls when you add clusters, so we look for the **elbow**, where it stops falling quickly, not for the smallest value.
+- **Stability** is the lowest adjusted Rand index (ARI) between our clustering and 10 runs with other random seeds. 1 means every run found the same groups.
+- **Why a silhouette around 0.2–0.3 is normal here.** Songs don't come in separate boxes: energy, valence, tempo and the rest change smoothly from one song to the next, so many songs sit between two moods. Spotify's features are also estimates with some noise. On data like this, clusters are useful regions of one continuous cloud, and silhouettes of 0.2–0.3 are typical. Scores of 0.5 or more usually mean either truly separate groups or one feature drowning the others, as in the lesson's unscaled run below (0.547).
+
+### India track: 176 Lata Mangeshkar songs
+
+**k scan** (K-Means on the 5 scaled mood features, `n_init=20`, `random_state=42`):
+
+| k | Inertia | Drop from k − 1 | Silhouette | Stability (worst ARI, 10 seeds) |
 |---|---|---|---|---|
-| _Baseline:_ every song "afro dancehall" | – | 0.720 | 0 | the dumbest guess beats every clustering below |
-| Lesson set-up: genre as an input, unscaled, k = 3 | **0.547** | 0.392 (lesson's check: 111 of 286 = 0.39) | 0.018 | identical silhouette to the solution (0.5467); the clusters are popularity bands 1–20, 21–42, 43–73 |
-| Ours: no genre, scaled, k = 3 | 0.223 | 0.559 | 0.096 | uses every feature: popular · loud and energetic · quieter and more acoustic |
+| 2 | 706.2 | 173.8 | 0.194 | 0.71 |
+| 3 | 594.2 | 112.0 | 0.193 | 0.58 |
+| 4 | 502.3 | 91.9 | 0.213 | 0.64 |
+| **5** | **425.5** | **76.8** | **0.225** | **0.94** |
+| 6 | 381.6 | 43.9 | 0.210 | 0.80 |
+| 7 | 346.9 | 34.7 | 0.221 | 0.84 |
+| 8 | 324.2 | 22.8 | 0.204 | 0.56 |
+| 9 | 311.4 | 12.7 | 0.202 | 0.62 |
+| 10 | 294.0 | 17.5 | 0.191 | 0.53 |
 
-The lesson's high silhouette comes from one wide column: popularity (0–73) decides the clusters on its own because nothing is scaled. Once every feature counts equally, the silhouette falls to 0.22 and the elbow flattens, which shows these songs form one overlapping cloud. Neither clustering matches the genres (ARI ≤ 0.10), and it needn't: clusters describe how songs sound, genres describe the artist.
+**Chosen k = 5**, because three signals agree:
 
-**Compared with the `/solution` notebooks:** the solution puts the encoded genre (the answer it later scores against) into the inputs, never scales, and scores "accuracy" with `sum(y == labels)`, which compares arbitrary cluster numbers with genre numbers. Its final K-Means has no `random_state`, and three calls no longer work in pandas 3 / seaborn 0.13 (`df.corr()`, positional `sns.lineplot`, `FacetGrid(size=)`). The full table is at the end of notebook 01, "Differences vs official solution".
+- **Elbow:** inertia falls by 174, 112, 92 and 77 on the way to k = 5, then by only 44, 35 and 23. The curve bends at 5.
+- **Silhouette:** 0.225 at k = 5 is the highest of k = 2–10.
+- **Stability:** at k = 5, ten random seeds find almost the same groups (worst ARI 0.94). At k = 3 and 4 the groups change with the seed (0.58 and 0.64), so names given to them would be luck.
 
-**India track: 176 Lata Mangeshkar songs, 5 features.**
+**K-Means vs a second method**, both with k = 5 on the same scaled features:
 
-Choosing *k* (silhouette, and the lowest ARI against 10 other random seeds):
-
-| k | 2 | 3 | 4 | **5** | 6 | 7 | 8 |
-|---|---|---|---|---|---|---|---|
-| Silhouette | 0.194 | 0.193 | 0.213 | **0.225** | 0.210 | 0.221 | 0.204 |
-| Stability (worst ARI) | 0.71 | 0.59 | 0.64 | **0.94** | 0.80 | 0.84 | 0.56 |
-
-| Model | Metric | Score | Notes |
+| Model | Silhouette (higher is better) | Davies-Bouldin (lower is better) | Notes |
 |---|---|---|---|
-| _Baseline:_ K-Means, k = 2 | silhouette | 0.194 | |
-| Agglomerative (Ward), k = 5 | silhouette | 0.183 | agrees with K-Means only partly: ARI 0.256 |
-| _Final model:_ **K-Means, k = 5** | silhouette | **0.225** | best of k = 2–10; elbow bends at 5 (inertia drops 77, then 44); stable across seeds (ARI ≥ 0.94) |
+| Agglomerative clustering (Ward) | 0.183 | 1.370 | no centres, no random start; cannot place a new song |
+| _Final model:_ **K-Means** | **0.225** | **1.224** | better on both measures; stable across seeds |
 
-**Chosen k = 5, silhouette 0.225.** The five clusters (average features; dataset averages: danceability 0.46, energy 0.47, valence 0.63, acousticness 0.85, tempo 116 BPM):
+The two methods agree only partly (adjusted Rand index 0.256): one group, the modern-sound songs, mostly carries over, and the rest is cut along different lines.
 
-| Mood (our name) | Songs | Danceability | Energy | Valence | Acousticness | Tempo (BPM) | Stands out for | Silhouette |
+**Cluster profiles.** The mean of each audio feature per cluster. Clustering used the first five; the other four only describe the clusters.
+
+| Cluster | Mood (our name) | Songs | Danceability | Energy | Valence | Acousticness | Tempo (BPM) | Silhouette |
 |---|---|---|---|---|---|---|---|---|
-| 🌙 Soulful & melancholic | 39 | 0.47 | **0.30** | **0.48** | 0.94 | 107 | low energy, low valence, high acousticness | 0.18 |
-| 🎉 Upbeat & playful | 43 | **0.57** | 0.46 | **0.81** | 0.90 | 120 | high danceability, high valence | 0.29 |
-| 🎛️ Modern studio sound | 14 | 0.51 | 0.50 | 0.59 | **0.46** | 109 | very low acousticness | 0.20 |
-| 🌊 Lilting & swaying | 37 | **0.36** | 0.52 | 0.58 | 0.86 | **153** | high tempo, low danceability | 0.19 |
-| 🌹 Slow romantic | 43 | 0.40 | **0.59** | 0.66 | 0.85 | **89** | low tempo, high energy, low danceability | 0.24 |
+| 0 | 🌙 Soulful & melancholic | 39 | 0.47 | **0.30** | **0.48** | 0.94 | 106.7 | 0.177 |
+| 1 | 🌹 Slow romantic | 43 | 0.40 | **0.59** | 0.66 | 0.85 | **89.4** | 0.241 |
+| 2 | 🎉 Upbeat & playful | 43 | **0.57** | 0.46 | **0.81** | 0.90 | 120.3 | 0.290 |
+| 3 | 🎛️ Modern studio sound | 14 | 0.51 | 0.50 | 0.59 | **0.46** | 109.3 | 0.196 |
+| 4 | 🌊 Lilting & swaying | 37 | **0.36** | 0.52 | 0.58 | 0.86 | **152.8** | 0.193 |
+| | _All songs_ | 176 | 0.46 | 0.47 | 0.63 | 0.85 | 115.7 | 0.225 |
+
+| Cluster | Mood (our name) | Loudness (dB) | Speechiness | Instrumentalness | Liveness |
+|---|---|---|---|---|---|
+| 0 | 🌙 Soulful & melancholic | -12.2 | 0.05 | 0.11 | 0.20 |
+| 1 | 🌹 Slow romantic | -7.9 | 0.06 | 0.08 | 0.30 |
+| 2 | 🎉 Upbeat & playful | -9.7 | 0.07 | 0.08 | 0.19 |
+| 3 | 🎛️ Modern studio sound | -9.1 | 0.03 | 0.03 | 0.21 |
+| 4 | 🌊 Lilting & swaying | -9.0 | 0.06 | 0.08 | 0.26 |
+| | _All songs_ | -9.6 | 0.06 | 0.08 | 0.24 |
+
+Bold marks the values that define each mood. The Silhouette column is the average over the cluster's songs; the _All songs_ row gives the overall score.
 
 How we read them:
 
@@ -147,6 +173,20 @@ How we read them:
 In this sample, the 1960s are the most upbeat and lilting decade, the 1970s turn to slow romantic songs, and the modern studio sound appears in the 1980s. The re-issue bucket is an even mix, as expected from compilations of every decade.
 
 **PCA:** two axes keep 55% of the spread (28% + 27%). PC1 is mostly danceability and valence, PC2 mostly energy against acousticness. Tempo barely shows, so the lilting and slow-romantic songs overlap on the map although K-Means keeps them apart in five dimensions.
+
+### Lesson track: 286 Nigerian songs, 3 genres
+
+| Set-up | Chosen k | Why that k | Silhouette | Matched accuracy vs genre | ARI vs genre |
+|---|---|---|---|---|---|
+| _Baseline:_ every song "afro dancehall" | – | – | – | 0.720 | 0 |
+| Lesson: genre as an input, unscaled | 3 | the lesson's elbow bends at 3 (and there are 3 genres) | **0.547** | 0.392 (lesson's check: 111 of 286 = 0.39) | 0.018 |
+| Ours: no genre, scaled | 3 | silhouette is flat for k = 2–5 (0.226, 0.223, 0.222, 0.224), so we kept 3 to compare with the genres | 0.223 | 0.559 | 0.096 |
+
+The lesson's 0.547 matches the official solution (0.5467), and its three clusters are popularity bands (1–20, 21–42, 43–73). Our scaled version uses every feature: popular songs · loud and energetic songs · quieter, more acoustic songs.
+
+The lesson's high silhouette comes from one wide column: popularity (0–73) decides the clusters on its own because nothing is scaled. Once every feature counts equally, the silhouette falls to 0.22 and the elbow flattens, which shows these songs form one overlapping cloud. Neither clustering matches the genres (ARI ≤ 0.10), and it needn't: clusters describe how songs sound, genres describe the artist.
+
+**Compared with the `/solution` notebooks:** the solution puts the encoded genre (the answer it later scores against) into the inputs, never scales, and scores "accuracy" with `sum(y == labels)`, which compares arbitrary cluster numbers with genre numbers. Its final K-Means has no `random_state`, and three calls no longer work in pandas 3 / seaborn 0.13 (`df.corr()`, positional `sns.lineplot`, `FacetGrid(size=)`). The full table is at the end of notebook 01, "Differences vs official solution".
 
 ### Limitations
 
