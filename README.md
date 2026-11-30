@@ -22,7 +22,7 @@ covering the problem, data, approach and results.
 | [02-regression](02-regression/) | Regression: pumpkin price prediction | [Raj](https://github.com/rajpatil1390) | [Open app](https://ml-journey-pumpkin.streamlit.app/) | ✅ Live |
 | [03-web-app](03-web-app/) | Web App: Fasal Salah crop recommender for Indian farmers | [Bhavesh](https://github.com/bhaveshvinodpatil20) | [Open app](https://fasal-salah.streamlit.app/) | ✅ Live |
 | [04-classification](04-classification/) | Classification: Desi Dish Detective, cuisine + Indian region and veg classifier | [Raj](https://github.com/rajpatil1390) | [Open app](https://desi-dish-detective.streamlit.app/) | ✅ Live |
-| [05-clustering](05-clustering/) | Clustering: Nigerian music clusters | [Bhavesh](https://github.com/bhaveshvinodpatil20) | Coming soon | 📋 Planned |
+| [05-clustering](05-clustering/) | Clustering: Lata Sur Sangam, Lata Mangeshkar's songs grouped by musical mood | [Bhavesh](https://github.com/bhaveshvinodpatil20) | Coming soon | 👀 In review |
 | [06-nlp](06-nlp/) | NLP: hotel review sentiment | [Raj](https://github.com/rajpatil1390) | Coming soon | 📋 Planned |
 | [07-timeseries](07-timeseries/) | Time Series: energy load forecasting | [Bhavesh](https://github.com/bhaveshvinodpatil20) | Coming soon | 📋 Planned |
 | [08-reinforcement](08-reinforcement/) | Reinforcement Learning: Q-learning agent | [Raj](https://github.com/rajpatil1390) | Coming soon | 📋 Planned |
