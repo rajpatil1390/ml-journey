@@ -39,13 +39,16 @@ MODULE_DIR = Path(__file__).resolve().parent
 MODELS_DIR = MODULE_DIR / "models"
 DEFAULT_SONG = ("Lag Ja Gale Se Phir", "Woh Kaun Thi")
 
-MAROON, DEEP_MAROON, GOLD, IVORY = "#8C1D40", "#4A0D1A", "#D4A017", "#FFF8E7"
+# MAROON is also primaryColor in .streamlit/config.toml, so sliders and buttons match the accents.
+MAROON, DEEP_MAROON, GOLD, IVORY = "#7B1E3A", "#4A0D1A", "#D4A017", "#FFF8E7"
 
 
 def page_css(dark: bool, mood_color: str) -> str:
-    """Theme: deep maroon and gold. Kept in app.py on purpose (not in .streamlit/config.toml).
+    """Deep maroon and gold accents: the banner, the mood cards and the selected tab.
 
-    Rules target the `.st-key-<key>` classes Streamlit adds to keyed elements.
+    The base theme (maroon sliders and buttons, cream page, dark text) is in
+    .streamlit/config.toml next to this file; everything else is styled here. Rules target the
+    `.st-key-<key>` classes Streamlit adds to keyed elements.
     """
     accent = GOLD if dark else MAROON  # maroon text is too dark to read on the dark theme
     return f"""
@@ -140,8 +143,12 @@ TABLE_COLUMNS = {
 
 # ---- Page ---------------------------------------------------------------------------------
 st.set_page_config(page_title="Lata Sur Sangam", page_icon="🎵", layout="wide")
-dark = getattr(st.context.theme, "type", None) == "dark"
+# .streamlit/config.toml fixes the base theme to light; st.context.theme follows the browser
+# instead, so it is only the fallback for when no base is configured.
+dark = (st.get_option("theme.base") or getattr(st.context.theme, "type", None)) == "dark"
 palette = MOOD_COLORS["dark" if dark else "light"]
+# The gaps between stacked bars take the page colour: cream from config.toml, or the dark theme's.
+page_background = "#0e1117" if dark else (st.get_option("theme.backgroundColor") or "#ffffff")
 
 st.markdown(
     """
@@ -277,7 +284,7 @@ with map_tab:
 
     st.markdown("#### Mood across her career")
     st.plotly_chart(
-        era_trend(app["shares"], palette, surface="#0e1117" if dark else "#ffffff"),
+        era_trend(app["shares"], palette, surface=page_background),
         key="trend", config={"displaylogo": False},
         alt="Stacked bars of the share of each mood in the 1950s, 60s, 70s, 80s and later re-issues",
     )
