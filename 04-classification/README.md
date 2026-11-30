@@ -6,7 +6,7 @@
 ![scikit-learn](https://img.shields.io/badge/scikit--learn-1.9-F7931E?logo=scikitlearn&logoColor=white)
 ![ONNX Runtime](https://img.shields.io/badge/ONNX_Runtime-1.32-005CED?logo=onnx&logoColor=white)
 ![Streamlit](https://img.shields.io/badge/Streamlit-1.67-FF4B4B?logo=streamlit&logoColor=white)
-[![Live Demo](https://img.shields.io/badge/Live_Demo-coming_soon-lightgrey?logo=streamlit&logoColor=white)](#live-demo)
+[![Live Demo](https://img.shields.io/badge/Live_Demo-open_app-2ea44f?logo=streamlit&logoColor=white)](https://desi-dish-detective.streamlit.app/)
 
 **Module 04: Classification**, part of [ML Journey](../README.md), our 10-day run through Microsoft's ML-For-Beginners where every module ships as a deployed app.
 
@@ -17,7 +17,7 @@ The module has two tracks:
 
 ## Live Demo
 
-_TODO: deploy `04-classification/app.py` to Streamlit Community Cloud after merge (Python 3.12) and add the link here and in the root table._
+**[Open the app](https://desi-dish-detective.streamlit.app/)**
 
 ![Screenshot of Desi Dish Detective: paneer butter masala ingredients typed in Hindi, predicted Indian 99%, North 98%, vegetarian, with the ingredients behind each guess](screenshot.png)
 
