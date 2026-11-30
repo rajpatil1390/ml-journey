@@ -1,0 +1,7 @@
+# Indian Food 101 is not committed: its Kaggle licence ("Data files © Original Authors") does not
+# allow redistribution. Download it as the README explains; only training reads it from here.
+# The app runs from the derived files in models/ and never needs it.
+data/indian_food.csv
+
+# The root .gitignore ignores *.onnx; the app needs this exported model, so keep it.
+!models/cuisine_model.onnx

@@ -1,7 +1,10 @@
 streamlit==1.67.0
-scikit-learn==1.9.1
+scikit-learn==1.9.1  # must equal the version that trained models/ (see models/*_card.json)
+numpy==2.4.6  # pinned with scikit-learn: the saved models store numpy arrays
 pandas==3.1.1
-numpy==2.4.6
-matplotlib==3.11.2
-imbalanced-learn==0.14.2
 joblib==1.6.0
+onnxruntime==1.32.0  # runs models/cuisine_model.onnx in app.py
+imbalanced-learn==0.14.2  # SMOTE, training only (notebooks, src/train.py)
+skl2onnx==1.20.0  # ONNX export, training only
+onnx==1.23.2  # ONNX model check, training only
+matplotlib==3.11.2  # notebooks only
