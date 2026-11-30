@@ -6,7 +6,7 @@
 ![scikit-learn](https://img.shields.io/badge/scikit--learn-1.9-F7931E?logo=scikitlearn&logoColor=white)
 ![Plotly](https://img.shields.io/badge/Plotly-7.2-3F4F75?logo=plotly&logoColor=white)
 ![Streamlit](https://img.shields.io/badge/Streamlit-1.67-FF4B4B?logo=streamlit&logoColor=white)
-[![Live Demo](https://img.shields.io/badge/Live_Demo-coming_soon-lightgrey?logo=streamlit&logoColor=white)](#live-demo)
+[![Live Demo](https://img.shields.io/badge/Live_Demo-open_app-2ea44f?logo=streamlit&logoColor=white)](https://lata-sur-sangam.streamlit.app/)
 
 **Module 05: Clustering**, part of [ML Journey](../README.md), our 10-day run through Microsoft's ML-For-Beginners where every module ships as a deployed app.
 
@@ -17,11 +17,11 @@ The module has two tracks:
 
 ## Live Demo
 
-**Live demo: TODO.** The app deploys to Streamlit Community Cloud once this module is merged into `main`; the link goes here afterwards.
+**[Open the app](https://lata-sur-sangam.streamlit.app/)**
 
-<!-- Save a screenshot of the running app as screenshot.png in this folder, then uncomment: -->
-<!-- ![Screenshot of Lata Sur Sangam](screenshot.png) -->
-_Screenshot: TODO, add after the first deploy._
+![Screenshot of Lata Sur Sangam: the song Lag Ja Gale Se Phir in the Lilting & swaying mood, with its audio features and the five most similar songs](screenshot.png)
+
+_Screenshot of the Streamlit app running locally._
 
 ## Problem
 
