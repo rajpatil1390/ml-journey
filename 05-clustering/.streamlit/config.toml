@@ -1,0 +1,12 @@
+# Lata Sur Sangam theme: deep maroon for sliders, buttons and links, on a warm cream page.
+# Streamlit reads this file because it sits next to app.py, even when the app is started from
+# the repo root (`streamlit run 05-clustering/app.py`, as Streamlit Community Cloud does).
+# The banner, mood cards and other accents are styled with CSS in app.py.
+[theme]
+base = "light"
+primaryColor = "#7B1E3A"
+backgroundColor = "#FFF8EC"
+secondaryBackgroundColor = "#F6E9D2"
+textColor = "#2B1A12"
+borderColor = "#E6D3B3"
+linkColor = "#7B1E3A"
