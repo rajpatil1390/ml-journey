@@ -150,7 +150,7 @@ In this sample, the 1960s are the most upbeat and lilting decade, the 1970s turn
 
 ### Limitations
 
-- **The clusters are unsupervised.** Nobody labelled these songs, so there is no accuracy to report. The silhouette of 0.225 says the moods **overlap**: Lata's songs form one continuous cloud, and many sit on a border. A second method (agglomerative) agreed only partly (ARI 0.26).
+- **The clusters are unsupervised.** Nobody labelled these songs, so there is no accuracy to report. The silhouette of 0.225 says the moods **overlap**: Lata's songs form one continuous cloud, and many sit on a border. A second method (agglomerative) agreed only partly (ARI 0.256).
 - **The mood names are our interpretation.** K-Means returns cluster numbers. We named each cluster from its average features, and one name ("Modern studio sound") describes production rather than feeling. Nothing here reads the lyrics or knows what a song is about, so a "romantic" cluster is a guess from the sound.
 - **Spotify's features are approximations.** Danceability, energy, valence and acousticness are estimates from Spotify's own models, trained mostly on Western pop. The tempo of a 3/4 or rubato film song can be measured at double speed.
 - **Release dates are often re-issue dates**, so the career chart only uses decades up to the 1980s, and two of those decades have about 10 songs each.
@@ -184,6 +184,7 @@ To retrain the model, also run `pip install -r requirements-dev.txt`, then run t
 ```text
 05-clustering/
 ├── app.py             # Streamlit app: song → mood + similar songs, find by mood, mood map
+├── .streamlit/        # config.toml: theme (maroon sliders and buttons, cream page)
 ├── requirements.txt   # pinned dependencies for this module only (used by Streamlit Cloud)
 ├── notebooks/         # 01_nigerian_lesson (lesson track), 02_lata_clusters (India track)
 ├── data/              # nigerian-songs.csv (lesson), lata_mangeshkar_songs.csv (CC0, no lyrics);

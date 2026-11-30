@@ -73,8 +73,9 @@ def era_trend(shares: pd.DataFrame, colors: list[str], surface: str = "#ffffff")
         ))
     fig.update_layout(
         barmode="stack", height=340, margin={"l": 10, "r": 10, "t": 10, "b": 10},
-        xaxis={"tickformat": ".0%", "range": [0, 1], "title": "share of the era's songs"},
+        xaxis={"tickformat": ".0%", "range": [0, 1]},
         yaxis={"autorange": "reversed"},
-        legend={"orientation": "h", "yanchor": "top", "y": -0.22, "x": 0},
+        # Stacked bars list their legend bottom-up by default; keep the mood order instead.
+        legend={"orientation": "h", "traceorder": "normal", "yanchor": "top", "y": -0.2, "x": 0},
     )
     return fig
