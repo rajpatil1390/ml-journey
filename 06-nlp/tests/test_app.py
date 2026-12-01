@@ -88,6 +88,21 @@ def test_english_complaint_finds_display_service_and_price():
     assert ":blue-badge" not in " ".join(m.value for m in at.markdown)  # no positive aspect
 
 
+def test_known_limitation_example_is_shown_openly():
+    """The app shows a review the model gets wrong, and says why, instead of hiding it."""
+    at = pick_example(run_app(), "Known limitation")
+    assert at.text_area(key="review").value == "Product is great but delivery was very late"
+    assert sentiment_heading(at).endswith("Positive")  # the known failure
+    titles = {m.value for m in at.markdown if m.value.startswith("**") and m.value.endswith("**")}
+    assert "**🚚 Delivery**" in titles
+    assert ":blue-badge[:material/thumb_up: Positive]" in " ".join(m.value for m in at.markdown)
+    notes = [info.value for info in at.info]
+    assert any("Star ratings judge the product, not the courier" in note for note in notes)
+    # The note belongs to that example only: once the text is edited, it goes away.
+    at = type_review(at, "Product is great but delivery was very late. Courier was rude.")
+    assert not any("not the courier" in info.value for info in at.info)
+
+
 def test_devanagari_example_is_understood():
     at = pick_example(run_app(), "हिंदी")
     hinglish = next(m.value for m in at.markdown if m.value.startswith("**Hinglish understood"))
