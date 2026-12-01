@@ -1,0 +1,119 @@
+{
+  "model": "Linear SVC",
+  "params": "C=0.05",
+  "sklearn_version": "1.9.1",
+  "trained_on": "2026-12-01",
+  "labels": [
+    "negative",
+    "neutral",
+    "positive"
+  ],
+  "label_rule": "1-2 stars negative, 3 neutral, 4-5 positive",
+  "n_reviews": 189856,
+  "class_counts": {
+    "negative": 25841,
+    "neutral": 15680,
+    "positive": 148335
+  },
+  "vocabulary_size": 36330,
+  "min_df": 5,
+  "cv": "StratifiedGroupKFold, 5 folds, seed 42; copies of a review of 5+ words stay in one fold",
+  "cv_scores": {
+    "Linear SVC": {
+      "macro_f1_mean": 0.7094,
+      "macro_f1_std": 0.0044,
+      "accuracy_mean": 0.8893,
+      "accuracy_std": 0.0023,
+      "f1_negative_mean": 0.8504,
+      "f1_negative_std": 0.0084,
+      "f1_neutral_mean": 0.3318,
+      "f1_neutral_std": 0.0045,
+      "f1_positive_mean": 0.9459,
+      "f1_positive_std": 0.0011
+    },
+    "Multinomial NB": {
+      "macro_f1_mean": 0.6758,
+      "macro_f1_std": 0.0041,
+      "accuracy_mean": 0.8417,
+      "accuracy_std": 0.0031,
+      "f1_negative_mean": 0.7998,
+      "f1_negative_std": 0.0061,
+      "f1_neutral_mean": 0.3114,
+      "f1_neutral_std": 0.007,
+      "f1_positive_mean": 0.9161,
+      "f1_positive_std": 0.0017
+    },
+    "Logistic Regression": {
+      "macro_f1_mean": 0.6705,
+      "macro_f1_std": 0.0049,
+      "accuracy_mean": 0.7862,
+      "accuracy_std": 0.0035,
+      "f1_negative_mean": 0.8382,
+      "f1_negative_std": 0.0082,
+      "f1_neutral_mean": 0.3008,
+      "f1_neutral_std": 0.0077,
+      "f1_positive_mean": 0.8724,
+      "f1_positive_std": 0.0021
+    },
+    "VADER (word list)": {
+      "macro_f1_mean": 0.5963,
+      "macro_f1_std": 0.0023,
+      "accuracy_mean": 0.8168,
+      "accuracy_std": 0.0017,
+      "f1_negative_mean": 0.7182,
+      "f1_negative_std": 0.0068,
+      "f1_neutral_mean": 0.1597,
+      "f1_neutral_std": 0.0029,
+      "f1_positive_mean": 0.911,
+      "f1_positive_std": 0.0009
+    },
+    "TextBlob (word list)": {
+      "macro_f1_mean": 0.5771,
+      "macro_f1_std": 0.0035,
+      "accuracy_mean": 0.8114,
+      "accuracy_std": 0.0014,
+      "f1_negative_mean": 0.7033,
+      "f1_negative_std": 0.0083,
+      "f1_neutral_mean": 0.1198,
+      "f1_neutral_std": 0.0045,
+      "f1_positive_mean": 0.9081,
+      "f1_positive_std": 0.0008
+    }
+  },
+  "dataset": "Indian e-commerce product reviews; credit and licence in the module README",
+  "text_column": "Summary (the review body); the Review title column is not used",
+  "calibration": "sigmoid, 3 folds",
+  "tuning": {
+    "Linear SVC (C=0.02)": 0.705,
+    "Linear SVC (C=0.05)": 0.7094,
+    "Linear SVC (C=0.1)": 0.7085,
+    "Logistic Regression (C=0.25)": 0.6698,
+    "Logistic Regression (C=0.5)": 0.6705,
+    "Logistic Regression (C=1.0)": 0.6685,
+    "Multinomial NB (alpha=0.1)": 0.6758,
+    "Multinomial NB (alpha=0.3)": 0.6752,
+    "Multinomial NB (alpha=1.0)": 0.6758
+  },
+  "hinglish_examples": {
+    "n": 35,
+    "accuracy_without_layer": 0.4,
+    "accuracy_with_layer": 0.629,
+    "macro_f1_without_layer": 0.232,
+    "macro_f1_with_layer": 0.535
+  },
+  "aspect_examples": {
+    "precision": 0.98,
+    "recall": 1.0,
+    "sentiment accuracy": 0.776
+  },
+  "aspects": [
+    "battery",
+    "camera",
+    "display",
+    "delivery",
+    "packaging",
+    "price",
+    "quality",
+    "service"
+  ]
+}
