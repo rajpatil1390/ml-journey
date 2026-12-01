@@ -1,0 +1,21 @@
+# Urja Drishti theme: deep blue text and surfaces with saffron accents (buttons, sliders,
+# selected tabs), on a warm off-white page. Streamlit reads this file because it sits next to
+# app.py, also when the app is started from the repo root (`streamlit run 07-timeseries/app.py`,
+# as Streamlit Community Cloud does).
+[theme]
+base = "light"
+primaryColor = "#E8730C"
+backgroundColor = "#FFFCF5"
+secondaryBackgroundColor = "#EAF0FA"
+textColor = "#0B2A5B"
+borderColor = "#C9D6EC"
+linkColor = "#0B3D91"
+chartCategoricalColors = ["#0B3D91", "#E8730C", "#138808", "#7A5AA6", "#C0392B", "#2E86C1"]
+
+# Deep blue sidebar with white text; widgets in it sit on a slightly lighter blue.
+[theme.sidebar]
+backgroundColor = "#0B3D91"
+secondaryBackgroundColor = "#1D4FA3"
+textColor = "#FFFFFF"
+borderColor = "#3E68B8"
+linkColor = "#FFC58A"

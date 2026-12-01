@@ -1,7 +1,7 @@
 streamlit==1.67.0
-scikit-learn==1.9.1
 pandas==3.1.1
 numpy==2.4.6
-matplotlib==3.11.2
-statsmodels==0.15.0
-joblib==1.6.0
+statsmodels==0.15.0  # SARIMA forecasts in app.py (saved parameters in models/sarima_params.json)
+altair==6.3.0  # charts in app.py (src/charts.py)
+scikit-learn==1.9.1  # SVR and scaling in src/models.py and the notebooks
+matplotlib==3.11.2  # notebooks only
