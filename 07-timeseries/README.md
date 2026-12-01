@@ -6,7 +6,7 @@
 ![statsmodels](https://img.shields.io/badge/statsmodels-0.15-4051B5)
 ![scikit-learn](https://img.shields.io/badge/scikit--learn-1.9-F7931E?logo=scikitlearn&logoColor=white)
 ![Streamlit](https://img.shields.io/badge/Streamlit-1.67-FF4B4B?logo=streamlit&logoColor=white)
-[![Live Demo](https://img.shields.io/badge/Live_Demo-coming_soon-lightgrey?logo=streamlit&logoColor=white)](#live-demo)
+[![Live Demo](https://img.shields.io/badge/Live_Demo-open_app-2ea44f?logo=streamlit&logoColor=white)](https://urja-drishti.streamlit.app/)
 
 **Module 07: Time Series Forecasting**, part of [ML Journey](../README.md), our 10-day run through Microsoft's ML-For-Beginners where every module ships as a deployed app.
 
@@ -17,11 +17,11 @@
 
 ## Live Demo
 
-_TODO: deploy after this module's PR is merged (Streamlit Community Cloud, main file `07-timeseries/app.py`, Python 3.12), then add the link here and in the root README._
+**[Open the app](https://urja-drishti.streamlit.app/)**
 
-<!-- Save a screenshot of the running app as screenshot.png in this folder, then uncomment: -->
-<!-- ![Screenshot of the Urja Drishti app](screenshot.png) -->
-_Screenshot: TODO, add after the first deploy._
+![Screenshot of Urja Drishti: the Lockdown impact tab for All India, with an estimated change of -15.8% (90% interval -19.3% to -8.3%), 313,231 MU actual against 371,789 MU expected, and the chart of actual demand falling far below the no-lockdown counterfactual from 25 March 2020 and recovering by July](screenshot.png)
+
+_Screenshot of the Lockdown impact tab for All India, taken from the same code that runs on Streamlit Community Cloud._
 
 ## Problem
 
