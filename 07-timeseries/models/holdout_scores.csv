@@ -1,0 +1,141 @@
+state,model,MAPE %,RMSE MU
+Kerala,SVR,2.203,2.05
+All India,SARIMA,2.661,120.743
+All India,Seasonal naive (7-day),2.687,123.21
+All India,Naive,2.709,131.982
+Karnataka,SVR,2.788,8.156
+Maharashtra,SARIMA,2.951,18.882
+Assam,SVR,3.121,0.882
+Maharashtra,Naive,3.151,18.994
+Karnataka,Seasonal naive (7-day),3.181,9.087
+Dadra & Nagar Haveli,SARIMA,3.265,0.962
+Kerala,Seasonal naive (7-day),3.269,2.953
+Assam,SARIMA,3.371,1.003
+Kerala,SARIMA,3.498,3.219
+West Bengal,SVR,3.502,6.495
+Maharashtra,Seasonal naive (7-day),3.523,20.289
+Maharashtra,SVR,3.532,20.593
+Karnataka,Naive,3.628,10.586
+Kerala,Naive,3.723,3.603
+Dadra & Nagar Haveli,SVR,3.763,0.977
+All India,SVR,3.78,166.417
+West Bengal,Seasonal naive (7-day),3.785,5.656
+West Bengal,SARIMA,3.904,5.598
+Andhra Pradesh,Naive,3.925,10.184
+Rajasthan,Naive,3.946,16.129
+Karnataka,SARIMA,3.948,11.635
+Uttarakhand,SVR,3.971,2.036
+Nagaland,SARIMA,4.0,0.113
+Andhra Pradesh,SVR,4.003,9.459
+Andhra Pradesh,Seasonal naive (7-day),4.051,10.149
+Dadra & Nagar Haveli,Seasonal naive (7-day),4.063,1.12
+West Bengal,Naive,4.11,5.934
+Arunachal Pradesh,SARIMA,4.142,0.129
+Assam,Seasonal naive (7-day),4.178,1.201
+Uttarakhand,SARIMA,4.232,2.206
+Arunachal Pradesh,SVR,4.258,0.132
+Dadra & Nagar Haveli,Naive,4.304,1.176
+Odisha,Naive,4.324,4.256
+Uttarakhand,Seasonal naive (7-day),4.406,2.211
+Odisha,SARIMA,4.412,4.166
+Meghalaya,Naive,4.423,0.367
+Jharkhand,SARIMA,4.441,1.358
+Gujarat,Seasonal naive (7-day),4.448,21.933
+Nagaland,Seasonal naive (7-day),4.496,0.137
+Rajasthan,Seasonal naive (7-day),4.505,16.696
+Bihar,SARIMA,4.513,4.6
+Rajasthan,SVR,4.538,15.686
+Gujarat,SARIMA,4.542,20.363
+Gujarat,SVR,4.545,18.602
+Andhra Pradesh,SARIMA,4.589,10.529
+Himachal Pradesh,SVR,4.621,1.683
+Jharkhand,SVR,4.624,1.353
+Tamil Nadu,SVR,4.633,18.244
+Telangana,Naive,4.66,15.014
+Arunachal Pradesh,Naive,4.685,0.143
+Jharkhand,Naive,4.799,1.386
+Manipur,SARIMA,4.831,0.176
+Tripura,SARIMA,4.839,0.247
+Chandigarh,SVR,4.869,0.229
+Uttarakhand,Naive,4.874,2.439
+Odisha,SVR,4.956,4.591
+Nagaland,Naive,4.99,0.145
+Jharkhand,Seasonal naive (7-day),5.069,1.494
+Meghalaya,SARIMA,5.095,0.388
+Bihar,Naive,5.119,5.105
+Gujarat,Naive,5.139,24.736
+Nagaland,SVR,5.149,0.155
+Bihar,Seasonal naive (7-day),5.23,5.044
+Tripura,SVR,5.282,0.26
+Daman & Diu,SVR,5.33,0.561
+Odisha,Seasonal naive (7-day),5.336,4.925
+Tamil Nadu,Naive,5.363,23.033
+Madhya Pradesh,Naive,5.378,17.071
+Himachal Pradesh,SARIMA,5.446,1.997
+Arunachal Pradesh,Seasonal naive (7-day),5.452,0.17
+Delhi,SARIMA,5.455,4.71
+Meghalaya,Seasonal naive (7-day),5.478,0.427
+Bihar,SVR,5.516,5.431
+Telangana,SVR,5.53,17.018
+Assam,Naive,5.587,1.572
+Daman & Diu,SARIMA,5.642,0.544
+Telangana,Seasonal naive (7-day),5.644,18.393
+Madhya Pradesh,SARIMA,5.651,17.622
+Tamil Nadu,Seasonal naive (7-day),5.679,23.799
+Jammu & Kashmir and Ladakh,SARIMA,5.708,3.763
+Himachal Pradesh,Seasonal naive (7-day),5.745,2.139
+Delhi,SVR,5.798,5.468
+Puducherry,SARIMA,5.798,0.512
+Chhattisgarh,Naive,5.802,5.624
+Jammu & Kashmir and Ladakh,SVR,5.822,4.182
+Rajasthan,SARIMA,5.877,17.156
+Himachal Pradesh,Naive,6.02,2.17
+Tamil Nadu,SARIMA,6.037,20.646
+Chhattisgarh,SVR,6.057,5.931
+Chhattisgarh,SARIMA,6.11,5.649
+Madhya Pradesh,Seasonal naive (7-day),6.182,19.118
+Tripura,Seasonal naive (7-day),6.219,0.312
+Chandigarh,SARIMA,6.28,0.292
+Uttar Pradesh,SARIMA,6.338,21.881
+Puducherry,SVR,6.351,0.584
+Manipur,SVR,6.457,0.218
+Delhi,Seasonal naive (7-day),6.565,5.89
+Meghalaya,SVR,6.595,0.511
+Jammu & Kashmir and Ladakh,Seasonal naive (7-day),6.722,5.045
+Uttar Pradesh,Seasonal naive (7-day),6.748,22.687
+Daman & Diu,Seasonal naive (7-day),6.755,0.695
+Puducherry,Seasonal naive (7-day),6.756,0.678
+Mizoram,SARIMA,6.8,0.147
+Manipur,Seasonal naive (7-day),6.827,0.238
+Puducherry,Naive,6.917,0.649
+Chhattisgarh,Seasonal naive (7-day),6.953,7.073
+Delhi,Naive,6.985,5.932
+Uttar Pradesh,Naive,7.052,24.036
+Jammu & Kashmir and Ladakh,Naive,7.2,4.695
+Chandigarh,Seasonal naive (7-day),7.467,0.341
+Telangana,SARIMA,7.478,21.829
+Daman & Diu,Naive,7.567,0.735
+Manipur,Naive,7.587,0.253
+Madhya Pradesh,SVR,7.678,24.297
+Haryana,SARIMA,7.813,12.884
+Goa,Naive,7.919,1.119
+Chandigarh,Naive,7.993,0.374
+Mizoram,SVR,8.014,0.178
+Uttar Pradesh,SVR,8.433,27.867
+Haryana,Seasonal naive (7-day),8.434,13.093
+Punjab,SARIMA,8.703,13.108
+Haryana,SVR,8.84,14.358
+Haryana,Naive,9.202,14.602
+Mizoram,Seasonal naive (7-day),9.264,0.194
+Mizoram,Naive,9.411,0.212
+Punjab,Naive,9.423,13.986
+Punjab,Seasonal naive (7-day),9.86,14.11
+Goa,Seasonal naive (7-day),10.259,1.497
+Tripura,Naive,10.36,0.474
+Goa,SVR,10.734,1.37
+Punjab,SVR,10.844,16.947
+Goa,SARIMA,11.316,1.331
+Sikkim,SARIMA,13.757,0.301
+Sikkim,SVR,14.248,0.317
+Sikkim,Seasonal naive (7-day),14.969,0.361
+Sikkim,Naive,15.181,0.333

@@ -1,0 +1,129 @@
+{
+ "data": {
+  "file": "india_energy_met_2017_2021.csv",
+  "first_day": "2017-01-01",
+  "last_day": "2021-12-31",
+  "series": [
+   "All India",
+   "Punjab",
+   "Haryana",
+   "Rajasthan",
+   "Delhi",
+   "Uttar Pradesh",
+   "Uttarakhand",
+   "Himachal Pradesh",
+   "Jammu & Kashmir and Ladakh",
+   "Chandigarh",
+   "Chhattisgarh",
+   "Gujarat",
+   "Madhya Pradesh",
+   "Maharashtra",
+   "Goa",
+   "Daman & Diu",
+   "Dadra & Nagar Haveli",
+   "Andhra Pradesh",
+   "Telangana",
+   "Karnataka",
+   "Kerala",
+   "Tamil Nadu",
+   "Puducherry",
+   "Bihar",
+   "Jharkhand",
+   "Odisha",
+   "West Bengal",
+   "Sikkim",
+   "Arunachal Pradesh",
+   "Assam",
+   "Manipur",
+   "Meghalaya",
+   "Mizoram",
+   "Nagaland",
+   "Tripura"
+  ]
+ },
+ "forecast_model": {
+  "name": "SARIMA",
+  "order": [
+   2,
+   1,
+   1
+  ],
+  "seasonal_order": [
+   1,
+   0,
+   1,
+   7
+  ],
+  "transform": "log",
+  "interval": "90%"
+ },
+ "holdout": {
+  "train_end": "2019-12-31",
+  "origins": [
+   "2020-01-01",
+   "2020-01-08",
+   "2020-01-15",
+   "2020-01-22",
+   "2020-01-29",
+   "2020-02-05",
+   "2020-02-12",
+   "2020-02-19",
+   "2020-02-26"
+  ],
+  "horizon_days": 14,
+  "all_india": {
+   "SARIMA": {
+    "All India MAPE %": 2.661,
+    "All India RMSE MU": 120.743
+   },
+   "Seasonal naive (7-day)": {
+    "All India MAPE %": 2.687,
+    "All India RMSE MU": 123.21
+   },
+   "Naive": {
+    "All India MAPE %": 2.709,
+    "All India RMSE MU": 131.982
+   },
+   "SVR": {
+    "All India MAPE %": 3.78,
+    "All India RMSE MU": 166.417
+   }
+  }
+ },
+ "svr": {
+  "C": 1.0,
+  "epsilon": 0.02,
+  "lags": [
+   1,
+   2,
+   3,
+   7,
+   14,
+   21
+  ]
+ },
+ "lockdown": {
+  "method": "Harmonic regression",
+  "train": [
+   "2017-01-01",
+   "2020-03-14"
+  ],
+  "window": [
+   "2020-03-25",
+   "2020-06-30"
+  ],
+  "placebo_origins": 24,
+  "all_india_change_%": -15.75,
+  "all_india_interval_%": [
+   -19.28,
+   -8.33
+  ]
+ },
+ "versions": {
+  "python": "3.12.0",
+  "pandas": "3.1.1",
+  "numpy": "2.4.6",
+  "scikit-learn": "1.9.1",
+  "statsmodels": "0.15.0"
+ }
+}
