@@ -23,7 +23,7 @@ covering the problem, data, approach and results.
 | [03-web-app](03-web-app/) | Web App: Fasal Salah crop recommender for Indian farmers | [Bhavesh](https://github.com/bhaveshvinodpatil20) | [Open app](https://fasal-salah.streamlit.app/) | ✅ Live |
 | [04-classification](04-classification/) | Classification: Desi Dish Detective, cuisine + Indian region and veg classifier | [Raj](https://github.com/rajpatil1390) | [Open app](https://desi-dish-detective.streamlit.app/) | ✅ Live |
 | [05-clustering](05-clustering/) | Clustering: Lata Sur Sangam, Lata Mangeshkar's songs grouped by musical mood | [Bhavesh](https://github.com/bhaveshvinodpatil20) | [Open app](https://lata-sur-sangam.streamlit.app/) | ✅ Live |
-| [06-nlp](06-nlp/) | NLP: Review Radar, English and Hinglish sentiment and aspects in Indian product reviews | [Raj](https://github.com/rajpatil1390) | Coming soon | 👀 In review |
+| [06-nlp](06-nlp/) | NLP: Review Radar, English and Hinglish sentiment and aspects in Indian product reviews | [Raj](https://github.com/rajpatil1390) | [Open app](https://review-radar-india.streamlit.app/) | ✅ Live |
 | [07-timeseries](07-timeseries/) | Time Series: energy load forecasting | [Bhavesh](https://github.com/bhaveshvinodpatil20) | Coming soon | 📋 Planned |
 | [08-reinforcement](08-reinforcement/) | Reinforcement Learning: Q-learning agent | [Raj](https://github.com/rajpatil1390) | Coming soon | 📋 Planned |
 | [09-real-world](09-real-world/) | ML in the Real World: model debugging | Raj & Bhavesh (shared) | Coming soon | 📋 Planned |
