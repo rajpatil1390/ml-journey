@@ -1,0 +1,53 @@
+review,label,language,aspects
+"Product bahut accha hai, paisa vasool!",positive,hinglish,price:positive
+"Camera ekdum zabardast hai, photos bahut clear aati hai",positive,hinglish,camera:positive
+"Mast phone hai yaar, battery backup bhi badhiya hai",positive,hinglish,battery:positive
+Delivery time pe hui aur packing bhi achhi thi,positive,hinglish,delivery:positive;packaging:positive
+Is price mein isse accha kuch nahi milega,positive,hinglish,price:positive
+"Sound quality zabardast hai, bass bhi mast hai",positive,hinglish,quality:positive
+"Bahut badiya product, totally paisa wasool",positive,hinglish,price:positive
+"Mujhe ye mixer bahut pasand aaya, kaafi strong hai",positive,hinglish,
+Screen ki brightness acchi hai aur display ekdum sharp hai,positive,hinglish,display:positive
+"Customer care ne jaldi replacement de diya, service achhi hai",positive,hinglish,service:positive
+"TV ki picture quality kya baat hai, full paisa vasool",positive,hinglish,display:positive;price:positive
+"Achha product hai, roz use karta hu koi problem nahi",positive,hinglish,
+"Iron jaldi garam hota hai, bilkul sahi kaam karta hai",positive,hinglish,
+"बहुत अच्छा फोन है, कैमरा भी मस्त है",positive,devanagari,camera:positive
+"Bakwas product hai, bilkul mat lena",negative,hinglish,
+"Ekdum ghatiya quality, do din mein kharab ho gaya",negative,hinglish,quality:negative
+"Battery backup bahut bekar hai, ek din bhi nahi chalti",negative,hinglish,battery:negative
+"Paisa barbaad, product kaam nahi karta",negative,hinglish,price:negative
+Delivery bahut late hui aur box bhi tuta hua tha,negative,hinglish,delivery:negative;packaging:negative
+"Camera quality accha nahi hai, photos blur aati hai",negative,hinglish,camera:negative
+"Faltu cheez hai, paise waste mat karo",negative,hinglish,
+"Service center wale bilkul help nahi karte, bahut kharab service",negative,hinglish,service:negative
+"Display mein lines aa gayi ek hafte mein, ghatiya product",negative,hinglish,display:negative
+"Fan ki speed bahut kam hai aur awaaz bhi karta hai, pasand nahi aaya",negative,hinglish,
+"Dhokha hai ye, duplicate product bheja",negative,hinglish,
+"बकवास प्रोडक्ट, पैसा बर्बाद",negative,devanagari,price:negative
+"Theek thaak hai, itne price mein chalega",neutral,hinglish,price:neutral
+Product theek hai par battery thodi jaldi khatam hoti hai,neutral,hinglish,battery:negative
+Camera accha hai lekin battery bekar hai,neutral,hinglish,camera:positive;battery:negative
+"Average product hai, na bahut accha na bahut bura",neutral,hinglish,
+"Sound thik hai, bass thoda kam hai",neutral,hinglish,
+Delivery fast thi par product utna accha nahi laga,neutral,hinglish,delivery:positive
+"Chalta hai, price ke hisaab se thik hai",neutral,hinglish,price:neutral
+Design mast hai lekin quality thodi kamzor hai,neutral,hinglish,quality:negative
+"Kuch khaas nahi, normal sa product hai",neutral,hinglish,
+"Excellent phone, the camera is superb and the battery lasts two days.",positive,english,camera:positive;battery:positive
+"Value for money, very happy with the purchase.",positive,english,price:positive
+Delivered a day early and the packaging was neat.,positive,english,delivery:positive;packaging:positive
+Build quality feels premium for the price.,positive,english,quality:positive;price:positive
+"The installation guy was polite and quick, great service.",positive,english,service:positive
+Crystal clear display and smooth performance.,positive,english,display:positive
+"Stopped working within a week, total waste of money.",negative,english,price:negative
+The screen cracked on day one and the replacement took a month.,negative,english,display:negative;service:negative
+"Battery drains in four hours, very disappointed.",negative,english,battery:negative
+"Poor quality plastic, it broke while opening the box.",negative,english,quality:negative
+"Worst customer service, they refused the refund.",negative,english,service:negative
+Received a used product with a torn package.,negative,english,packaging:negative
+"It's okay, does the job but nothing special.",neutral,english,
+"Average sound, decent for the price.",neutral,english,price:neutral
+Good camera but the battery is just average.,neutral,english,camera:positive;battery:neutral
+"Delivery was on time, product is fine so far.",neutral,english,delivery:positive
+"Not bad, not great either.",neutral,english,
