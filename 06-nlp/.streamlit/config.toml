@@ -1,0 +1,16 @@
+# Review Radar theme: deep saffron for buttons, toggles and selected controls, navy links, on a
+# warm off-white page. Streamlit reads this file because it sits next to app.py, even when the app
+# is started from the repo root (`streamlit run 06-nlp/app.py`, as Streamlit Community Cloud does).
+# Hind and Baloo 2 come from Google Fonts and both include Devanagari, for Hindi reviews.
+# The banner, result card and aspect cards are styled with CSS in app.py.
+[theme]
+base = "light"
+primaryColor = "#C2410C"
+backgroundColor = "#FFFBF5"
+secondaryBackgroundColor = "#FDF1E3"
+textColor = "#1F1A17"
+borderColor = "#EADBC8"
+linkColor = "#1E3A8A"
+font = "Hind:https://fonts.googleapis.com/css2?family=Hind:wght@400;500;600;700&display=swap"
+headingFont = "Baloo 2:https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700&display=swap"
+baseRadius = "0.6rem"
