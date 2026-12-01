@@ -85,13 +85,13 @@ Dataset and lesson material credited to the [ML-For-Beginners](https://github.co
 
 **India track: sentiment, three classes.** 189,856 reviews, 5-fold cross-validation (mean ± std over folds).
 
-| Model | Metric | Score | Notes |
+| Model | Metric | Score | Notes: F1 negative / neutral / positive |
 |---|---|---|---|
-| _Baseline:_ TextBlob (word list) | macro F1 / accuracy | 0.577 ± 0.003 / 0.811 | F1 neutral 0.12 |
-| _Baseline:_ VADER (word list) | macro F1 / accuracy | 0.596 ± 0.002 / 0.817 | F1 neutral 0.16 |
-| Logistic Regression (C = 0.5, balanced) | macro F1 / accuracy | 0.670 ± 0.005 / 0.786 | balancing pushes many positives to neutral |
-| Multinomial NB (alpha = 1.0) | macro F1 / accuracy | 0.676 ± 0.004 / 0.842 | |
-| _Final model:_ **Linear SVC (C = 0.05, balanced)** | macro F1 / accuracy | **0.709 ± 0.004 / 0.889** | per class F1: negative 0.85, neutral 0.33, positive 0.95 |
+| _Baseline:_ TextBlob (word list) | macro F1 / accuracy | 0.577 ± 0.004 / 0.811 | 0.703 / 0.120 / 0.908 |
+| _Baseline:_ VADER (word list) | macro F1 / accuracy | 0.596 ± 0.002 / 0.817 | 0.718 / 0.160 / 0.911 |
+| Logistic Regression (C = 0.5, balanced) | macro F1 / accuracy | 0.670 ± 0.005 / 0.786 | 0.838 / 0.301 / 0.872; balancing pushes many positives to neutral |
+| Multinomial NB (alpha = 1.0) | macro F1 / accuracy | 0.676 ± 0.004 / 0.842 | 0.800 / 0.311 / 0.916 |
+| _Final model:_ **Linear SVC (C = 0.05, balanced)** | macro F1 / accuracy | **0.709 ± 0.004 / 0.889** | **0.850 / 0.332 / 0.946** |
 
 - **Trained beats word lists by about 0.11 macro F1** on identical folds. The models learn that "not" signals a complaint but "not bad" praise, and that "but" and "average" mean neutral. TextBlob and VADER know neither.
 - **Neutral is the hard class.** Out of fold, 87% of negative and 96% of positive reviews are recognised, but only 28% of 3-star reviews; 52% of them are called positive. Many 3-star reviews just say "good" or "nice".
