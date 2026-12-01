@@ -62,8 +62,15 @@ EXAMPLES = {
                         "worst service. Total waste of money.",
     "Hinglish, unhappy": "Bakwas product, paisa barbaad. Quality ekdum ghatiya hai, mat lena.",
     "हिंदी": "बहुत अच्छा फोन है, कैमरा भी मस्त है लेकिन दाम थोड़ा ज़्यादा है",
+    # Shown on purpose: the model gets this one wrong, and the app says why.
+    "Known limitation": "Product is great but delivery was very late",
 }
 DEFAULT_EXAMPLE = "Hinglish, mixed"
+KNOWN_LIMITATION = "Known limitation"
+KNOWN_LIMITATION_NOTE = (
+    "Star ratings judge the product, not the courier: the model learned \"delivery\" from mostly "
+    "happy reviews and gives \"late\" little weight, so it calls this delivery positive."
+)
 TEXT_COLUMN_HINTS = ("review", "text", "comment", "feedback", "summary", "body")
 MARKDOWN_SPECIAL = re.compile(r"([\\`*_{}\[\]()#+\-.!|:<>~$])")
 
@@ -209,6 +216,8 @@ if view == "review":
         st.html(page_css(SENTIMENT_COLORS["neutral"]))
         st.info("Type or paste a review, or pick an example above.", icon=":material/edit:")
         st.stop()
+    if text == EXAMPLES[KNOWN_LIMITATION]:
+        st.info(KNOWN_LIMITATION_NOTE, title="Known limitation", icon=":material/report:")
 
     analysis = radar.analyse(text, hinglish=hinglish)
     st.html(page_css(SENTIMENT_COLORS[analysis.sentiment]))
