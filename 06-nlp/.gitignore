@@ -1,0 +1,7 @@
+# The e-commerce review dataset is never committed. The database is ODbL, but the review texts in
+# it are © their original authors. Download it as the README explains; only training reads it
+# from here. The app runs from the trained files in models/ and never needs it.
+data/flipkart_product.csv
+
+# The lesson track's hotel reviews (515K rows, about 230 MB) stay outside git as well.
+data/Hotel_Reviews*.csv
