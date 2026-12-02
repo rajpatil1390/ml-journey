@@ -1,0 +1,149 @@
+{
+  "episodes": 2000,
+  "seed": 0,
+  "q_config": {
+    "alpha": 0.1,
+    "gamma": 0.95,
+    "epsilon_start": 1.0,
+    "epsilon_end": 0.05,
+    "decay_share": 0.8
+  },
+  "rewards": {
+    "jam_delay": 9,
+    "slip_delay": 8,
+    "chai_bonus": 2.0,
+    "delivered": 20.0,
+    "late": -20.0,
+    "deadline": 60
+  },
+  "evaluation_trips": 500,
+  "python": "3.12.0",
+  "numpy": "2.4.6",
+  "routes": {
+    "0.00": "pothole lane",
+    "0.10": "pothole lane",
+    "0.30": "sea-face road"
+  },
+  "results": [
+    {
+      "monsoon p": 0.0,
+      "agent": "Q-learning",
+      "avg_minutes": 15.0,
+      "std_minutes": 0.0,
+      "on_time_pct": 100.0,
+      "avg_reward": 7.0
+    },
+    {
+      "monsoon p": 0.0,
+      "agent": "BFS shortest path (ignores jams)",
+      "avg_minutes": 36.0,
+      "std_minutes": 0.0,
+      "on_time_pct": 100.0,
+      "avg_reward": -16.0
+    },
+    {
+      "monsoon p": 0.0,
+      "agent": "BFS avoiding jams",
+      "avg_minutes": 15.0,
+      "std_minutes": 0.0,
+      "on_time_pct": 100.0,
+      "avg_reward": 7.0
+    },
+    {
+      "monsoon p": 0.0,
+      "agent": "Random",
+      "avg_minutes": 61.28,
+      "std_minutes": 2.63,
+      "on_time_pct": 0.4,
+      "avg_reward": -80.95
+    },
+    {
+      "monsoon p": 0.0,
+      "agent": "Value iteration (best possible)",
+      "avg_minutes": 15.0,
+      "std_minutes": 0.0,
+      "on_time_pct": 100.0,
+      "avg_reward": 7.0
+    },
+    {
+      "monsoon p": 0.1,
+      "agent": "Q-learning",
+      "avg_minutes": 18.25,
+      "std_minutes": 4.73,
+      "on_time_pct": 100.0,
+      "avg_reward": 3.75
+    },
+    {
+      "monsoon p": 0.1,
+      "agent": "BFS shortest path (ignores jams)",
+      "avg_minutes": 36.0,
+      "std_minutes": 0.0,
+      "on_time_pct": 100.0,
+      "avg_reward": -16.0
+    },
+    {
+      "monsoon p": 0.1,
+      "agent": "BFS avoiding jams",
+      "avg_minutes": 18.25,
+      "std_minutes": 4.73,
+      "on_time_pct": 100.0,
+      "avg_reward": 3.75
+    },
+    {
+      "monsoon p": 0.1,
+      "agent": "Random",
+      "avg_minutes": 61.3,
+      "std_minutes": 2.92,
+      "on_time_pct": 1.2,
+      "avg_reward": -80.6
+    },
+    {
+      "monsoon p": 0.1,
+      "agent": "Value iteration (best possible)",
+      "avg_minutes": 18.25,
+      "std_minutes": 4.73,
+      "on_time_pct": 100.0,
+      "avg_reward": 3.75
+    },
+    {
+      "monsoon p": 0.3,
+      "agent": "Q-learning",
+      "avg_minutes": 19.0,
+      "std_minutes": 0.0,
+      "on_time_pct": 100.0,
+      "avg_reward": 1.0
+    },
+    {
+      "monsoon p": 0.3,
+      "agent": "BFS shortest path (ignores jams)",
+      "avg_minutes": 36.0,
+      "std_minutes": 0.0,
+      "on_time_pct": 100.0,
+      "avg_reward": -16.0
+    },
+    {
+      "monsoon p": 0.3,
+      "agent": "BFS avoiding jams",
+      "avg_minutes": 24.33,
+      "std_minutes": 7.41,
+      "on_time_pct": 100.0,
+      "avg_reward": -2.33
+    },
+    {
+      "monsoon p": 0.3,
+      "agent": "Random",
+      "avg_minutes": 61.31,
+      "std_minutes": 2.69,
+      "on_time_pct": 0.6,
+      "avg_reward": -80.92
+    },
+    {
+      "monsoon p": 0.3,
+      "agent": "Value iteration (best possible)",
+      "avg_minutes": 19.0,
+      "std_minutes": 0.0,
+      "on_time_pct": 100.0,
+      "avg_reward": 1.0
+    }
+  ]
+}
