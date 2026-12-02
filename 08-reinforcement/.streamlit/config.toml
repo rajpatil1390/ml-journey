@@ -1,0 +1,28 @@
+# Dabbawala Q theme: Mumbai's kaali-peeli taxi. Black buttons, sliders and tabs on a warm cream
+# page with taxi-yellow surfaces, and a black sidebar with yellow text and yellow sliders. The map,
+# route and charts use the same taxi yellow (src/views.py). Primary buttons have white text, so
+# the main primaryColor stays black. Streamlit reads this file because it sits next to app.py,
+# also when the app is started from the repo root (`streamlit run 08-reinforcement/app.py`, as
+# Streamlit Community Cloud does). Hind and Baloo 2 come from Google Fonts.
+[theme]
+base = "light"
+primaryColor = "#161616"
+backgroundColor = "#FFFBEB"
+secondaryBackgroundColor = "#FFEFA8"
+textColor = "#161616"
+borderColor = "#E8D687"
+linkColor = "#7A4F00"
+font = "Hind:https://fonts.googleapis.com/css2?family=Hind:wght@400;500;600;700&display=swap"
+headingFont = "Baloo 2:https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700&display=swap"
+baseRadius = "0.6rem"
+chartCategoricalColors = ["#FFC800", "#161616", "#6B6B6B", "#1F4E79", "#C0392B"]
+
+[theme.sidebar]
+backgroundColor = "#161616"
+secondaryBackgroundColor = "#2A2A2A"
+textColor = "#FFD21F"
+borderColor = "#3A3A3A"
+primaryColor = "#FFC800"
+linkColor = "#FFE680"
+codeBackgroundColor = "#2A2A2A"
+codeTextColor = "#FFE680"
