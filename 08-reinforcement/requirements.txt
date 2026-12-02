@@ -1,5 +1,6 @@
 streamlit==1.67.0
-numpy==2.4.6
-matplotlib==3.11.2
-gymnasium==1.4.0
-joblib==1.6.0
+numpy==2.4.6  # Q-tables (models/q_tables.npz) and training in src/qlearning.py
+pandas==3.1.1  # tables in app.py and the notebooks
+altair==6.3.0  # charts in app.py (src/views.py)
+matplotlib==3.11.2  # notebooks only (src/plots.py, src/peter_board.py)
+gymnasium==1.4.0  # notebook 02 only (src/cartpole.py)
