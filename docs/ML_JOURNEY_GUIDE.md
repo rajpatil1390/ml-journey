@@ -30,6 +30,11 @@
   - [4.4 Deployment on Streamlit Community Cloud](#44-deployment-on-streamlit-community-cloud)
   - [4.5 Data licences: commit the data, or only the model?](#45-data-licences-commit-the-data-or-only-the-model)
   - [4.6 Testing with AppTest](#46-testing-with-apptest)
+- [5. Interview cheat sheet](#5-interview-cheat-sheet)
+  - [5.1 Sixty-second pitch: Raj](#51-sixty-second-pitch-raj)
+  - [5.2 Sixty-second pitch: Bhavesh](#52-sixty-second-pitch-bhavesh)
+  - [5.3 Top 15 general ML questions](#53-top-15-general-ml-questions)
+  - [5.4 Concept to project lookup](#54-concept-to-project-lookup)
 - [6. Glossary](#6-glossary)
 
 ---
@@ -1220,6 +1225,78 @@ assert at.subheader[0].value == "The sea-face road"
 - **In CI:** every changed app must start without an error.
 - **On our machine:** the files in `tests/` (modules 03 to 09) check more, such as predictions, texts and edge cases. Modules 04 to 09 also run the app with all remote connections blocked, to prove it needs no dataset and no network.
 - **What is missing:** CI does not run the `tests/` folders yet, and module 02 has no tests of its own. Those would be our next steps.
+
+---
+
+## 5. Interview cheat sheet
+
+### 5.1 Sixty-second pitch: Raj
+
+> Hi, I'm Raj. With my partner Bhavesh, I built ML Journey: eight live machine learning apps in one GitHub repo. We follow Microsoft's ML-For-Beginners and add an Indian project to almost every topic.
+>
+> I built four of them: a price predictor, a dish classifier that understands Hindi ingredient names, a sentiment app for English and Hinglish reviews, and a dabbawala who learns his route with reinforcement learning.
+>
+> My favourite lesson came from the dish classifier. The tutorial balanced the data before splitting it. That leaked test information into training. When I fixed the order, the scores dropped and a different model won. Since then, I check for leakage before I trust a score.
+>
+> Every app went through a pull request, automatic checks and a review. Every README lists what the model cannot do. I'd be happy to open any of the apps and show you.
+
+### 5.2 Sixty-second pitch: Bhavesh
+
+> Hi, I'm Bhavesh. With my partner Raj, I built ML Journey: eight live machine learning apps in one GitHub repo, most of them about an Indian problem.
+>
+> I built four of them: a crop recommender in English and Hindi, a mood map of Lata Mangeshkar's songs, an electricity forecast for Indian states, and a fairness audit of a home-loan model.
+>
+> My favourite story is the electricity project. I started with a popular public dataset, and some weeks looked strange. I compared it with the official grid reports. The numbers were real, but only 3 of 503 dates were correct. I changed the source, and then estimated that the lockdown cut demand by about 16 percent, with an honest range around it.
+>
+> That is how I like to work: check the data first, compare with a simple baseline, and say clearly what the model cannot know. I also review and merge our pull requests.
+
+### 5.3 Top 15 general ML questions
+
+| # | Question | Short answer | Our example |
+|---|---|---|---|
+| 1 | What is the difference between supervised and unsupervised learning? | Supervised learns from examples with answers. Unsupervised finds groups without answers. | 03 has crop labels; 05 has no mood labels |
+| 2 | Regression or classification? | Number or category. | 02 does both: price (number) and colour (category) |
+| 3 | What is overfitting, and how do you spot it? | The model learns noise. It looks good on one set and worse on new data. Cross-validation shows it. | 02: the polynomial model with the middle feature sets |
+| 4 | Why cross-validation? | One split can be lucky. Several splits give an average and a spread. | 02, 03, 04, 06 and 09 choose or score models with it |
+| 5 | What is data leakage? | The model sees information it will not have in real life. | 04: SMOTE before the split; 06: the title column |
+| 6 | When is accuracy a bad metric? | When one class is much bigger. | 04: "always vegetarian" gets 0.886 |
+| 7 | Precision or recall? | Precision when false alarms are costly, recall when misses are costly. | 02: class weights raise recall to 97% and lower precision to 64% |
+| 8 | What is macro F1? | The plain average of each class's F1. Small classes count as much as big ones. | 06: chosen because neutral is only 8.3% of reviews |
+| 9 | Why do you need a baseline? | Without one, a score means nothing. | 07: naive forecasts; 09: the one-line credit rule |
+| 10 | How do you choose k in K-Means? | Use several signals: elbow, silhouette and stability. | 05: all three point to k = 5 |
+| 11 | When do you need scaling? | When the model uses distances or margins, such as KNN, K-Means or SVM. Trees do not need it. | 05: without scaling, one wide column decided the clusters |
+| 12 | Random forest or logistic regression? | Try both. Forests catch complex patterns; logistic regression is easier to explain and often enough. | 03: the forest wins; 04 and 09: logistic regression is as good or better |
+| 13 | How do you validate a time series model? | Train on the past, test on the future. Never shuffle. | 07: trained on 2017–2019, tested on early 2020 |
+| 14 | What are exploration and exploitation? | Trying something new, or using what you know. You need both. | 08: ε goes from 1 to 0.05 |
+| 15 | How do you check a model for bias? | Compare its results per group, look for proxies, and ask who pays for a repair. | 09: the whole project |
+
+### 5.4 Concept to project lookup
+
+| Concept | Where to find it |
+|---|---|
+| Aspect-based sentiment | [06](#module-06-review-radar) |
+| Baselines | All; strongest in [04](#module-04-desi-dish-detective), [07](#module-07-urja-drishti) and [09](#module-09-nyay-lens) |
+| Calibration | [06](#module-06-review-radar) |
+| Class imbalance | [02](#module-02-pumpkin-price-predictor) (colour), [04](#module-04-desi-dish-detective), [06](#module-06-review-radar) |
+| Counterfactual and placebo test | [07](#module-07-urja-drishti) |
+| Cross-validation | [02](#module-02-pumpkin-price-predictor), [03](#module-03-fasal-salah), [04](#module-04-desi-dish-detective), [06](#module-06-review-radar), [09](#module-09-nyay-lens) |
+| Data leakage | [02](#module-02-pumpkin-price-predictor), [04](#module-04-desi-dish-detective), [06](#module-06-review-radar) |
+| Data licences | [4.5](#45-data-licences-commit-the-data-or-only-the-model) |
+| Data quality check | [07](#module-07-urja-drishti) (dates), [05](#module-05-lata-sur-sangam) (release dates) |
+| Explaining a prediction | [04](#module-04-desi-dish-detective), [06](#module-06-review-radar), [09](#module-09-nyay-lens) |
+| Fairness metrics and repair | [09](#module-09-nyay-lens) |
+| Flask and Streamlit | [03](#module-03-fasal-salah) |
+| K-Means, silhouette, PCA | [05](#module-05-lata-sur-sangam) |
+| Linear and polynomial regression | [02](#module-02-pumpkin-price-predictor) |
+| Logistic regression | [02](#module-02-pumpkin-price-predictor), [03](#module-03-fasal-salah), [04](#module-04-desi-dish-detective), [06](#module-06-review-radar), [09](#module-09-nyay-lens) |
+| ONNX export | [04](#module-04-desi-dish-detective) |
+| Prediction intervals | [07](#module-07-urja-drishti) |
+| Q-learning, rewards, random seeds | [08](#module-08-dabbawala-q) |
+| Random forest | [03](#module-03-fasal-salah), [04](#module-04-desi-dish-detective), [09](#module-09-nyay-lens) |
+| SARIMA and SVR | [07](#module-07-urja-drishti) |
+| SMOTE | [04](#module-04-desi-dish-detective) |
+| Testing and CI | [4.3](#43-ci-checks), [4.6](#46-testing-with-apptest) |
+| TF-IDF and n-grams | [06](#module-06-review-radar) |
 
 ---
 
