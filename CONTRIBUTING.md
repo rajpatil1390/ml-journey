@@ -8,8 +8,8 @@ ML-For-Beginners curriculum in 10 days. Every module becomes a deployed mini-pro
 | Raj     | [rajpatil1390](https://github.com/rajpatil1390)                | `raj/`        |
 | Bhavesh | [bhaveshvinodpatil20](https://github.com/bhaveshvinodpatil20)  | `bhavesh/`    |
 
-Module owners: Raj owns 02, 04, 06, 08. Bhavesh owns 03, 05, 07. Modules 01 (intro) and
-09 (real-world) are shared by both. The partner who did not write a change reviews it.
+Module owners: Raj owns 02, 04, 06, 08. Bhavesh owns 03, 05, 07, 09. Module 01 (intro) is
+shared by both. The partner who did not write a change reviews it.
 
 These rules are not optional and apply to everyone working in this repo, people and AI assistants alike.
 If a task conflicts with them, stop and ask before going ahead.
