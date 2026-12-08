@@ -15,7 +15,6 @@ Run from the repo root, the same way Streamlit Community Cloud does:
 """
 
 import json
-import random
 import time
 from pathlib import Path
 
@@ -39,8 +38,8 @@ from src.qlearning import (
     load_q_tables,
     q_policy,
     random_policy,
-    run_trip,
     train_q_learning,
+    typical_trip,
     value_iteration,
 )
 from src.views import agents_chart, grid_html, learning_curve, q_heatmap
@@ -106,6 +105,13 @@ def compare_agents(monsoon: float, episodes: int) -> pd.DataFrame:
     return pd.DataFrame(rows)
 
 
+@st.cache_data(show_spinner=False, max_entries=64)
+def sample_trip(monsoon: float, episodes: int):
+    """The trip to draw and play: a typical one of the test trips behind the average."""
+    q, _, _ = get_q_table(monsoon, episodes)
+    return typical_trip(q_policy(q), monsoon, runs=TEST_TRIPS)
+
+
 def describe(path) -> str:
     tiles = [MUMBAI_MAP[r][c] for r, c in path]
     parts = [f"{len(path) - 1} moves", f"{tiles.count(POTHOLE)} potholes",
@@ -143,7 +149,7 @@ with st.sidebar:
 q, log, source = get_q_table(monsoon, episodes)
 results = compare_agents(monsoon, episodes)
 minutes = results.set_index("agent")["avg minutes"]
-trip = run_trip(DabbawalaEnv(monsoon=monsoon, seed=7), q_policy(q), random.Random(7))
+trip = sample_trip(monsoon, episodes)
 
 st.sidebar.caption(f"Q-table {source}.")
 
@@ -171,8 +177,11 @@ with route_tab:
         clock = st.empty()
     with right:
         st.subheader(f"The {route_name(trip.path)}")
-        st.write(f"{describe(trip.path)}. One test trip at p = {monsoon}: "
+        st.write(f"{describe(trip.path)}. A typical test trip at p = {monsoon}: "
                  f"**{trip.minutes} minutes**, {'on time ✅' if trip.on_time else 'late ⏰'}.")
+        if trip.on_time and monsoon > 0 and any(MUMBAI_MAP[r][c] == POTHOLE for r, c in trip.path):
+            st.write(f"Every slip adds {REWARDS.slip_delay} minutes, so the average over "
+                     f"{TEST_TRIPS} trips is {minutes['Q-learning']:.1f}.")
         notes = [f"minute {trip.clocks[i + 1]}: {EVENT_TEXT[e]}"
                  for i, e in enumerate(trip.events) if EVENT_TEXT[e]]
         if notes:

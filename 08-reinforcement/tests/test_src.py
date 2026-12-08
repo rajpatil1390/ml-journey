@@ -44,6 +44,7 @@ from src.qlearning import (  # noqa: E402
     running_mean,
     save_q_tables,
     train_q_learning,
+    typical_trip,
     value_iteration,
 )
 
@@ -152,6 +153,13 @@ def test_saved_q_tables_match_a_fresh_training_run():
         fresh, fresh_log = train_q_learning(monsoon, card["episodes"], seed=card["seed"])
         assert np.array_equal(q, fresh) and np.array_equal(log.minutes, fresh_log.minutes)
         assert card["routes"][f"{monsoon:.2f}"] == route_name(greedy_route(q).path)
+
+
+def test_typical_trip_is_the_one_closest_to_the_average():
+    policy = q_policy(load_q_tables(MODELS_DIR / "q_tables.npz")[0.1][0])
+    average = evaluate(policy, 0.1)["avg_minutes"]
+    # Trips on the pothole lane take 15 minutes plus 8 per slip; the average is about 18.
+    assert 17 < average < 19 and typical_trip(policy, 0.1).minutes == 15
 
 
 def test_save_and_load_round_trip():
