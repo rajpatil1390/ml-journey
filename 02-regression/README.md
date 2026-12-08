@@ -149,7 +149,12 @@ streamlit run 02-regression/app.py
 
 ### Tests
 
-No test files yet. CI smoke-runs the app with Streamlit's AppTest on every pull request that changes this module.
+Unit tests and Streamlit AppTest, no browser and no network needed. CI runs them on every pull request that changes this module. The same commands work in PowerShell and bash:
+
+```bash
+python 02-regression/tests/test_src.py
+python 02-regression/tests/test_app.py
+```
 
 ## Project structure
 
@@ -167,9 +172,10 @@ No test files yet. CI smoke-runs the app with Streamlit's AppTest on every pull 
 │   ├── data.py        # loading, cleaning, one-row input frames for the app
 │   ├── models.py      # pipelines, metrics, the price-model comparison
 │   └── train.py       # `python -m src.train`: trains and saves both models
-└── models/
-    ├── price_model.joblib   # polynomial regression bundle
-    └── color_model.joblib   # logistic regression bundle
+├── models/
+│   ├── price_model.joblib   # polynomial regression bundle
+│   └── color_model.joblib   # logistic regression bundle
+└── tests/             # unit tests for src/ and models/, offline AppTest tests for app.py
 ```
 
 ## What I learned
