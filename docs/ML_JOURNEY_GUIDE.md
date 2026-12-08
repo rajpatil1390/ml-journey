@@ -538,7 +538,7 @@ For the region, it reads the logistic regression coefficients of your ingredient
 
 ### Module 05: Lata Sur Sangam
 
-*Clustering · Owner: Bhavesh*
+*Clustering · Owner: Bhavesh · Built with Raj Patil (pair programming)*
 
 #### The problem
 
