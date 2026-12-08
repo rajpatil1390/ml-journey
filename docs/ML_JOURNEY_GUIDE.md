@@ -326,7 +326,7 @@ Because only 64% of its "white" calls are right, and accuracy and F1 both drop. 
 
 ### Module 03: Fasal Salah
 
-*Classification in a web app · Owner: Bhavesh*
+*Classification in a web app · Owner: Bhavesh · Built with Raj Patil (pair programming)*
 
 #### The problem
 
