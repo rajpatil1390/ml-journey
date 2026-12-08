@@ -5,7 +5,7 @@
 ![Python](https://img.shields.io/badge/Python-3.12-3776AB?logo=python&logoColor=white)
 ![Gymnasium](https://img.shields.io/badge/Gymnasium-1.4-0081A5?logo=openaigym&logoColor=white)
 ![Streamlit](https://img.shields.io/badge/Streamlit-1.67-FF4B4B?logo=streamlit&logoColor=white)
-[![Live Demo](https://img.shields.io/badge/Live_Demo-coming_soon-lightgrey?logo=streamlit&logoColor=white)](#live-demo)
+[![Live Demo](https://img.shields.io/badge/Live_Demo-open_app-2ea44f?logo=streamlit&logoColor=white)](https://dabbawala-q.streamlit.app/)
 
 **Module 08: Reinforcement Learning**, part of [ML Journey](../README.md), our 10-day run through Microsoft's ML-For-Beginners where every module ships as a deployed app.
 
@@ -16,11 +16,11 @@ The module has two tracks:
 
 ## Live Demo
 
-_Not deployed yet. The link goes here after the first deploy to Streamlit Community Cloud (TODO)._
+**[Open the app](https://dabbawala-q.streamlit.app/)**
 
-<!-- Save a screenshot of the running app as screenshot.png in this folder, then uncomment: -->
-<!-- ![Screenshot of the Dabbawala Q app](screenshot.png) -->
-_Screenshot: TODO, add after the first deploy._
+![Screenshot of Dabbawala Q at monsoon intensity 0.3: Q-learning delivers in 19.0 minutes on average, the map app (BFS) in 36.0 and random moves in 61.4; the emoji map shows the learned route in taxi yellow along the clear sea-face road, around the traffic jams and the potholes](screenshot.png)
+
+_Screenshot of the deployed app on Streamlit Community Cloud, with the monsoon slider at p = 0.3._
 
 ## Problem
 
