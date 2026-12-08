@@ -102,7 +102,8 @@ Every module folder (`01-intro` … `09-real-world`) has exactly this shape:
 - The scikit-learn version used to train must equal the pinned one, or the pickled model may
   not load. Retrain after bumping scikit-learn.
 - CI (`.github/workflows/ci.yml`) installs each changed module's requirements, parses and
-  smoke-runs `app.py`, and runs ruff. It must be green before merge.
+  smoke-runs `app.py`, runs the module's `tests/test_*.py` files, and runs ruff. It must be green
+  before merge.
 
 ## 7. Documentation
 

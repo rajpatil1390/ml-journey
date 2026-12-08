@@ -1097,7 +1097,7 @@ ml-journey/
 │   ├── data/              # small data we are allowed to share
 │   ├── src/               # code shared by the notebooks and the app
 │   ├── models/            # trained models and model cards
-│   └── tests/             # modules 03 to 09
+│   └── tests/             # modules 02 to 09
 ├── docs/                  # README template and this guide
 ├── .github/               # CI workflow, PR and issue templates
 └── CONTRIBUTING.md        # our working rules
@@ -1144,7 +1144,7 @@ flowchart LR
     DET --> LAY["Check the layout<br/>and pinned requirements"]
     LAY --> INS["Install this module's packages"]
     INS --> PAR["Parse app.py"]
-    PAR --> SMK["Smoke-run the app<br/>with AppTest"]
+    PAR --> SMK["Smoke-run the app with AppTest,<br/>then run the module's tests"]
     LINT --> OK["CI passed"]
     SMK --> OK
     OK --> MER["Merge is allowed<br/>after one approval"]
@@ -1222,9 +1222,9 @@ assert not at.exception
 assert at.subheader[0].value == "The sea-face road"
 ```
 
-- **In CI:** every changed app must start without an error.
-- **On our machine:** the files in `tests/` (modules 03 to 09) check more, such as predictions, texts and edge cases. Modules 04 to 09 also run the app with all remote connections blocked, to prove it needs no dataset and no network.
-- **What is missing:** CI does not run the `tests/` folders yet, and module 02 has no tests of its own. Those would be our next steps.
+- **What the tests check:** the files in `tests/` (modules 02 to 09) check predictions, texts and edge cases. Modules 02 and 04 to 09 also run the app with all remote connections blocked, to prove it needs no network.
+- **In CI:** every changed module's app must start without an error, and then all its tests must pass. One failing test fails the pull request, so it cannot be merged.
+- **On our machine:** the same files run as plain scripts from the repo root, for example `python 02-regression/tests/test_app.py`.
 
 ---
 

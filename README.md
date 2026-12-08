@@ -56,8 +56,8 @@ Each project takes one topic from raw data to a live app, with a write-up of wha
 | Reinforcement learning | [08](08-reinforcement/): Q-learning checked against the exact optimum |
 | Responsible AI | [09](09-real-world/): fairness audit, proxies, mitigation and its cost |
 | Deployment | Eight apps on Streamlit Community Cloud, each with its own pinned requirements |
-| CI | [GitHub Actions](.github/workflows/ci.yml): lint, pinned requirements and an app smoke run on pull requests |
-| Testing | Streamlit AppTest and unit tests in modules 03 to 09 |
+| CI | [GitHub Actions](.github/workflows/ci.yml): lint, pinned requirements, an app smoke run and each changed module's tests on pull requests |
+| Testing | Streamlit AppTest and unit tests in modules 02 to 09, run in CI |
 | Collaboration | Protected `main`, pull requests, required approval, Conventional Commits |
 
 ## How we work
@@ -66,7 +66,7 @@ Each project takes one topic from raw data to a live app, with a write-up of wha
 flowchart LR
     B["Branch<br/>from main"] --> PR["Pull request"]
     PR --> R["Review<br/>one approval"]
-    PR --> CI["CI<br/>lint + app smoke run"]
+    PR --> CI["CI<br/>lint + app smoke run + tests"]
     R --> M["Rebase and merge<br/>to main"]
     CI --> M
     M --> D["Streamlit<br/>Community Cloud"]
