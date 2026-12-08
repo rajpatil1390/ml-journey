@@ -3,3 +3,7 @@
 ruff==0.17.6
 jupyterlab==4.6.6
 ipykernel==7.4.0
+
+# Visual guide (docs/visual/build.py). Needs an installed Edge or Chrome.
+playwright==1.65.3
+qrcode==8.2
