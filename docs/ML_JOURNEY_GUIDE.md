@@ -229,7 +229,7 @@ Every project section has the same parts: problem, concepts, how it works, what 
 
 ### Module 02: Pumpkin Price Predictor
 
-*Regression · Owner: Raj*
+*Regression · Owner: Raj · Built with Bhavesh Patil (pair programming)*
 
 #### The problem
 
