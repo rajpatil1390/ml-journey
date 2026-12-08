@@ -153,17 +153,17 @@ trip = sample_trip(monsoon, episodes)
 
 st.sidebar.caption(f"Q-table {source}.")
 
-c1, c2, c3, c4 = st.columns(4)
+# Full width, because st.metric cuts long text off ("sea-face ro…").
+st.markdown(f"#### Learned route: {route_name(trip.path)}")
+c1, c2, c3 = st.columns(3)
 q_minutes = minutes["Q-learning"]
-c1.metric("Q-learning delivery", f"{q_minutes:.1f} min", border=True,
+c1.metric("Q-learning delivery", f"{q_minutes:.1f} min", border=True, height="stretch",
           help=f"Average over {TEST_TRIPS} test trips with the learned policy, no exploring.")
 for column, agent, label in ((c2, "BFS shortest path (ignores jams)", "Map app (BFS) delivery"),
                              (c3, "Random moves", "Random delivery")):
     column.metric(label, f"{minutes[agent]:.1f} min", f"{minutes[agent] - q_minutes:+.1f} min",
-                  delta_color="inverse", border=True,
+                  delta_color="inverse", border=True, height="stretch",
                   help="Difference from Q-learning; late trips count until the deadline.")
-c4.metric("Learned route", route_name(trip.path), border=True,
-          help="Which street the learned policy takes.")
 
 route_tab, q_tab, curve_tab, compare_tab, how_tab = st.tabs([
     ":material/route: Route", ":material/grid_on: Q-values", ":material/show_chart: Learning curve",
