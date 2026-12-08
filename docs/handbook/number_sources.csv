@@ -1,0 +1,1126 @@
+page,number,kind,file,place,text
+cover,8,result,README.md,line 3,8live ML apps
+cover,7,result,README.md,line 3,7with an Indian twist
+cover,1,label,,,We followed Microsoft’s free ML-For-Beginners course and turned eight of its topics into s
+cover,12,label,,,We followed Microsoft’s free ML-For-Beginners course and turned eight of its topics into s
+cover,02,label,,,02 Regression
+cover,03,label,,,03 Classification
+cover,04,label,,,04 Classification
+cover,05,label,,,05 Clustering
+cover,06,label,,,06 NLP
+cover,07,label,,,07 Time series
+cover,08,label,,,08 Reinforcement learning
+cover,09,label,,,09 Responsible AI
+cover,08,label,,,"Figure A1. One small plot per project, drawn from its own data or results. In 08: the star"
+glance,02,label,,,02
+glance,03,label,,,03
+glance,04,label,,,04
+glance,05,label,,,05
+glance,06,label,,,06
+glance,07,label,,,07
+glance,08,label,,,08
+glance,09,label,,,09
+glance,01,result,README.md,line 38,And module 01?
+glance,02,result,01-intro/README.md,line 3,"It holds our notes on the four introduction lessons. It has no app, so the projects start "
+glance,01,label,,,Source: README.md and 01-intro/README.md2
+glance,2,label,,,Source: README.md and 01-intro/README.md2
+A02,02,label,,,Part A: OverviewModule 02
+A02,9.44,result,02-regression/README.md,line 77,9.44
+A02,1.49,result,02-regression/README.md,line 18,1.49
+A02,20%,result,02-regression/README.md,line 72,"Average miss in US$ per bushel, from date only to all inputsTested on a held-out 20% of 41"
+A02,415,result,02-regression/README.md,line 62,"Average miss in US$ per bushel, from date only to all inputsTested on a held-out 20% of 41"
+A02,9.44,result,02-regression/README.md,line 77,9.44
+A02,3.37,result,02-regression/README.md,line 78,3.37
+A02,2.57,result,02-regression/README.md,line 79,2.57
+A02,1.91,result,02-regression/README.md,line 80,1.91
+A02,1.49,result,02-regression/README.md,line 18,1.49
+A02,2016,result,02-regression/README.md,line 112,"Variety helps most. Part of the gain from “package” is our own doing, because we use the p"
+A02,2017,result,02-regression/README.md,line 112,"Variety helps most. Part of the gain from “package” is our own doing, because we use the p"
+A02,02,label,,,"Source: 02-regression/README.md, Results and Limitations3"
+A02,3,label,,,"Source: 02-regression/README.md, Results and Limitations3"
+A03,03,label,,,Part A: OverviewModule 03
+A03,0.993,result,03-web-app/README.md,line 23,0.993
+A03,22,result,03-web-app/README.md,line 32,"Test accuracy on a synthetic dataset, not on real farmsRandom forest, 22 crops, 3 of 440 h"
+A03,3,result,03-web-app/README.md,line 23,"Test accuracy on a synthetic dataset, not on real farmsRandom forest, 22 crops, 3 of 440 h"
+A03,440,result,03-web-app/README.md,line 23,"Test accuracy on a synthetic dataset, not on real farmsRandom forest, 22 crops, 3 of 440 h"
+A03,0.31,result,03-web-app/README.md,line 110,0.31
+A03,0.21,result,03-web-app/README.md,line 110,0.21
+A03,0.17,result,03-web-app/README.md,line 110,0.17
+A03,0.16,result,03-web-app/README.md,line 110,0.16
+A03,0.12,result,03-web-app/README.md,line 110,0.12
+A03,0.01,result,03-web-app/README.md,line 110,0.01
+A03,0.005,result,03-web-app/README.md,line 110,0.005
+A03,03,label,,,"Source: 03-web-app/README.md, Results and Limitations4"
+A03,4,label,,,"Source: 03-web-app/README.md, Results and Limitations4"
+A04,04,label,,,Part A: OverviewModule 04
+A04,0.761,result,04-classification/README.md,line 159,0.761
+A04,735,result,04-classification/README.md,line 154,"Macro-F1 for five cuisines, after we removed a leakTested on 735 real recipes. Always gues"
+A04,0.098,result,04-classification/README.md,line 158,"Macro-F1 for five cuisines, after we removed a leakTested on 735 real recipes. Always gues"
+A04,0.6,axis,,,0.6
+A04,0.7,axis,,,0.7
+A04,0.8,axis,,,0.8
+A04,0.808,result,04-classification/README.md,line 159,0.808
+A04,0.761,result,04-classification/README.md,line 159,0.761
+A04,0.828,result,04-classification/README.md,line 160,0.828
+A04,0.752,result,04-classification/README.md,line 160,0.752
+A04,0.815,result,04-classification/README.md,line 161,0.815
+A04,0.745,result,04-classification/README.md,line 161,0.745
+A04,0.785,result,04-classification/README.md,line 162,0.785
+A04,0.717,result,04-classification/README.md,line 162,0.717
+A04,0.660,result,04-classification/README.md,line 163,0.660
+A04,0.658,result,04-classification/README.md,line 163,0.658
+A04,0.726,result,04-classification/README.md,line 164,0.726
+A04,0.639,result,04-classification/README.md,line 164,0.639
+A04,04,label,,,"Source: 04-classification/README.md, Results5"
+A04,5,label,,,"Source: 04-classification/README.md, Results5"
+A05,05,label,,,Part A: OverviewModule 05
+A05,0.225,result,05-clustering/README.md,line 23,0.225
+A05,176,result,05-clustering/README.md,line 94,"Silhouette score of our five moods: they overlap176 songs, K-Means. The best score for k ="
+A05,2,result,05-clustering/README.md,line 238,"Silhouette score of our five moods: they overlap176 songs, K-Means. The best score for k ="
+A05,10,result,05-clustering/README.md,line 132,"Silhouette score of our five moods: they overlap176 songs, K-Means. The best score for k ="
+A05,39,result,05-clustering/README.md,line 193,Soulful and melancholic: 39
+A05,43,result,05-clustering/README.md,line 194,Slow romantic: 43
+A05,43,result,05-clustering/README.md,line 195,Upbeat and playful: 43
+A05,14,result,05-clustering/README.md,line 196,Modern studio sound: 14
+A05,37,result,05-clustering/README.md,line 197,Lilting and swaying: 37
+A05,55%,result,05-clustering/README.md,line 238,Figure A5. Each dot is a song. The map keeps 55% of the spread in the data.
+A05,−1,result,05-clustering/README.md,line 148,"The score runs from −1 to 1. Near 0, many songs sit between two groups. So the moods are r"
+A05,1,result,05-clustering/README.md,line 148,"The score runs from −1 to 1. Near 0, many songs sit between two groups. So the moods are r"
+A05,0,result,05-clustering/README.md,line 148,"The score runs from −1 to 1. Near 0, many songs sit between two groups. So the moods are r"
+A05,05,label,,,Source: 05-clustering/README.md and models/mood_card.json6
+A05,6,label,,,Source: 05-clustering/README.md and models/mood_card.json6
+A06,06,label,,,Part A: OverviewModule 06
+A06,0.596,result,06-nlp/README.md,line 22,0.596
+A06,0.709,result,06-nlp/README.md,line 22,0.709
+A06,"189,856",result,06-nlp/README.md,line 22,"Macro-F1, from a fixed word list (VADER) to our trained model189,856 product reviews, 5-fo"
+A06,5,result,06-nlp/README.md,line 115,"Macro-F1, from a fixed word list (VADER) to our trained model189,856 product reviews, 5-fo"
+A06,0,axis,,,0
+A06,0.5,axis,,,0.5
+A06,1,axis,,,1
+A06,13.6%,result,06-nlp/README.md,line 54,13.6% of reviews
+A06,0.72,result,06-nlp/models/radar_card.json,/cv_scores/VADER (word list)/f1_negative_mean,0.72
+A06,0.85,result,06-nlp/README.md,line 271,0.85
+A06,8.3%,result,06-nlp/README.md,line 54,8.3% of reviews
+A06,0.16,result,06-nlp/README.md,line 162,0.16
+A06,0.33,result,06-nlp/README.md,line 192,0.33
+A06,78.1%,result,06-nlp/README.md,line 54,78.1% of reviews
+A06,0.91,result,06-nlp/models/radar_card.json,/cv_scores/VADER (word list)/f1_positive_mean,0.91
+A06,0.95,result,06-nlp/models/radar_card.json,/cv_scores/Linear SVC/f1_positive_mean,0.95
+A06,0.18%,result,06-nlp/README.md,line 194,"F1 balances false alarms and misses. Macro-F1 averages it over the three classes, so rare "
+A06,06,label,,,Source: 06-nlp/README.md and models/radar_card.json7
+A06,7,label,,,Source: 06-nlp/README.md and models/radar_card.json7
+A07,07,label,,,Part A: OverviewModule 07
+A07,2020,result,07-timeseries/README.md,line 46,How much electricity did India not use in the 2020 lockdown?Nobody can measure a 2020 with
+A07,2020,result,07-timeseries/README.md,line 46,How much electricity did India not use in the 2020 lockdown?Nobody can measure a 2020 with
+A07,−15.8%,result,07-timeseries/README.md,line 24,−15.8%
+A07,25,result,07-timeseries/README.md,line 17,Estimated change in India’s electricity use in the lockdown25 March to 30 June 2020. 90% i
+A07,30,result,07-timeseries/README.md,line 24,Estimated change in India’s electricity use in the lockdown25 March to 30 June 2020. 90% i
+A07,2020,result,07-timeseries/README.md,line 17,Estimated change in India’s electricity use in the lockdown25 March to 30 June 2020. 90% i
+A07,90%,result,07-timeseries/README.md,line 17,Estimated change in India’s electricity use in the lockdown25 March to 30 June 2020. 90% i
+A07,−19.3%,result,07-timeseries/README.md,line 17,Estimated change in India’s electricity use in the lockdown25 March to 30 June 2020. 90% i
+A07,−8.3%,result,07-timeseries/README.md,line 17,Estimated change in India’s electricity use in the lockdown25 March to 30 June 2020. 90% i
+A07,"2,500",axis,,,"2,500"
+A07,"3,000",axis,,,"3,000"
+A07,"3,500",axis,,,"3,500"
+A07,"4,000",axis,,,"4,000"
+A07,2017,result,07-timeseries/README.md,line 100,"The model learned the trend, the seasons and the weekdays from 2017 to mid-March 2020. We "
+A07,2020,result,07-timeseries/README.md,line 275,"The model learned the trend, the seasons and the weekdays from 2017 to mid-March 2020. We "
+A07,24,result,07-timeseries/README.md,line 25,"The model learned the trend, the seasons and the weekdays from 2017 to mid-March 2020. We "
+A07,2019,result,07-timeseries/README.md,line 25,"The model learned the trend, the seasons and the weekdays from 2017 to mid-March 2020. We "
+A07,07,label,,,Source: 07-timeseries/README.md and models/lockdown_daily.csv8
+A07,8,label,,,Source: 07-timeseries/README.md and models/lockdown_daily.csv8
+A08,08,label,,,Part A: OverviewModule 08
+A08,24.3,result,08-reinforcement/README.md,line 114,24.3
+A08,19.0,result,08-reinforcement/README.md,line 16,19.0
+A08,500,result,08-reinforcement/README.md,line 91,"Minutes in heavy rain, from a jam-aware map to Q-learning500 simulated trips each. 19.0 is"
+A08,19.0,result,08-reinforcement/README.md,line 16,"Minutes in heavy rain, from a jam-aware map to Q-learning500 simulated trips each. 19.0 is"
+A08,19,result,08-reinforcement/README.md,line 64,"Sea-face road: 19 moves, clear"
+A08,9,result,08-reinforcement/README.md,line 64,"Main road: 9 moves, three jams"
+A08,15,result,08-reinforcement/README.md,line 64,Pothole lane: 15 moves
+A08,61.3,result,08-reinforcement/README.md,line 112,Random moves take 61.3 minutes: the deadline stops almost every trip. The shortest path ta
+A08,36.0,result,08-reinforcement/README.md,line 23,Random moves take 61.3 minutes: the deadline stops almost every trip. The shortest path ta
+A08,15.0,result,08-reinforcement/README.md,line 23,Random moves take 61.3 minutes: the deadline stops almost every trip. The shortest path ta
+A08,08,label,,,"Source: 08-reinforcement/README.md, Results9"
+A08,9,label,,,"Source: 08-reinforcement/README.md, Results9"
+A09,09,label,,,Part A: OverviewModule 09
+A09,0.346,result,09-real-world/README.md,line 181,0.346
+A09,0.036,result,09-real-world/README.md,line 182,0.036
+A09,0.70,result,09-real-world/README.md,line 17,"Approval gap between property areas, before and after a repairStrict cut-off 0.70. Accurac"
+A09,0.733,result,09-real-world/README.md,line 181,"Approval gap between property areas, before and after a repairStrict cut-off 0.70. Accurac"
+A09,0.736,result,09-real-world/README.md,line 182,"Approval gap between property areas, before and after a repairStrict cut-off 0.70. Accurac"
+A09,0.5,axis,,,0.5
+A09,0.7,axis,,,0.7
+A09,0.9,axis,,,0.9
+A09,0.51,result,09-real-world/README.md,line 158,0.51
+A09,0.70,result,09-real-world/README.md,line 17,0.70
+A09,0.66,result,09-real-world/README.md,line 160,0.66
+A09,0.74,result,09-real-world/README.md,line 155,0.74
+A09,0.86,result,09-real-world/README.md,line 159,0.86
+A09,0.73,result,09-real-world/README.md,line 154,0.73
+A09,0,result,09-real-world/README.md,line 97,The gap is the highest approval rate minus the lowest; 0 is equal. The repair gives each a
+A09,614,result,09-real-world/README.md,line 214,The gap is the highest approval rate minus the lowest; 0 is equal. The repair gives each a
+A09,09,label,,,Source: 09-real-world/README.md and models/fairness_metrics.json10
+A09,10,label,,,Source: 09-real-world/README.md and models/fairness_metrics.json10
+workflow,02,label,,,"Pumpkin Price Predictor (02), Desi Dish Detective (04), Review Radar (06), Dabbawala Q (08"
+workflow,04,label,,,"Pumpkin Price Predictor (02), Desi Dish Detective (04), Review Radar (06), Dabbawala Q (08"
+workflow,06,label,,,"Pumpkin Price Predictor (02), Desi Dish Detective (04), Review Radar (06), Dabbawala Q (08"
+workflow,08,label,,,"Pumpkin Price Predictor (02), Desi Dish Detective (04), Review Radar (06), Dabbawala Q (08"
+workflow,03,label,,,"Fasal Salah (03), Lata Sur Sangam (05), Urja Drishti (07), Nyay Lens (09)"
+workflow,05,label,,,"Fasal Salah (03), Lata Sur Sangam (05), Urja Drishti (07), Nyay Lens (09)"
+workflow,07,label,,,"Fasal Salah (03), Lata Sur Sangam (05), Urja Drishti (07), Nyay Lens (09)"
+workflow,09,label,,,"Fasal Salah (03), Lata Sur Sangam (05), Urja Drishti (07), Nyay Lens (09)"
+workflow,4,label,,,"Source: README.md and docs/ML_JOURNEY_GUIDE.md, section 411"
+workflow,11,label,,,"Source: README.md and docs/ML_JOURNEY_GUIDE.md, section 411"
+contents,1,label,,,"1Foundations: learning, types, testing, metrics13 to 17"
+contents,13,label,,,"1Foundations: learning, types, testing, metrics13 to 17"
+contents,17,label,,,"1Foundations: learning, types, testing, metrics13 to 17"
+contents,2,label,,,"2Pumpkin Price Predictor: lines, curves and least squares18 to 20"
+contents,18,label,,,"2Pumpkin Price Predictor: lines, curves and least squares18 to 20"
+contents,20,label,,,"2Pumpkin Price Predictor: lines, curves and least squares18 to 20"
+contents,3,label,,,3Fasal Salah: decision trees and random forests21 to 23
+contents,21,label,,,3Fasal Salah: decision trees and random forests21 to 23
+contents,23,label,,,3Fasal Salah: decision trees and random forests21 to 23
+contents,4,label,,,4Desi Dish Detective: logistic regression and the SMOTE leak24 to 26
+contents,24,label,,,4Desi Dish Detective: logistic regression and the SMOTE leak24 to 26
+contents,26,label,,,4Desi Dish Detective: logistic regression and the SMOTE leak24 to 26
+contents,5,label,,,5Lata Sur Sangam: K-Means and the silhouette27 to 29
+contents,27,label,,,5Lata Sur Sangam: K-Means and the silhouette27 to 29
+contents,29,label,,,5Lata Sur Sangam: K-Means and the silhouette27 to 29
+contents,6,label,,,6Review Radar: TF-IDF and Linear SVC30 to 32
+contents,30,label,,,6Review Radar: TF-IDF and Linear SVC30 to 32
+contents,32,label,,,6Review Radar: TF-IDF and Linear SVC30 to 32
+contents,7,label,,,7Urja Drishti: SARIMA and a counterfactual33 to 35
+contents,33,label,,,7Urja Drishti: SARIMA and a counterfactual33 to 35
+contents,35,label,,,7Urja Drishti: SARIMA and a counterfactual33 to 35
+contents,8,label,,,8Dabbawala Q: Q-learning36 to 38
+contents,36,label,,,8Dabbawala Q: Q-learning36 to 38
+contents,38,label,,,8Dabbawala Q: Q-learning36 to 38
+contents,9,label,,,9Nyay Lens: measuring and repairing unfairness39 to 41
+contents,39,label,,,9Nyay Lens: measuring and repairing unfairness39 to 41
+contents,41,label,,,9Nyay Lens: measuring and repairing unfairness39 to 41
+contents,10,label,,,"10Engineering: checks, deployment, tests, licences42 to 43"
+contents,42,label,,,"10Engineering: checks, deployment, tests, licences42 to 43"
+contents,43,label,,,"10Engineering: checks, deployment, tests, licences42 to 43"
+contents,15,label,,,Revision: summaries and 15 interview questions44 to 46
+contents,44,label,,,Revision: summaries and 15 interview questions44 to 46
+contents,46,label,,,Revision: summaries and 15 interview questions44 to 46
+contents,47,label,,,Sources and numbers47
+contents,48,label,,,All live links48
+contents,12,label,,,Source: the chapters themselves12
+foundations-1,1,label,,,Chapter 1: FoundationsLearning from examples
+foundations-1,1.1,label,,,Figure 1.1. Normal programming (top) and machine learning (bottom).
+foundations-1,4,result,docs/ML_JOURNEY_GUIDE.md,line 521,"In chapter 4, a one-line rule (is there meat, fish or egg?) does as well as our trained mo"
+foundations-1,9,result,docs/ML_JOURNEY_GUIDE.md,line 1265,"In chapter 4, a one-line rule (is there meat, fish or egg?) does as well as our trained mo"
+foundations-1,01,result,docs/ML_JOURNEY_GUIDE.md,line 68,Module 01 of our repo holds notes on the four introduction lessons of the course. This cha
+foundations-1,2,label,,,"Source: docs/ML_JOURNEY_GUIDE.md, section 2, and 01-intro/README.md13"
+foundations-1,01,label,,,"Source: docs/ML_JOURNEY_GUIDE.md, section 2, and 01-intro/README.md13"
+foundations-1,13,label,,,"Source: docs/ML_JOURNEY_GUIDE.md, section 2, and 01-intro/README.md13"
+foundations-2,1,label,,,Chapter 1: FoundationsTypes of ML
+foundations-2,02,label,,,Regressiona number: 02
+foundations-2,03,label,,,"Classification03, 04, 09"
+foundations-2,04,label,,,"Classification03, 04, 09"
+foundations-2,09,label,,,"Classification03, 04, 09"
+foundations-2,07,label,,,Time seriesa number: 07
+foundations-2,06,label,,,NLPa text’s class: 06
+foundations-2,05,label,,,Clusteringgroups: 05
+foundations-2,08,label,,,Q-learninga route: 08
+foundations-2,1.2,label,,,"Figure 1.2. Types of machine learning, with our module numbers and chapter colours."
+foundations-2,1.1,label,,,Table 1.1. The same types in everyday life.
+foundations-2,2.3,label,,,"Source: docs/ML_JOURNEY_GUIDE.md, section 2.314"
+foundations-2,14,label,,,"Source: docs/ML_JOURNEY_GUIDE.md, section 2.314"
+foundations-3,1,label,,,Chapter 1: FoundationsThe workflow
+foundations-3,1,label,,,"1. Problemwhat you predict, and for whom"
+foundations-3,2,label,,,2. Datacheck the licence and the dates
+foundations-3,3,label,,,"3. Cleaningfix units, gaps and spellings"
+foundations-3,4,label,,,4. Featureswhat the model may see
+foundations-3,5,label,,,5. Splithide some rows from the model
+foundations-3,6,label,,,"6. Modelstart simple, then compare"
+foundations-3,7,label,,,7. Evaluationpick a metric that fits
+foundations-3,8,label,,,"8. Deploymentsave the model, build the app"
+foundations-3,1.3,label,,,"Figure 1.3. The eight steps. If the evaluation is not good enough, go back to the features"
+foundations-3,1.2,label,,,Table 1.2. Where each step mattered most for us.
+foundations-3,07,label,,,07
+foundations-3,04,label,,,04
+foundations-3,365,result,docs/ML_JOURNEY_GUIDE.md,line 123,365 ingredient spellings became 190
+foundations-3,190,result,docs/ML_JOURNEY_GUIDE.md,line 123,365 ingredient spellings became 190
+foundations-3,09,label,,,09
+foundations-3,04,label,,,04
+foundations-3,06,label,,,06
+foundations-3,03,label,,,03
+foundations-3,2.2,label,,,"Source: docs/ML_JOURNEY_GUIDE.md, section 2.215"
+foundations-3,15,label,,,"Source: docs/ML_JOURNEY_GUIDE.md, section 2.215"
+foundations-4,1,label,,,Chapter 1: FoundationsTesting
+foundations-4,1,label,,,Round 1
+foundations-4,1,label,,,score 1
+foundations-4,2,label,,,Round 2
+foundations-4,2,label,,,score 2
+foundations-4,3,label,,,Round 3
+foundations-4,3,label,,,score 3
+foundations-4,4,label,,,Round 4
+foundations-4,4,label,,,score 4
+foundations-4,5,label,,,Round 5
+foundations-4,5,label,,,score 5
+foundations-4,1.4,label,,,Figure 1.4. Cross-validation with 5 folds. Dark: test part. Light: training parts.
+foundations-4,5,result,docs/ML_JOURNEY_GUIDE.md,line 180,Figure 1.4. Cross-validation with 5 folds. Dark: test part. Light: training parts.
+foundations-4,1,label,,,CV score=1k∑i=1kscorei
+foundations-4,1,label,,,CV score=1k∑i=1kscorei
+foundations-4,1.1,label,,,(1.1)
+foundations-4,2,label,,,One split can be lucky. Cross-validation tests on every part once and takes the average. W
+foundations-4,3,label,,,One split can be lucky. Cross-validation tests on every part once and takes the average. W
+foundations-4,4,label,,,One split can be lucky. Cross-validation tests on every part once and takes the average. W
+foundations-4,6,label,,,One split can be lucky. Cross-validation tests on every part once and takes the average. W
+foundations-4,9,label,,,One split can be lucky. Cross-validation tests on every part once and takes the average. W
+foundations-4,6,result,docs/ML_JOURNEY_GUIDE.md,line 112,"The model sees information it will not have in real life. In chapter 6, one column is a st"
+foundations-4,96.6%,result,docs/ML_JOURNEY_GUIDE.md,line 734,"The model sees information it will not have in real life. In chapter 6, one column is a st"
+foundations-4,4,result,docs/ML_JOURNEY_GUIDE.md,line 309,"The model sees information it will not have in real life. In chapter 6, one column is a st"
+foundations-4,2.4,label,,,"Source: docs/ML_JOURNEY_GUIDE.md, section 2.416"
+foundations-4,16,label,,,"Source: docs/ML_JOURNEY_GUIDE.md, section 2.416"
+foundations-5,1,label,,,Chapter 1: FoundationsMetrics
+foundations-5,1.3,label,,,Table 1.3. Test results of our pumpkin colour model. We look for white pumpkins.
+foundations-5,23,result,docs/ML_JOURNEY_GUIDE.md,line 14,23 found
+foundations-5,8,result,docs/ML_JOURNEY_GUIDE.md,line 205,8 missed
+foundations-5,3,result,docs/ML_JOURNEY_GUIDE.md,line 206,3 false alarms
+foundations-5,165,result,docs/ML_JOURNEY_GUIDE.md,line 206,165 correct
+foundations-5,23,label,,,P=2323+3=0.885
+foundations-5,23,label,,,P=2323+3=0.885
+foundations-5,3,label,,,P=2323+3=0.885
+foundations-5,0.885,label,,,P=2323+3=0.885
+foundations-5,1.2,label,,,(1.2)
+foundations-5,23,label,,,R=2323+8=0.742
+foundations-5,23,label,,,R=2323+8=0.742
+foundations-5,8,label,,,R=2323+8=0.742
+foundations-5,0.742,label,,,R=2323+8=0.742
+foundations-5,1.3,label,,,(1.3)
+foundations-5,1,label,,,F1=2PRP+R=0.807
+foundations-5,2,label,,,F1=2PRP+R=0.807
+foundations-5,0.807,label,,,F1=2PRP+R=0.807
+foundations-5,1.4,label,,,(1.4)
+foundations-5,1.4,label,,,Table 1.4. The metric we used most in each chapter.
+foundations-5,02,label,,,02
+foundations-5,03,label,,,03
+foundations-5,04,label,,,"04, 06"
+foundations-5,06,label,,,"04, 06"
+foundations-5,05,label,,,05
+foundations-5,07,label,,,07
+foundations-5,09,label,,,09
+foundations-5,2.5,label,,,"Source: docs/ML_JOURNEY_GUIDE.md, section 2.517"
+foundations-5,17,label,,,"Source: docs/ML_JOURNEY_GUIDE.md, section 2.517"
+02-concept,2,label,,,"Chapter 2: RegressionPumpkin Price Predictor, 1 of 3"
+02-concept,1,label,,,"Chapter 2: RegressionPumpkin Price Predictor, 1 of 3"
+02-concept,3,label,,,"Chapter 2: RegressionPumpkin Price Predictor, 1 of 3"
+02-concept,2.1,label,,,"Figure 2.1. Illustrative, made-up points. Left: a straight line. Right: a curve with a squ"
+02-concept,0,label,,,y^=β0+∑jβjxj
+02-concept,2.1,label,,,(2.1)
+02-concept,2,label,,,minβ∑i(yi−y^i)2
+02-concept,2.2,label,,,(2.2)
+02-concept,0,result,docs/ML_JOURNEY_GUIDE.md,line 244,"A model cannot read “Boston”, so each city becomes its own 0/1 column (one-hot encoding). "
+02-concept,1,result,docs/ML_JOURNEY_GUIDE.md,line 244,"A model cannot read “Boston”, so each city becomes its own 0/1 column (one-hot encoding). "
+02-concept,2,result,docs/ML_JOURNEY_GUIDE.md,line 243,"A model cannot read “Boston”, so each city becomes its own 0/1 column (one-hot encoding). "
+02-concept,2,result,02-regression/README.md,line 81,"The degree-2 model on date, variety, city and package had the lowest cross-validation erro"
+02-concept,2.39,result,02-regression/README.md,line 81,"The degree-2 model on date, variety, city and package had the lowest cross-validation erro"
+02-concept,02,label,,,Source: 02-regression/README.md and docs/ML_JOURNEY_GUIDE.md18
+02-concept,18,label,,,Source: 02-regression/README.md and docs/ML_JOURNEY_GUIDE.md18
+02-project,2,label,,,"Chapter 2: RegressionPumpkin Price Predictor, 2 of 3"
+02-project,2,label,,,"Chapter 2: RegressionPumpkin Price Predictor, 2 of 3"
+02-project,3,label,,,"Chapter 2: RegressionPumpkin Price Predictor, 2 of 3"
+02-project,"1,757",result,02-regression/README.md,line 27,"USDA market reports1,757 rows"
+02-project,415,result,02-regression/README.md,line 62,Clean415 bushel rows
+02-project,5,result,02-regression/README.md,line 29,"Compareten models, 5-fold CV"
+02-project,991,result,02-regression/README.md,line 49,"Colour model991 rows, two colours"
+02-project,2.2,label,,,Figure 2.2. Two models from one file: a price (regression) and a colour (classification).
+02-project,2016,result,02-regression/README.md,line 112,"US pumpkin prices from USDA market reports, 2016 to 2017"
+02-project,2017,result,02-regression/README.md,line 112,"US pumpkin prices from USDA market reports, 2016 to 2017"
+02-project,"1,757",result,02-regression/README.md,line 49,"1,757 raw rows with 26 columns"
+02-project,26,result,02-regression/README.md,line 49,"1,757 raw rows with 26 columns"
+02-project,02,label,,,Source: 02-regression/README.md and docs/ML_JOURNEY_GUIDE.md19
+02-project,19,label,,,Source: 02-regression/README.md and docs/ML_JOURNEY_GUIDE.md19
+02-results,2,label,,,"Chapter 2: RegressionPumpkin Price Predictor, 3 of 3"
+02-results,3,label,,,"Chapter 2: RegressionPumpkin Price Predictor, 3 of 3"
+02-results,3,label,,,"Chapter 2: RegressionPumpkin Price Predictor, 3 of 3"
+02-results,2.1,label,,,Table 2.1. Scores on the same held-out 20%. MAE and RMSE in US$ per bushel.
+02-results,20%,result,02-regression/README.md,line 72,Table 2.1. Scores on the same held-out 20%. MAE and RMSE in US$ per bushel.
+02-results,9.44,result,02-regression/README.md,line 77,9.44
+02-results,10.66,result,02-regression/README.md,line 77,10.66
+02-results,0.03,result,02-regression/README.md,line 77,0.03
+02-results,3.37,result,02-regression/README.md,line 78,3.37
+02-results,5.26,result,02-regression/README.md,line 78,5.26
+02-results,0.77,result,02-regression/README.md,line 78,0.77
+02-results,2.57,result,02-regression/README.md,line 79,2.57
+02-results,4.03,result,02-regression/README.md,line 79,4.03
+02-results,0.86,result,02-regression/README.md,line 79,0.86
+02-results,1.91,result,02-regression/README.md,line 80,1.91
+02-results,2.85,result,02-regression/README.md,line 80,2.85
+02-results,0.93,result,02-regression/README.md,line 80,0.93
+02-results,1.49,result,02-regression/README.md,line 18,1.49
+02-results,2.26,result,02-regression/README.md,line 21,2.26
+02-results,0.96,result,02-regression/README.md,line 81,0.96
+02-results,10,axis,,,10
+02-results,10,axis,,,10
+02-results,20,axis,,,20
+02-results,20,axis,,,20
+02-results,30,axis,,,30
+02-results,30,axis,,,30
+02-results,40,axis,,,40
+02-results,40,axis,,,40
+02-results,2.3,label,,,Figure 2.3. Actual price (across) and predicted price (up) on held-out rows.
+02-results,1.49,result,02-regression/README.md,line 85,A perfect model would put every dot on the line. The final model misses by US$ 1.49 on ave
+02-results,2.26,result,02-regression/README.md,line 85,A perfect model would put every dot on the line. The final model misses by US$ 1.49 on ave
+02-results,0.86,result,02-regression/README.md,line 111,"We compute the price per bushel from the package size, and package is also an input. So pa"
+02-results,0.93,result,02-regression/README.md,line 111,"We compute the price per bushel from the package size, and package is also an input. So pa"
+02-results,0.96,result,02-regression/README.md,line 81,"“Your R² is 0.96. How do you know it is real?” It comes from rows the model never saw, and"
+02-results,02,label,,,"Source: 02-regression/README.md, Results and Limitations20"
+02-results,20,label,,,"Source: 02-regression/README.md, Results and Limitations20"
+03-concept,3,label,,,"Chapter 3: ClassificationFasal Salah, 1 of 3"
+03-concept,1,label,,,"Chapter 3: ClassificationFasal Salah, 1 of 3"
+03-concept,3,label,,,"Chapter 3: ClassificationFasal Salah, 1 of 3"
+03-concept,180,made-up,,,Rain above 180?
+03-concept,110,made-up,,,Rain above 110?
+03-concept,3.1,label,,,Figure 3.1. Illustrative. A tiny tree with made-up cut points for three crops.
+03-concept,1,label,,,G=1−∑cpc2
+03-concept,2,label,,,G=1−∑cpc2
+03-concept,3.1,label,,,(3.1)
+03-concept,0,label,,,Gini impurity picks the questions. is the share of crop in a group. A pure group has G = 0
+03-concept,8,made-up,,,Gini impurity picks the questions. is the share of crop in a group. A pure group has G = 0
+03-concept,2,made-up,,,Gini impurity picks the questions. is the share of crop in a group. A pure group has G = 0
+03-concept,1,made-up,,,Gini impurity picks the questions. is the share of crop in a group. A pure group has G = 0
+03-concept,0.8,made-up,,,Gini impurity picks the questions. is the share of crop in a group. A pure group has G = 0
+03-concept,0.2,made-up,,,Gini impurity picks the questions. is the share of crop in a group. A pure group has G = 0
+03-concept,0.32,made-up,,,Gini impurity picks the questions. is the share of crop in a group. A pure group has G = 0
+03-concept,1,label,,,P(c)=1T∑t=1TPt(c)
+03-concept,1,label,,,P(c)=1T∑t=1TPt(c)
+03-concept,3.2,label,,,(3.2)
+03-concept,300,result,03-web-app/README.md,line 74,"300 trees and 22 crops. The app shows the three most likely crops, because many fields sui"
+03-concept,22,result,03-web-app/README.md,line 45,"300 trees and 22 crops. The app shows the three most likely crops, because many fields sui"
+03-concept,03,label,,,Source: 03-web-app/README.md; Breiman (2001) for random forests21
+03-concept,2001,label,,,Source: 03-web-app/README.md; Breiman (2001) for random forests21
+03-concept,21,label,,,Source: 03-web-app/README.md; Breiman (2001) for random forests21
+03-project,3,label,,,"Chapter 3: ClassificationFasal Salah, 2 of 3"
+03-project,2,label,,,"Chapter 3: ClassificationFasal Salah, 2 of 3"
+03-project,3,label,,,"Chapter 3: ClassificationFasal Salah, 2 of 3"
+03-project,"2,200",result,03-web-app/README.md,line 32,"Crop dataset2,200 rows, 22 crops"
+03-project,22,result,03-web-app/README.md,line 32,"Crop dataset2,200 rows, 22 crops"
+03-project,5,result,03-web-app/README.md,line 33,Compare three models5-fold CV on 80%
+03-project,80%,result,03-web-app/README.md,line 85,Compare three models5-fold CV on 80%
+03-project,440,result,03-web-app/README.md,line 23,Random forest winschecked on 440 rows
+03-project,3.2,label,,,Figure 3.2. From a table of fields to a web app in English and Hindi.
+03-project,100,result,03-web-app/README.md,line 54,"100 rows for each of the 22 crops, nothing missing"
+03-project,22,result,03-web-app/README.md,line 54,"100 rows for each of the 22 crops, nothing missing"
+03-project,2.0,result,03-web-app/README.md,line 60,"Apache 2.0, so the file is in the repo with credit"
+03-project,1.9,result,03-web-app/README.md,line 214,The first training run silently used scikit-learn 1.9.0 instead of the pinned 1.9.1. We no
+03-project,1.9,result,03-web-app/README.md,line 214,The first training run silently used scikit-learn 1.9.0 instead of the pinned 1.9.1. We no
+03-project,03,label,,,"Source: 03-web-app/README.md, Dataset and Highlights22"
+03-project,22,label,,,"Source: 03-web-app/README.md, Dataset and Highlights22"
+03-results,3,label,,,"Chapter 3: ClassificationFasal Salah, 3 of 3"
+03-results,3,label,,,"Chapter 3: ClassificationFasal Salah, 3 of 3"
+03-results,3,label,,,"Chapter 3: ClassificationFasal Salah, 3 of 3"
+03-results,99%,result,03-web-app/README.md,line 213,Why 99% is not a triumph
+03-results,3.1,label,,,Table 3.1. 22 balanced crops. Pure guessing would get 4.5%.
+03-results,22,result,03-web-app/README.md,line 32,Table 3.1. 22 balanced crops. Pure guessing would get 4.5%.
+03-results,4.5%,result,03-web-app/README.md,line 101,Table 3.1. 22 balanced crops. Pure guessing would get 4.5%.
+03-results,5,result,03-web-app/README.md,line 33,5-fold CV
+03-results,0.968,result,03-web-app/README.md,line 105,0.968 ± 0.007
+03-results,0.007,result,03-web-app/README.md,line 105,0.968 ± 0.007
+03-results,0.968,result,03-web-app/README.md,line 105,0.968
+03-results,5,result,03-web-app/README.md,line 33,"KNN, k = 5"
+03-results,5,result,03-web-app/README.md,line 33,5-fold CV
+03-results,0.965,result,03-web-app/README.md,line 106,0.965 ± 0.012
+03-results,0.012,result,03-web-app/README.md,line 106,0.965 ± 0.012
+03-results,0.965,result,03-web-app/README.md,line 106,0.965
+03-results,300,result,03-web-app/README.md,line 74,"Random forest, 300 trees"
+03-results,5,result,03-web-app/README.md,line 33,5-fold CV
+03-results,0.994,result,03-web-app/README.md,line 107,0.994 ± 0.006
+03-results,0.006,result,03-web-app/README.md,line 107,0.994 ± 0.006
+03-results,0.994,result,03-web-app/README.md,line 107,0.994
+03-results,440,result,03-web-app/README.md,line 23,440 test rows
+03-results,0.993,result,03-web-app/README.md,line 23,0.993
+03-results,0.993,result,03-web-app/README.md,line 23,0.993
+03-results,3.3,label,,,"Figure 3.3. Every row of three crops, on two of the seven inputs."
+03-results,0.993,result,03-web-app/README.md,line 23,"“0.993. Is that too good to be true?” For real farms, yes. The test rows come from the sam"
+03-results,03,label,,,Source: 03-web-app/README.md and data/Crop_recommendation.csv23
+03-results,23,label,,,Source: 03-web-app/README.md and data/Crop_recommendation.csv23
+04-concept,4,label,,,"Chapter 4: ClassificationDesi Dish Detective, 1 of 3"
+04-concept,1,label,,,"Chapter 4: ClassificationDesi Dish Detective, 1 of 3"
+04-concept,3,label,,,"Chapter 4: ClassificationDesi Dish Detective, 1 of 3"
+04-concept,1,label,,,p near 1: yes
+04-concept,0,label,,,p near 0: no
+04-concept,4.1,label,,,"Figure 4.1. The sigmoid curve: score across, probability up."
+04-concept,1,label,,,p=11+e−z
+04-concept,1,label,,,p=11+e−z
+04-concept,4.1,label,,,(4.1)
+04-concept,0,label,,,"is the weighted sum of the inputs. Here the inputs are ingredients, each 0 or 1."
+04-concept,1,label,,,"is the weighted sum of the inputs. Here the inputs are ingredients, each 0 or 1."
+04-concept,4.2,label,,,"Figure 4.2. Illustrative, made-up points. Filled: training. Open: test. Plus: synthetic."
+04-concept,4.2,label,,,(4.2)
+04-concept,0,label,,,"SMOTE helps small classes. It makes a new row between two real neighbours, with a random f"
+04-concept,1,label,,,"SMOTE helps small classes. It makes a new row between two real neighbours, with a random f"
+04-concept,0.05,result,04-classification/README.md,line 169,"Every macro-F1 fell once we split first, as the lesson’s order leaks. Five of the six mode"
+04-concept,0.09,result,04-classification/README.md,line 169,"Every macro-F1 fell once we split first, as the lesson’s order leaks. Five of the six mode"
+04-concept,04,label,,,Source: 04-classification/README.md and docs/ML_JOURNEY_GUIDE.md24
+04-concept,24,label,,,Source: 04-classification/README.md and docs/ML_JOURNEY_GUIDE.md24
+04-project,4,label,,,"Chapter 4: ClassificationDesi Dish Detective, 2 of 3"
+04-project,2,label,,,"Chapter 4: ClassificationDesi Dish Detective, 2 of 3"
+04-project,3,label,,,"Chapter 4: ClassificationDesi Dish Detective, 2 of 3"
+04-project,1,result,04-classification/README.md,line 33,"Stage 1: cuisinetrained on 2,448 recipes"
+04-project,"2,448",result,04-classification/README.md,line 33,"Stage 1: cuisinetrained on 2,448 recipes"
+04-project,2,result,04-classification/README.md,line 35,Stage 2: regiontrained on 241 dishes
+04-project,241,result,04-classification/README.md,line 35,Stage 2: regiontrained on 241 dishes
+04-project,2,result,04-classification/README.md,line 35,Stage 2: veg or nottrained on 255 dishes
+04-project,255,result,04-classification/README.md,line 35,Stage 2: veg or nottrained on 255 dishes
+04-project,4.3,label,,,Figure 4.3. Two stages. Only Indian dishes get a region and a veg label.
+04-project,4.1,label,,,Table 4.1. Two datasets with different licences.
+04-project,"2,448",result,04-classification/README.md,line 53,"2,448 recipes, 380 ingredient columns"
+04-project,380,result,04-classification/README.md,line 53,"2,448 recipes, 380 ingredient columns"
+04-project,101,result,04-classification/README.md,line 26,Indian Food 101
+04-project,255,result,04-classification/README.md,line 53,"255 dishes, 190 ingredients"
+04-project,190,result,04-classification/README.md,line 53,"255 dishes, 190 ingredients"
+04-project,500,result,docs/ML_JOURNEY_GUIDE.md,line 464,"Curd, dahi and दही must all switch on the same column. A hand-made table maps about 500 Hi"
+04-project,126,result,docs/ML_JOURNEY_GUIDE.md,line 464,"Curd, dahi and दही must all switch on the same column. A hand-made table maps about 500 Hi"
+04-project,365,result,04-classification/README.md,line 303,"Curd, dahi and दही must all switch on the same column. A hand-made table maps about 500 Hi"
+04-project,190,result,04-classification/README.md,line 303,"Curd, dahi and दही must all switch on the same column. A hand-made table maps about 500 Hi"
+04-project,101,result,04-classification/README.md,line 59,"Indian Food 101 is marked “Data files © Original Authors”, which gives no right to share i"
+04-project,04,label,,,Source: 04-classification/README.md and docs/ML_JOURNEY_GUIDE.md25
+04-project,25,label,,,Source: 04-classification/README.md and docs/ML_JOURNEY_GUIDE.md25
+04-results,4,label,,,"Chapter 4: ClassificationDesi Dish Detective, 3 of 3"
+04-results,3,label,,,"Chapter 4: ClassificationDesi Dish Detective, 3 of 3"
+04-results,3,label,,,"Chapter 4: ClassificationDesi Dish Detective, 3 of 3"
+04-results,4.2,label,,,"Table 4.2. Five cuisines, leak-free, 735 real test recipes."
+04-results,735,result,04-classification/README.md,line 154,"Table 4.2. Five cuisines, leak-free, 735 real test recipes."
+04-results,0.786,result,04-classification/README.md,line 159,0.786
+04-results,0.761,result,04-classification/README.md,line 159,0.761
+04-results,0.937,result,04-classification/README.md,line 159,0.937
+04-results,0.778,result,04-classification/README.md,line 160,0.778
+04-results,0.752,result,04-classification/README.md,line 160,0.752
+04-results,0.926,result,04-classification/README.md,line 160,0.926
+04-results,0.770,result,04-classification/README.md,line 161,0.770
+04-results,0.745,result,04-classification/README.md,line 161,0.745
+04-results,0.920,result,04-classification/README.md,line 161,0.920
+04-results,0.747,result,04-classification/README.md,line 162,0.747
+04-results,0.717,result,04-classification/README.md,line 162,0.717
+04-results,0.927,result,04-classification/README.md,line 162,0.927
+04-results,0.682,result,04-classification/README.md,line 163,0.682
+04-results,0.658,result,04-classification/README.md,line 163,0.658
+04-results,0.865,result,04-classification/README.md,line 163,0.865
+04-results,0.657,result,04-classification/README.md,line 164,0.657
+04-results,0.639,result,04-classification/README.md,line 164,0.639
+04-results,0.845,result,04-classification/README.md,line 164,0.845
+04-results,0.327,result,04-classification/README.md,line 158,0.327
+04-results,0.098,result,04-classification/README.md,line 158,0.098
+04-results,0.000,result,04-classification/README.md,line 158,0.000
+04-results,0.966,result,04-classification/README.md,line 25,0.966
+04-results,0.958,result,04-classification/README.md,line 25,0.958
+04-results,0.470,result,04-classification/README.md,line 190,0.470
+04-results,0.439,result,04-classification/README.md,line 210,0.439
+04-results,0.078,result,04-classification/README.md,line 206,0.078
+04-results,4.4,label,,,"Figure 4.4. Macro-F1 on Indian dishes, repeated cross-validation."
+04-results,29,result,04-classification/README.md,line 212,"Only 29 dishes are non-veg, and Central India has 3 dishes. The lesson data has no column "
+04-results,3,result,04-classification/README.md,line 140,"Only 29 dishes are non-veg, and Central India has 3 dishes. The lesson data has no column "
+04-results,0.008,result,04-classification/README.md,line 198,"“Your veg model ties with a one-line rule. Why deploy it?” It had the highest mean, but th"
+04-results,04,label,,,"Source: 04-classification/README.md, Results and Dataset26"
+04-results,26,label,,,"Source: 04-classification/README.md, Results and Dataset26"
+05-concept,5,label,,,"Chapter 5: ClusteringLata Sur Sangam, 1 of 3"
+05-concept,1,label,,,"Chapter 5: ClusteringLata Sur Sangam, 1 of 3"
+05-concept,3,label,,,"Chapter 5: ClusteringLata Sur Sangam, 1 of 3"
+05-concept,1,label,,,1. Start. Place k centres (here k = 3).
+05-concept,3,label,,,1. Start. Place k centres (here k = 3).
+05-concept,2,label,,,2. Assign. Each point joins its nearest centre.
+05-concept,3,label,,,3. Move each centre to the mean of its points. Repeat.
+05-concept,5.1,label,,,"Figure 5.1. Illustrative, made-up points. The last panel shows the final groups."
+05-concept,1,label,,,J=∑j=1k∑xi∈Cj‖xi−μj‖2
+05-concept,2,label,,,J=∑j=1k∑xi∈Cj‖xi−μj‖2
+05-concept,5.1,label,,,(5.1)
+05-concept,20,result,05-clustering/README.md,line 248,is the inertia: the total squared distance to the centres. Each step lowers it or stops. A
+05-concept,5.2,label,,,"Figure 5.2. Illustrative, made-up points. One point, its cluster (solid lines) and the nea"
+05-concept,5.2,label,,,(5.2)
+05-concept,0.985,made-up,,,"Here = 0.985 and = 2.367,so = 0.584."
+05-concept,2.367,made-up,,,"Here = 0.985 and = 2.367,so = 0.584."
+05-concept,0.584,made-up,,,"Here = 0.985 and = 2.367,so = 0.584."
+05-concept,1,label,,,Near 1: well inside. Near 0: on a border. Below 0: probably in the wrong cluster.
+05-concept,0,label,,,Near 1: well inside. Near 0: on a border. Below 0: probably in the wrong cluster.
+05-concept,0,label,,,Near 1: well inside. Near 0: on a border. Below 0: probably in the wrong cluster.
+05-concept,176,result,05-clustering/README.md,line 94,"176 songs, k = 5, mean silhouette 0.225. Low, because the moods overlap."
+05-concept,5,result,05-clustering/README.md,line 94,"176 songs, k = 5, mean silhouette 0.225. Low, because the moods overlap."
+05-concept,0.225,result,05-clustering/README.md,line 271,"176 songs, k = 5, mean silhouette 0.225. Low, because the moods overlap."
+05-concept,70,result,05-clustering/README.md,line 102,Not scaling. Tempo (70 to 200) would drown features that run 0 to 1. We use StandardScaler
+05-concept,200,result,05-clustering/README.md,line 102,Not scaling. Tempo (70 to 200) would drown features that run 0 to 1. We use StandardScaler
+05-concept,0,result,05-clustering/README.md,line 102,Not scaling. Tempo (70 to 200) would drown features that run 0 to 1. We use StandardScaler
+05-concept,1,result,05-clustering/README.md,line 102,Not scaling. Tempo (70 to 200) would drown features that run 0 to 1. We use StandardScaler
+05-concept,05,label,,,Source: 05-clustering/README.md; Lloyd (1982); Rousseeuw (1987)27
+05-concept,1982,label,,,Source: 05-clustering/README.md; Lloyd (1982); Rousseeuw (1987)27
+05-concept,1987,label,,,Source: 05-clustering/README.md; Lloyd (1982); Rousseeuw (1987)27
+05-concept,27,label,,,Source: 05-clustering/README.md; Lloyd (1982); Rousseeuw (1987)27
+05-project,5,label,,,"Chapter 5: ClusteringLata Sur Sangam, 2 of 3"
+05-project,2,label,,,"Chapter 5: ClusteringLata Sur Sangam, 2 of 3"
+05-project,3,label,,,"Chapter 5: ClusteringLata Sur Sangam, 2 of 3"
+05-project,176,result,05-clustering/README.md,line 32,176 songsSpotify audio features
+05-project,5,result,05-clustering/README.md,line 342,"K-Means, k = 5five groups of songs"
+05-project,5.3,label,,,"Figure 5.3. The five features: danceability, energy, valence, acousticness and tempo."
+05-project,176,result,05-clustering/README.md,line 55,"176 songs with 16 columns, nothing missing"
+05-project,16,result,05-clustering/README.md,line 55,"176 songs with 16 columns, nothing missing"
+05-project,1964,result,05-clustering/README.md,line 86,"The “release date” belongs to the Spotify album, not to the song. Lag Ja Gale (1964) is da"
+05-project,2018,result,05-clustering/README.md,line 86,"The “release date” belongs to the Spotify album, not to the song. Lag Ja Gale (1964) is da"
+05-project,1990,result,05-clustering/README.md,line 88,"The “release date” belongs to the Spotify album, not to the song. Lag Ja Gale (1964) is da"
+05-project,05,label,,,"Source: 05-clustering/README.md, Dataset and Approach28"
+05-project,28,label,,,"Source: 05-clustering/README.md, Dataset and Approach28"
+05-results,5,label,,,"Chapter 5: ClusteringLata Sur Sangam, 3 of 3"
+05-results,3,label,,,"Chapter 5: ClusteringLata Sur Sangam, 3 of 3"
+05-results,3,label,,,"Chapter 5: ClusteringLata Sur Sangam, 3 of 3"
+05-results,425.5,result,05-clustering/README.md,line 165,425.5
+05-results,2,axis,,,2
+05-results,5,axis,,,5
+05-results,10,axis,,,10
+05-results,0.225,result,05-clustering/README.md,line 23,0.225
+05-results,2,axis,,,2
+05-results,5,axis,,,5
+05-results,10,axis,,,10
+05-results,0.94,result,05-clustering/README.md,line 23,0.94
+05-results,2,axis,,,2
+05-results,5,axis,,,5
+05-results,10,axis,,,10
+05-results,5.4,label,,,Figure 5.4. Three signals for k = 2 to 10. All three favour k = 5.
+05-results,2,result,05-clustering/README.md,line 23,Figure 5.4. Three signals for k = 2 to 10. All three favour k = 5.
+05-results,10,result,05-clustering/README.md,line 23,Figure 5.4. Three signals for k = 2 to 10. All three favour k = 5.
+05-results,5,result,05-clustering/README.md,line 23,Figure 5.4. Three signals for k = 2 to 10. All three favour k = 5.
+05-results,5,result,05-clustering/README.md,line 176,"Inertia always falls, so look for the bend. The silhouette is highest at 5. Stability comp"
+05-results,5,result,05-clustering/README.md,line 176,"Inertia always falls, so look for the bend. The silhouette is highest at 5. Stability comp"
+05-results,3,result,05-clustering/README.md,line 176,"Inertia always falls, so look for the bend. The silhouette is highest at 5. Stability comp"
+05-results,4,result,05-clustering/README.md,line 176,"Inertia always falls, so look for the bend. The silhouette is highest at 5. Stability comp"
+05-results,0.58,result,05-clustering/README.md,line 176,"Inertia always falls, so look for the bend. The silhouette is highest at 5. Stability comp"
+05-results,0.64,result,05-clustering/README.md,line 176,"Inertia always falls, so look for the bend. The silhouette is highest at 5. Stability comp"
+05-results,5.1,label,,,Table 5.1. The five groups. The names are our interpretation.
+05-results,39,result,05-clustering/README.md,line 193,39
+05-results,43,result,05-clustering/README.md,line 194,43
+05-results,43,result,05-clustering/README.md,line 194,43
+05-results,14,result,05-clustering/README.md,line 196,14
+05-results,37,result,05-clustering/README.md,line 197,37
+05-results,3,result,05-clustering/README.md,line 207,"fast tempo, often in 3/4 time"
+05-results,4,result,05-clustering/README.md,line 207,"fast tempo, often in 3/4 time"
+05-results,0.256,result,05-clustering/README.md,line 271,A second method (agglomerative clustering) agrees only partly: 0.256 on a scale where 1 is
+05-results,1,result,05-clustering/README.md,line 68,A second method (agglomerative clustering) agrees only partly: 0.256 on a scale where 1 is
+05-results,0.225,result,05-clustering/README.md,line 271,“A silhouette of 0.225 is low. Is your clustering bad?” It is honest. Moods flow into each
+05-results,0.2,result,05-clustering/README.md,line 152,“A silhouette of 0.225 is low. Is your clustering bad?” It is honest. Moods flow into each
+05-results,0.3,result,05-clustering/README.md,line 152,“A silhouette of 0.225 is low. Is your clustering bad?” It is honest. Moods flow into each
+05-results,0.547,result,05-clustering/README.md,line 152,“A silhouette of 0.225 is low. Is your clustering bad?” It is honest. Moods flow into each
+05-results,05,label,,,"Source: 05-clustering/README.md, Results and Limitations29"
+05-results,29,label,,,"Source: 05-clustering/README.md, Results and Limitations29"
+06-concept,6,label,,,"Chapter 6: NLPReview Radar, 1 of 3"
+06-concept,1,label,,,"Chapter 6: NLPReview Radar, 1 of 3"
+06-concept,3,label,,,"Chapter 6: NLPReview Radar, 1 of 3"
+06-concept,1,label,,,weight=(1+lntf)(ln1+n1+df+1)
+06-concept,1,label,,,weight=(1+lntf)(ln1+n1+df+1)
+06-concept,1,label,,,weight=(1+lntf)(ln1+n1+df+1)
+06-concept,1,label,,,weight=(1+lntf)(ln1+n1+df+1)
+06-concept,6.1,label,,,(6.1)
+06-concept,2.18,made-up,,,2.18
+06-concept,1.69,made-up,,,1.69
+06-concept,1.69,made-up,,,1.69
+06-concept,1.29,made-up,,,1.29
+06-concept,6.1,label,,,Figure 6.1. Illustrative. Weights in the made-up review “good camera not good battery”.
+06-concept,6.2,label,,,"Figure 6.2. Illustrative, made-up points. The solid line has the widest gap to both classe"
+06-concept,2,label,,,gap=2‖w‖
+06-concept,6.2,label,,,(6.2)
+06-concept,"36,330",result,06-nlp/README.md,line 109,"36,330 words and word pairs. Pairs matter: “not bad” is praise."
+06-concept,06,label,,,Source: 06-nlp/README.md and src/train.py; scikit-learn’s TF-IDF formula30
+06-concept,30,label,,,Source: 06-nlp/README.md and src/train.py; scikit-learn’s TF-IDF formula30
+06-project,6,label,,,"Chapter 6: NLPReview Radar, 2 of 3"
+06-project,2,label,,,"Chapter 6: NLPReview Radar, 2 of 3"
+06-project,3,label,,,"Chapter 6: NLPReview Radar, 2 of 3"
+06-project,"36,330",result,06-nlp/README.md,line 109,"TF-IDF36,330 features"
+06-project,6.3,label,,,Figure 6.3. The same model scores the whole review and each clause.
+06-project,"189,856",result,06-nlp/README.md,line 53,"189,856 reviews after dropping 18 without a rating or text"
+06-project,18,result,06-nlp/README.md,line 108,"189,856 reviews after dropping 18 without a rating or text"
+06-project,1,result,06-nlp/README.md,line 54,"From the stars: 1–2 negative, 3 neutral, 4–5 positive"
+06-project,2,result,06-nlp/README.md,line 54,"From the stars: 1–2 negative, 3 neutral, 4–5 positive"
+06-project,3,result,06-nlp/README.md,line 54,"From the stars: 1–2 negative, 3 neutral, 4–5 positive"
+06-project,4,result,06-nlp/README.md,line 54,"From the stars: 1–2 negative, 3 neutral, 4–5 positive"
+06-project,5,result,06-nlp/README.md,line 54,"From the stars: 1–2 negative, 3 neutral, 4–5 positive"
+06-project,1.0,result,06-nlp/README.md,line 61,ODbL 1.0 for the database. The texts belong to their authors
+06-project,30,result,06-nlp/README.md,line 194,A hand-made list of about 30 words and phrases maps “accha” to “good” and “bakwas” to “rub
+06-project,96.6%,result,06-nlp/README.md,line 270,"One column looked like review text, but it was a stock title picked from the star rating. "
+06-project,06,label,,,"Source: 06-nlp/README.md, Dataset and Approach31"
+06-project,31,label,,,"Source: 06-nlp/README.md, Dataset and Approach31"
+06-results,6,label,,,"Chapter 6: NLPReview Radar, 3 of 3"
+06-results,3,label,,,"Chapter 6: NLPReview Radar, 3 of 3"
+06-results,3,label,,,"Chapter 6: NLPReview Radar, 3 of 3"
+06-results,6.1,label,,,"Table 6.1. 189,856 reviews, 5-fold cross-validation."
+06-results,"189,856",result,06-nlp/README.md,line 125,"Table 6.1. 189,856 reviews, 5-fold cross-validation."
+06-results,5,result,06-nlp/README.md,line 115,"Table 6.1. 189,856 reviews, 5-fold cross-validation."
+06-results,0.811,result,06-nlp/README.md,line 129,0.811
+06-results,0.577,result,06-nlp/README.md,line 22,0.577
+06-results,0.120,result,06-nlp/README.md,line 129,0.120
+06-results,0.817,result,06-nlp/README.md,line 130,0.817
+06-results,0.596,result,06-nlp/README.md,line 22,0.596
+06-results,0.160,result,06-nlp/README.md,line 130,0.160
+06-results,0.786,result,06-nlp/README.md,line 131,0.786
+06-results,0.670,result,06-nlp/README.md,line 131,0.670
+06-results,0.301,result,06-nlp/README.md,line 131,0.301
+06-results,0.842,result,06-nlp/README.md,line 132,0.842
+06-results,0.676,result,06-nlp/README.md,line 132,0.676
+06-results,0.311,result,06-nlp/README.md,line 132,0.311
+06-results,0.889,result,06-nlp/README.md,line 133,0.889
+06-results,0.709,result,06-nlp/README.md,line 22,0.709
+06-results,0.332,result,06-nlp/README.md,line 133,0.332
+06-results,28%,result,06-nlp/README.md,line 136,Neutral is hard: only 28% of 3-star reviews are recognised. Many just say “good”. Stars ra
+06-results,3,result,06-nlp/README.md,line 136,Neutral is hard: only 28% of 3-star reviews are recognised. Many just say “good”. Stars ra
+06-results,0.2,axis,,,0.2
+06-results,0.5,axis,,,0.5
+06-results,0.8,axis,,,0.8
+06-results,0.40,result,06-nlp/README.md,line 23,0.40
+06-results,0.63,result,06-nlp/README.md,line 23,0.63
+06-results,0.40,result,06-nlp/README.md,line 23,0.40
+06-results,0.66,result,06-nlp/README.md,line 147,0.66
+06-results,0.34,result,06-nlp/README.md,line 148,0.34
+06-results,0.66,result,06-nlp/README.md,line 147,0.66
+06-results,6.4,label,,,Figure 6.4. Side test: accuracy on 35 reviews we wrote.
+06-results,35,result,06-nlp/README.md,line 198,Figure 6.4. Side test: accuracy on 35 reviews we wrote.
+06-results,35,result,06-nlp/README.md,line 150,"Does the Hinglish layer help? On our own 35 Hinglish and Hindi reviews, yes, and it helps "
+06-results,35,result,06-nlp/README.md,line 150,"Does the Hinglish layer help? On our own 35 Hinglish and Hindi reviews, yes, and it helps "
+06-results,3,result,06-nlp/README.md,line 98,"Does the Hinglish layer help? On our own 35 Hinglish and Hindi reviews, yes, and it helps "
+06-results,78.1%,result,06-nlp/README.md,line 54,“Why macro-F1 and not accuracy?” Because 78.1% of the reviews are positive. VADER beats lo
+06-results,0.817,result,06-nlp/README.md,line 130,“Why macro-F1 and not accuracy?” Because 78.1% of the reviews are positive. VADER beats lo
+06-results,0.786,result,06-nlp/README.md,line 131,“Why macro-F1 and not accuracy?” Because 78.1% of the reviews are positive. VADER beats lo
+06-results,0.596,result,06-nlp/README.md,line 22,“Why macro-F1 and not accuracy?” Because 78.1% of the reviews are positive. VADER beats lo
+06-results,0.670,result,06-nlp/README.md,line 131,“Why macro-F1 and not accuracy?” Because 78.1% of the reviews are positive. VADER beats lo
+06-results,06,label,,,"Source: 06-nlp/README.md, Results32"
+06-results,32,label,,,"Source: 06-nlp/README.md, Results32"
+07-concept,7,label,,,"Chapter 7: Time seriesUrja Drishti, 1 of 3"
+07-concept,1,label,,,"Chapter 7: Time seriesUrja Drishti, 1 of 3"
+07-concept,3,label,,,"Chapter 7: Time seriesUrja Drishti, 1 of 3"
+07-concept,7.1,label,,,"Figure 7.1. All India, January and February 2020. Dots are Sundays, when demand dips."
+07-concept,2020,result,07-timeseries/README.md,line 17,"Figure 7.1. All India, January and February 2020. Dots are Sundays, when demand dips."
+07-concept,1,label,,,wt=yt−yt−1
+07-concept,7.1,label,,,(7.1)
+07-concept,1,label,,,wt≈φ1wt−1+φ2wt−2+φ7wt−7+θ1et−1+θ7et−7
+07-concept,1,label,,,wt≈φ1wt−1+φ2wt−2+φ7wt−7+θ1et−1+θ7et−7
+07-concept,2,label,,,wt≈φ1wt−1+φ2wt−2+φ7wt−7+θ1et−1+θ7et−7
+07-concept,2,label,,,wt≈φ1wt−1+φ2wt−2+φ7wt−7+θ1et−1+θ7et−7
+07-concept,7,label,,,wt≈φ1wt−1+φ2wt−2+φ7wt−7+θ1et−1+θ7et−7
+07-concept,7,label,,,wt≈φ1wt−1+φ2wt−2+φ7wt−7+θ1et−1+θ7et−7
+07-concept,1,label,,,wt≈φ1wt−1+φ2wt−2+φ7wt−7+θ1et−1+θ7et−7
+07-concept,1,label,,,wt≈φ1wt−1+φ2wt−2+φ7wt−7+θ1et−1+θ7et−7
+07-concept,7,label,,,wt≈φ1wt−1+φ2wt−2+φ7wt−7+θ1et−1+θ7et−7
+07-concept,7,label,,,wt≈φ1wt−1+φ2wt−2+φ7wt−7+θ1et−1+θ7et−7
+07-concept,7.2,label,,,(7.2)
+07-concept,7,label,,,"SARIMA forecasts a change from recent changes , recent forecast errors , and the same week"
+07-concept,100%,label,,,MAPE=100%n∑t|yt−y^tyt|
+07-concept,7.3,label,,,(7.3)
+07-concept,2,result,07-timeseries/README.md,line 159,"SARIMA(2,1,1)(1,0,1,7) on the logarithm of demand, one model per state."
+07-concept,1,result,07-timeseries/README.md,line 146,"SARIMA(2,1,1)(1,0,1,7) on the logarithm of demand, one model per state."
+07-concept,07,label,,,Source: 07-timeseries/README.md and data/india_energy_met_2017_2021.csv33
+07-concept,33,label,,,Source: 07-timeseries/README.md and data/india_energy_met_2017_2021.csv33
+07-project,7,label,,,"Chapter 7: Time seriesUrja Drishti, 2 of 3"
+07-project,2,label,,,"Chapter 7: Time seriesUrja Drishti, 2 of 3"
+07-project,3,label,,,"Chapter 7: Time seriesUrja Drishti, 2 of 3"
+07-project,2020,result,07-timeseries/README.md,line 46,"The grid must match supply and demand every day, state by state. And what did the 2020 loc"
+07-project,3,result,07-timeseries/README.md,line 356,Kaggle file3 of 503 dates correct
+07-project,503,result,07-timeseries/README.md,line 83,Kaggle file3 of 503 dates correct
+07-project,2017,result,07-timeseries/README.md,line 33,"Grid-India reports2017 to 2021, 34 states"
+07-project,2021,result,07-timeseries/README.md,line 33,"Grid-India reports2017 to 2021, 34 states"
+07-project,34,result,07-timeseries/README.md,line 33,"Grid-India reports2017 to 2021, 34 states"
+07-project,14,result,07-timeseries/README.md,line 186,"Forecast trackfour models, 14 days"
+07-project,14,result,07-timeseries/README.md,line 35,Lockdown tracktrain to 14 March 2020
+07-project,2020,result,07-timeseries/README.md,line 17,Lockdown tracktrain to 14 March 2020
+07-project,24,result,07-timeseries/README.md,line 25,Placebo test24 windows in 2019
+07-project,2019,result,07-timeseries/README.md,line 25,Placebo test24 windows in 2019
+07-project,7.2,label,,,Figure 7.2. We dropped the Kaggle file (dashed) after checking its dates.
+07-project,"63,841",result,07-timeseries/README.md,line 55,"63,841 rows: 34 states and the All India total, 1,826 days"
+07-project,34,result,07-timeseries/README.md,line 55,"63,841 rows: 34 states and the All India total, 1,826 days"
+07-project,"1,826",result,07-timeseries/README.md,line 55,"63,841 rows: 34 states and the All India total, 1,826 days"
+07-project,1,result,07-timeseries/README.md,line 59,"Energy met per day in MU (million units, 1 MU = 1 GWh)"
+07-project,1,result,07-timeseries/README.md,line 59,"Energy met per day in MU (million units, 1 MU = 1 GWh)"
+07-project,2019,result,07-timeseries/README.md,line 69,Our first dataset had weeks labelled 2019 with lockdown-level demand. We compared it with 
+07-project,502,result,07-timeseries/README.md,line 356,Our first dataset had weeks labelled 2019 with lockdown-level demand. We compared it with 
+07-project,503,result,07-timeseries/README.md,line 356,Our first dataset had weeks labelled 2019 with lockdown-level demand. We compared it with 
+07-project,3,result,07-timeseries/README.md,line 356,Our first dataset had weeks labelled 2019 with lockdown-level demand. We compared it with 
+07-project,24,result,07-timeseries/README.md,line 25,"Before we trusted the lockdown estimate, we ran the method on 24 windows in 2019, when not"
+07-project,2019,result,07-timeseries/README.md,line 25,"Before we trusted the lockdown estimate, we ran the method on 24 windows in 2019, when not"
+07-project,2.4%,result,07-timeseries/README.md,line 359,"Before we trusted the lockdown estimate, we ran the method on 24 windows in 2019, when not"
+07-project,07,label,,,"Source: 07-timeseries/README.md, Dataset, Approach and Limitations34"
+07-project,34,label,,,"Source: 07-timeseries/README.md, Dataset, Approach and Limitations34"
+07-results,7,label,,,"Chapter 7: Time seriesUrja Drishti, 3 of 3"
+07-results,3,label,,,"Chapter 7: Time seriesUrja Drishti, 3 of 3"
+07-results,3,label,,,"Chapter 7: Time seriesUrja Drishti, 3 of 3"
+07-results,16%,result,07-timeseries/README.md,line 26,"A near tie, and a 16% drop"
+07-results,7.1,label,,,"Table 7.1. Forecasts 14 days ahead, January and February 2020. MAPE: lower is better."
+07-results,14,result,07-timeseries/README.md,line 88,"Table 7.1. Forecasts 14 days ahead, January and February 2020. MAPE: lower is better."
+07-results,2020,result,07-timeseries/README.md,line 88,"Table 7.1. Forecasts 14 days ahead, January and February 2020. MAPE: lower is better."
+07-results,2.71%,result,07-timeseries/README.md,line 178,2.71%
+07-results,5.37%,result,07-timeseries/README.md,line 178,5.37%
+07-results,8,result,07-timeseries/README.md,line 75,8
+07-results,2.69%,result,07-timeseries/README.md,line 179,2.69%
+07-results,5.66%,result,07-timeseries/README.md,line 179,5.66%
+07-results,1,result,07-timeseries/README.md,line 59,1
+07-results,2.66%,result,07-timeseries/README.md,line 180,2.66%
+07-results,5.27%,result,07-timeseries/README.md,line 180,5.27%
+07-results,16,result,07-timeseries/README.md,line 26,16
+07-results,3.78%,result,07-timeseries/README.md,line 181,3.78%
+07-results,5.22%,result,07-timeseries/README.md,line 181,5.22%
+07-results,9,result,07-timeseries/README.md,line 151,9
+07-results,0.05,result,07-timeseries/README.md,line 185,"For All India, SARIMA is at most 0.05 points ahead of the free baselines. We still use it:"
+07-results,16,result,07-timeseries/README.md,line 26,"For All India, SARIMA is at most 0.05 points ahead of the free baselines. We still use it:"
+07-results,34,result,07-timeseries/README.md,line 26,"For All India, SARIMA is at most 0.05 points ahead of the free baselines. We still use it:"
+07-results,90%,result,07-timeseries/README.md,line 188,"For All India, SARIMA is at most 0.05 points ahead of the free baselines. We still use it:"
+07-results,95%,result,07-timeseries/README.md,line 188,"For All India, SARIMA is at most 0.05 points ahead of the free baselines. We still use it:"
+07-results,25,result,07-timeseries/README.md,line 17,25–31 March
+07-results,31,result,07-timeseries/README.md,line 202,25–31 March
+07-results,−26.1%,result,07-timeseries/README.md,line 202,−26.1%
+07-results,−24.0%,result,07-timeseries/README.md,line 202,−24.0%
+07-results,−13.8%,result,07-timeseries/README.md,line 202,−13.8%
+07-results,−7.5%,result,07-timeseries/README.md,line 202,−7.5%
+07-results,7.3,label,,,"Figure 7.3. Estimated change in demand, All India, 2020."
+07-results,2020,result,07-timeseries/README.md,line 17,"Figure 7.3. Estimated change in demand, All India, 2020."
+07-results,15.8%,result,07-timeseries/README.md,line 17,"Over the whole period, India used an estimated 15.8% less electricity than expected. The 9"
+07-results,90%,result,07-timeseries/README.md,line 17,"Over the whole period, India used an estimated 15.8% less electricity than expected. The 9"
+07-results,−19.3%,result,07-timeseries/README.md,line 17,"Over the whole period, India used an estimated 15.8% less electricity than expected. The 9"
+07-results,−8.3%,result,07-timeseries/README.md,line 17,"Over the whole period, India used an estimated 15.8% less electricity than expected. The 9"
+07-results,12,result,07-timeseries/README.md,line 227,"The impact is a model estimate, not a measurement. There is no weather data. In 12 states "
+07-results,0%,result,07-timeseries/README.md,line 227,"The impact is a model estimate, not a measurement. There is no weather data. In 12 states "
+07-results,−19.5%,result,07-timeseries/README.md,line 201,"The impact is a model estimate, not a measurement. There is no weather data. In 12 states "
+07-results,2020,result,07-timeseries/README.md,line 46,"“How can you measure a 2020 without a lockdown?” We cannot, we can only estimate it. Train"
+07-results,07,label,,,"Source: 07-timeseries/README.md, Results and Limitations35"
+07-results,35,label,,,"Source: 07-timeseries/README.md, Results and Limitations35"
+08-concept,8,label,,,"Chapter 8: Reinforcement learningDabbawala Q, 1 of 3"
+08-concept,1,label,,,"Chapter 8: Reinforcement learningDabbawala Q, 1 of 3"
+08-concept,3,label,,,"Chapter 8: Reinforcement learningDabbawala Q, 1 of 3"
+08-concept,8.1,label,,,Figure 8.1. The loop. One trip is a chain of such steps from the station to the office.
+08-concept,8.1,label,,,(8.1)
+08-concept,−5,made-up,,,"Illustrative example. The old value is −5, the reward −1, and the best next value 10. New "
+08-concept,−1,made-up,,,"Illustrative example. The old value is −5, the reward −1, and the best next value 10. New "
+08-concept,10,made-up,,,"Illustrative example. The old value is −5, the reward −1, and the best next value 10. New "
+08-concept,−5,made-up,,,"Illustrative example. The old value is −5, the reward −1, and the best next value 10. New "
+08-concept,0.1,made-up,,,"Illustrative example. The old value is −5, the reward −1, and the best next value 10. New "
+08-concept,−1,made-up,,,"Illustrative example. The old value is −5, the reward −1, and the best next value 10. New "
+08-concept,0.95,made-up,,,"Illustrative example. The old value is −5, the reward −1, and the best next value 10. New "
+08-concept,10,made-up,,,"Illustrative example. The old value is −5, the reward −1, and the best next value 10. New "
+08-concept,5,made-up,,,"Illustrative example. The old value is −5, the reward −1, and the best next value 10. New "
+08-concept,−3.65,made-up,,,"Illustrative example. The old value is −5, the reward −1, and the best next value 10. New "
+08-concept,0.1,result,08-reinforcement/README.md,line 87,α = 0.1
+08-concept,0.95,result,08-reinforcement/README.md,line 88,γ = 0.95
+08-concept,1,result,08-reinforcement/README.md,line 47,ε: 1 → 0.05
+08-concept,0.05,result,08-reinforcement/README.md,line 89,ε: 1 → 0.05
+08-concept,200,result,08-reinforcement/README.md,line 50,"200 states (100 cells, with or without chai), 4 moves and 2,000 training trips."
+08-concept,100,result,08-reinforcement/README.md,line 50,"200 states (100 cells, with or without chai), 4 moves and 2,000 training trips."
+08-concept,4,result,08-reinforcement/README.md,line 50,"200 states (100 cells, with or without chai), 4 moves and 2,000 training trips."
+08-concept,"2,000",result,08-reinforcement/README.md,line 50,"200 states (100 cells, with or without chai), 4 moves and 2,000 training trips."
+08-concept,08,label,,,"Source: 08-reinforcement/README.md, Approach36"
+08-concept,36,label,,,"Source: 08-reinforcement/README.md, Approach36"
+08-project,8,label,,,"Chapter 8: Reinforcement learningDabbawala Q, 2 of 3"
+08-project,2,label,,,"Chapter 8: Reinforcement learningDabbawala Q, 2 of 3"
+08-project,3,label,,,"Chapter 8: Reinforcement learningDabbawala Q, 2 of 3"
+08-project,19,result,08-reinforcement/README.md,line 64,"Sea-face road: 19 moves, clear"
+08-project,9,result,08-reinforcement/README.md,line 64,"Main road: 9 moves, three jams"
+08-project,15,result,08-reinforcement/README.md,line 64,Pothole lane: 15 moves
+08-project,8.2,label,,,Figure 8.2. The map with both learned routes. The lane also has a chai stall.
+08-project,8.1,label,,,"Table 8.1. The rewards we wrote. The reward is minus the minutes, plus bonuses."
+08-project,1,result,08-reinforcement/README.md,line 47,1
+08-project,−1,result,08-reinforcement/README.md,line 70,−1
+08-project,1,result,08-reinforcement/README.md,line 47,1 + 9
+08-project,9,result,08-reinforcement/README.md,line 64,1 + 9
+08-project,−10,result,08-reinforcement/README.md,line 72,−10
+08-project,1,result,08-reinforcement/README.md,line 47,1 + 8
+08-project,8,result,08-reinforcement/README.md,line 49,1 + 8
+08-project,−9,result,08-reinforcement/README.md,line 74,−9
+08-project,1,result,08-reinforcement/README.md,line 47,1
+08-project,−1,result,08-reinforcement/README.md,line 70,−1 + 2
+08-project,2,result,08-reinforcement/README.md,line 5,−1 + 2
+08-project,60,result,08-reinforcement/README.md,line 76,Deliver within 60 minutes
+08-project,+20,result,08-reinforcement/README.md,line 76,+20
+08-project,−20,result,08-reinforcement/README.md,line 77,−20
+08-project,08,label,,,"Source: 08-reinforcement/README.md, Dataset and Approach37"
+08-project,37,label,,,"Source: 08-reinforcement/README.md, Dataset and Approach37"
+08-results,8,label,,,"Chapter 8: Reinforcement learningDabbawala Q, 3 of 3"
+08-results,3,label,,,"Chapter 8: Reinforcement learningDabbawala Q, 3 of 3"
+08-results,3,label,,,"Chapter 8: Reinforcement learningDabbawala Q, 3 of 3"
+08-results,8.2,label,,,Table 8.2. Average minutes over 500 test trips. p is the chance of slipping in a pothole.
+08-results,500,result,08-reinforcement/README.md,line 91,Table 8.2. Average minutes over 500 test trips. p is the chance of slipping in a pothole.
+08-results,0,result,08-reinforcement/README.md,line 91,p = 0
+08-results,0.1,result,08-reinforcement/README.md,line 87,p = 0.1
+08-results,0.3,result,08-reinforcement/README.md,line 16,p = 0.3
+08-results,61.3,result,08-reinforcement/README.md,line 112,61.3
+08-results,61.3,result,08-reinforcement/README.md,line 112,61.3
+08-results,61.3,result,08-reinforcement/README.md,line 112,61.3
+08-results,36.0,result,08-reinforcement/README.md,line 16,36.0
+08-results,36.0,result,08-reinforcement/README.md,line 16,36.0
+08-results,36.0,result,08-reinforcement/README.md,line 16,36.0
+08-results,15.0,result,08-reinforcement/README.md,line 23,15.0
+08-results,18.2,result,08-reinforcement/README.md,line 114,18.2
+08-results,24.3,result,08-reinforcement/README.md,line 114,24.3
+08-results,15.0,result,08-reinforcement/README.md,line 23,15.0
+08-results,18.2,result,08-reinforcement/README.md,line 114,18.2
+08-results,19.0,result,08-reinforcement/README.md,line 16,19.0
+08-results,15.0,result,08-reinforcement/README.md,line 23,15.0
+08-results,18.2,result,08-reinforcement/README.md,line 114,18.2
+08-results,19.0,result,08-reinforcement/README.md,line 16,19.0
+08-results,5.3,result,08-reinforcement/README.md,line 118,"Shortest is not fastest. While it is dry, a map that avoids jams is as good as learning. I"
+08-results,8.3,label,,,Table 8.3. Share of 10 random seeds that find the best route.
+08-results,10,result,08-reinforcement/README.md,line 120,Table 8.3. Share of 10 random seeds that find the best route.
+08-results,0,result,08-reinforcement/README.md,line 91,p = 0
+08-results,0.1,result,08-reinforcement/README.md,line 87,p = 0.1
+08-results,0.3,result,08-reinforcement/README.md,line 16,p = 0.3
+08-results,250,result,08-reinforcement/README.md,line 124,250
+08-results,90%,result,08-reinforcement/README.md,line 124,90%
+08-results,20%,result,08-reinforcement/README.md,line 124,20%
+08-results,20%,result,08-reinforcement/README.md,line 124,20%
+08-results,500,result,08-reinforcement/README.md,line 50,500
+08-results,100%,result,08-reinforcement/README.md,line 108,100%
+08-results,90%,result,08-reinforcement/README.md,line 124,90%
+08-results,100%,result,08-reinforcement/README.md,line 108,100%
+08-results,"1,000",result,08-reinforcement/README.md,line 126,"1,000"
+08-results,100%,result,08-reinforcement/README.md,line 108,100%
+08-results,80%,result,08-reinforcement/README.md,line 89,80%
+08-results,100%,result,08-reinforcement/README.md,line 108,100%
+08-results,"2,000",result,08-reinforcement/README.md,line 35,"2,000"
+08-results,100%,result,08-reinforcement/README.md,line 108,100%
+08-results,90%,result,08-reinforcement/README.md,line 124,90%
+08-results,100%,result,08-reinforcement/README.md,line 108,100%
+08-results,0.15,result,08-reinforcement/README.md,line 119,"At p = 0.15 the agent still takes the pothole lane (19.5 minutes), although the sea face i"
+08-results,19.5,result,08-reinforcement/README.md,line 119,"At p = 0.15 the agent still takes the pothole lane (19.5 minutes), although the sea face i"
+08-results,19.0,result,08-reinforcement/README.md,line 119,"At p = 0.15 the agent still takes the pothole lane (19.5 minutes), although the sea face i"
+08-results,08,label,,,"Source: 08-reinforcement/README.md, Results and Limitations38"
+08-results,38,label,,,"Source: 08-reinforcement/README.md, Results and Limitations38"
+09-concept,9,label,,,"Chapter 9: Responsible AINyay Lens, 1 of 3"
+09-concept,1,label,,,"Chapter 9: Responsible AINyay Lens, 1 of 3"
+09-concept,3,label,,,"Chapter 9: Responsible AINyay Lens, 1 of 3"
+09-concept,0.70,made-up,,,cut-off 0.70
+09-concept,1,made-up,,,Group 1
+09-concept,70%,made-up,,,70% approved
+09-concept,2,made-up,,,Group 2
+09-concept,40%,made-up,,,40% approved
+09-concept,9.1,label,,,"Figure 9.1. Illustrative, made-up people. Filled: the past lender said yes. Open: no."
+09-concept,9.1,label,,,(9.1)
+09-concept,0.7,made-up,,,"Demographic parity: every group has the same approval rate (selection rate, SR). Here: 0.7"
+09-concept,0.4,made-up,,,"Demographic parity: every group has the same approval rate (selection rate, SR). Here: 0.7"
+09-concept,0.3,made-up,,,"Demographic parity: every group has the same approval rate (selection rate, SR). Here: 0.7"
+09-concept,9.2,label,,,(9.2)
+09-concept,0.4,made-up,,,Equalized odds: every group has the same error rates. TPR: share approved among people the
+09-concept,0.05,made-up,,,Equalized odds: every group has the same error rates. TPR: share approved among people the
+09-concept,0.4,made-up,,,Equalized odds: every group has the same error rates. TPR: share approved among people the
+09-concept,0.50,result,09-real-world/README.md,line 191,We saw it for property area at cut-off 0.50. Repairing the approval gap (0.038 → 0.010) wi
+09-concept,0.038,result,09-real-world/README.md,line 191,We saw it for property area at cut-off 0.50. Repairing the approval gap (0.038 → 0.010) wi
+09-concept,0.010,result,09-real-world/README.md,line 191,We saw it for property area at cut-off 0.50. Repairing the approval gap (0.038 → 0.010) wi
+09-concept,0.105,result,09-real-world/README.md,line 191,We saw it for property area at cut-off 0.50. Repairing the approval gap (0.038 → 0.010) wi
+09-concept,0.150,result,09-real-world/README.md,line 191,We saw it for property area at cut-off 0.50. Repairing the approval gap (0.038 → 0.010) wi
+09-concept,0.50,result,09-real-world/README.md,line 84,"We audit by gender, marital status and property area, at two cut-offs: 0.50 and 0.70."
+09-concept,0.70,result,09-real-world/README.md,line 17,"We audit by gender, marital status and property area, at two cut-offs: 0.50 and 0.70."
+09-concept,80.5%,result,09-real-world/README.md,line 305,"Looking only at accuracy. Ours was 80.5%, and it hid who was left out."
+09-concept,09,label,,,"Source: 09-real-world/README.md, Approach, Results and lessons39"
+09-concept,39,label,,,"Source: 09-real-world/README.md, Approach, Results and lessons39"
+09-project,9,label,,,"Chapter 9: Responsible AINyay Lens, 2 of 3"
+09-project,2,label,,,"Chapter 9: Responsible AINyay Lens, 2 of 3"
+09-project,3,label,,,"Chapter 9: Responsible AINyay Lens, 2 of 3"
+09-project,614,result,09-real-world/README.md,line 32,614 applicationsstay on our machine
+09-project,0.50,result,09-real-world/README.md,line 34,Audit per groupat 0.50 and 0.70
+09-project,0.70,result,09-real-world/README.md,line 34,Audit per groupat 0.50 and 0.70
+09-project,9.2,label,,,"Figure 9.2. A sees gender, marriage and area. B does not. C also merges incomes."
+09-project,614,result,09-real-world/README.md,line 54,614 rows with 13 columns. 69% were approved
+09-project,13,result,09-real-world/README.md,line 54,614 rows with 13 columns. 69% were approved
+09-project,69%,result,09-real-world/README.md,line 146,614 rows with 13 columns. 69% were approved
+09-project,0.70,result,09-real-world/README.md,line 84,Why audit at 0.70?
+09-project,0.70,result,09-real-world/README.md,line 104,"At 0.70, model A approves 69% of applicants, the same share as the lender did. At 0.50 it "
+09-project,69%,result,09-real-world/README.md,line 104,"At 0.70, model A approves 69% of applicants, the same share as the lender did. At 0.50 it "
+09-project,0.50,result,09-real-world/README.md,line 104,"At 0.70, model A approves 69% of applicants, the same share as the lender did. At 0.50 it "
+09-project,85%,result,09-real-world/README.md,line 104,"At 0.70, model A approves 69% of applicants, the same share as the lender did. At 0.50 it "
+09-project,0.70,result,09-real-world/README.md,line 104,"At 0.70, model A approves 69% of applicants, the same share as the lender did. At 0.50 it "
+09-project,74%,result,09-real-world/README.md,line 81,Filling it with “good” invents a clean record. Filling it with “bad” punishes people for a
+09-project,80%,result,09-real-world/README.md,line 81,Filling it with “good” invents a clean record. Filling it with “bad” punishes people for a
+09-project,8%,result,09-real-world/README.md,line 81,Filling it with “good” invents a clean record. Filling it with “bad” punishes people for a
+09-project,09,label,,,"Source: 09-real-world/README.md, Dataset and Approach40"
+09-project,40,label,,,"Source: 09-real-world/README.md, Dataset and Approach40"
+09-results,9,label,,,"Chapter 9: Responsible AINyay Lens, 3 of 3"
+09-results,3,label,,,"Chapter 9: Responsible AINyay Lens, 3 of 3"
+09-results,3,label,,,"Chapter 9: Responsible AINyay Lens, 3 of 3"
+09-results,0.346,result,09-real-world/README.md,line 181,0.346
+09-results,0.036,result,09-real-world/README.md,line 182,0.036
+09-results,0.70,result,09-real-world/README.md,line 17,Approval gap between property areas at cut-off 0.70. Accuracy 0.733 → 0.736.
+09-results,0.733,result,09-real-world/README.md,line 181,Approval gap between property areas at cut-off 0.70. Accuracy 0.733 → 0.736.
+09-results,0.736,result,09-real-world/README.md,line 182,Approval gap between property areas at cut-off 0.70. Accuracy 0.733 → 0.736.
+09-results,0.5,axis,,,0.5
+09-results,0.7,axis,,,0.7
+09-results,0.9,axis,,,0.9
+09-results,0.51,result,09-real-world/README.md,line 158,0.51
+09-results,0.70,result,09-real-world/README.md,line 17,0.70
+09-results,0.66,result,09-real-world/README.md,line 160,0.66
+09-results,0.74,result,09-real-world/README.md,line 155,0.74
+09-results,0.86,result,09-real-world/README.md,line 159,0.86
+09-results,0.73,result,09-real-world/README.md,line 154,0.73
+09-results,9.3,label,,,Figure 9.3. Approval rate by property area.
+09-results,0.86,result,09-real-world/README.md,line 159,"The model leaned on the area, and that bought no accuracy. ThresholdOptimizer gives each a"
+09-results,0.73,result,09-real-world/README.md,line 159,"The model leaned on the area, and that bought no accuracy. ThresholdOptimizer gives each a"
+09-results,9.1,label,,,Table 9.1. Repairs for property area at cut-off 0.70. Gaps: 0 is equal.
+09-results,0.70,result,09-real-world/README.md,line 17,Table 9.1. Repairs for property area at cut-off 0.70. Gaps: 0 is equal.
+09-results,0,result,09-real-world/README.md,line 190,Table 9.1. Repairs for property area at cut-off 0.70. Gaps: 0 is equal.
+09-results,0.733,result,09-real-world/README.md,line 171,0.733
+09-results,0.346,result,09-real-world/README.md,line 181,0.346
+09-results,0.378,result,09-real-world/README.md,line 181,0.378
+09-results,0.736,result,09-real-world/README.md,line 182,0.736
+09-results,0.036,result,09-real-world/README.md,line 182,0.036
+09-results,0.084,result,09-real-world/README.md,line 180,0.084
+09-results,0.738,result,09-real-world/README.md,line 177,0.738
+09-results,0.077,result,09-real-world/README.md,line 183,0.077
+09-results,0.057,result,09-real-world/README.md,line 174,0.057
+09-results,0.733,result,09-real-world/README.md,line 171,0.733
+09-results,0.037,result,09-real-world/README.md,line 184,0.037
+09-results,0.096,result,09-real-world/README.md,line 184,0.096
+09-results,0.732,result,09-real-world/README.md,line 176,0.732
+09-results,0.070,result,09-real-world/README.md,line 185,0.070
+09-results,0.087,result,09-real-world/README.md,line 185,0.087
+09-results,0.10,result,09-real-world/README.md,line 146,The gender gap went from 0.10 to 0.11. The reason is a proxy: a column that gives the dele
+09-results,0.11,result,09-real-world/README.md,line 139,The gender gap went from 0.10 to 0.11. The reason is a proxy: a column that gives the dele
+09-results,61%,result,09-real-world/README.md,line 145,The gender gap went from 0.10 to 0.11. The reason is a proxy: a column that gives the dele
+09-results,32%,result,09-real-world/README.md,line 145,The gender gap went from 0.10 to 0.11. The reason is a proxy: a column that gives the dele
+09-results,0.03,result,09-real-world/README.md,line 24,The gender gap went from 0.10 to 0.11. The reason is a proxy: a column that gives the dele
+09-results,614,result,09-real-world/README.md,line 214,"614 applications, only 112 from women: the gender gaps are rough. “Accurate” means agreein"
+09-results,112,result,09-real-world/README.md,line 214,"614 applications, only 112 from women: the gender gaps are rough. “Accurate” means agreein"
+09-results,0.10,result,09-real-world/README.md,line 146,"“Accuracy did not drop. Is fairness free?” No. Semiurban applicants lost approvals, and th"
+09-results,0.13,result,09-real-world/README.md,line 192,"“Accuracy did not drop. Is fairness free?” No. Semiurban applicants lost approvals, and th"
+09-results,09,label,,,Source: 09-real-world/README.md and models/fairness_metrics.json41
+09-results,41,label,,,Source: 09-real-world/README.md and models/fairness_metrics.json41
+engineering-1,10,label,,,Chapter 10: EngineeringChecks and deployment
+engineering-1,10.1,label,,,Figure 10.1. The checks on GitHub Actions. A change to the docs skips the module checks.
+engineering-1,3,result,docs/ML_JOURNEY_GUIDE.md,line 746,"“What can go wrong between a notebook and a deployed model?” The column order can differ, "
+engineering-1,4,label,,,"Source: docs/ML_JOURNEY_GUIDE.md, section 4, and .github/workflows/ci.yml42"
+engineering-1,42,label,,,"Source: docs/ML_JOURNEY_GUIDE.md, section 4, and .github/workflows/ci.yml42"
+engineering-2,10,label,,,Chapter 10: EngineeringLicences and tests
+engineering-2,10.1,label,,,Table 10.1. The main dataset of each project.
+engineering-2,02,label,,,02
+engineering-2,03,label,,,03
+engineering-2,2.0,result,docs/ML_JOURNEY_GUIDE.md,line 1180,Apache 2.0
+engineering-2,04,label,,,04
+engineering-2,101,result,docs/ML_JOURNEY_GUIDE.md,line 464,Indian Food 101
+engineering-2,05,label,,,05
+engineering-2,06,label,,,06
+engineering-2,07,label,,,07
+engineering-2,08,label,,,08
+engineering-2,09,label,,,09
+engineering-2,07,result,docs/ML_JOURNEY_GUIDE.md,line 1206,"Modules 07 and 09 both lack a clear licence. We share a slice of 07, because it holds dail"
+engineering-2,09,result,docs/ML_JOURNEY_GUIDE.md,line 1206,"Modules 07 and 09 both lack a clear licence. We share a slice of 07, because it holds dail"
+engineering-2,07,result,docs/ML_JOURNEY_GUIDE.md,line 1206,"Modules 07 and 09 both lack a clear licence. We share a slice of 07, because it holds dail"
+engineering-2,09,result,docs/ML_JOURNEY_GUIDE.md,line 1206,"Modules 07 and 09 both lack a clear licence. We share a slice of 07, because it holds dail"
+engineering-2,03,result,docs/ML_JOURNEY_GUIDE.md,line 1226,Modules 03 to 09 have tests for the code and the app. Most also run the app with the netwo
+engineering-2,09,result,docs/ML_JOURNEY_GUIDE.md,line 1226,Modules 03 to 09 have tests for the code and the app. Most also run the app with the netwo
+engineering-2,02,result,docs/ML_JOURNEY_GUIDE.md,line 1227,"CI does not run those test folders yet, and module 02 has no tests of its own."
+engineering-2,4.5,label,,,"Source: docs/ML_JOURNEY_GUIDE.md, sections 4.5 and 4.643"
+engineering-2,4.6,label,,,"Source: docs/ML_JOURNEY_GUIDE.md, sections 4.5 and 4.643"
+engineering-2,43,label,,,"Source: docs/ML_JOURNEY_GUIDE.md, sections 4.5 and 4.643"
+revision-1,2,label,,,2
+revision-1,1.49,result,docs/ML_JOURNEY_GUIDE.md,line 212,1.49US$ average miss
+revision-1,3,label,,,3
+revision-1,0.993,result,docs/ML_JOURNEY_GUIDE.md,line 398,0.993test accuracy
+revision-1,4,label,,,4
+revision-1,0.761,result,docs/ML_JOURNEY_GUIDE.md,line 473,0.761macro-F1
+revision-1,5,label,,,5
+revision-1,0.225,result,docs/ML_JOURNEY_GUIDE.md,line 221,0.225silhouette
+revision-1,6,label,,,6
+revision-1,0.709,result,docs/ML_JOURNEY_GUIDE.md,line 219,0.709macro-F1
+revision-1,7,label,,,7
+revision-1,−15.8%,result,docs/ML_JOURNEY_GUIDE.md,line 827,"−15.8%demand, estimated"
+revision-1,8,label,,,8
+revision-1,19.0,result,docs/ML_JOURNEY_GUIDE.md,line 919,19.0minutes in the rain
+revision-1,9,label,,,9
+revision-1,0.036,result,09-real-world/README.md,line 182,"0.036approval gap, repaired"
+revision-1,09,label,,,Source: docs/ML_JOURNEY_GUIDE.md and 09-real-world/README.md44
+revision-1,44,label,,,Source: docs/ML_JOURNEY_GUIDE.md and 09-real-world/README.md44
+revision-2,1,label,,,RevisionQuestions 1 to 8
+revision-2,8,label,,,RevisionQuestions 1 to 8
+revision-2,15,result,docs/ML_JOURNEY_GUIDE.md,line 36,Top 15 interview questions
+revision-2,1,label,,,1
+revision-2,3,result,docs/ML_JOURNEY_GUIDE.md,line 625,"Supervised or unsupervised learning?Supervised learns from examples with answers (crops, c"
+revision-2,5,result,docs/ML_JOURNEY_GUIDE.md,line 625,"Supervised or unsupervised learning?Supervised learns from examples with answers (crops, c"
+revision-2,2,label,,,2
+revision-2,2,result,docs/ML_JOURNEY_GUIDE.md,line 1258,Regression or classification?A number or a category. Chapter 2 does both: a price and a co
+revision-2,3,label,,,3
+revision-2,4,label,,,4
+revision-2,5,label,,,5
+revision-2,4,result,docs/ML_JOURNEY_GUIDE.md,line 309,"What is data leakage?The model sees information it will not have in real life, such as SMO"
+revision-2,6,label,,,6
+revision-2,4,result,docs/ML_JOURNEY_GUIDE.md,line 625,"When is accuracy a bad metric?When one class is much bigger. In chapter 4, “always vegetar"
+revision-2,0.886,result,docs/ML_JOURNEY_GUIDE.md,line 1262,"When is accuracy a bad metric?When one class is much bigger. In chapter 4, “always vegetar"
+revision-2,7,label,,,7
+revision-2,2,result,docs/ML_JOURNEY_GUIDE.md,line 304,"Precision or recall?Precision when false alarms are costly, recall when misses are. In cha"
+revision-2,97%,result,docs/ML_JOURNEY_GUIDE.md,line 1263,"Precision or recall?Precision when false alarms are costly, recall when misses are. In cha"
+revision-2,64%,result,docs/ML_JOURNEY_GUIDE.md,line 1263,"Precision or recall?Precision when false alarms are costly, recall when misses are. In cha"
+revision-2,8,label,,,8
+revision-2,5.3,label,,,"Source: docs/ML_JOURNEY_GUIDE.md, section 5.345"
+revision-2,45,label,,,"Source: docs/ML_JOURNEY_GUIDE.md, section 5.345"
+revision-3,9,label,,,RevisionQuestions 9 to 15
+revision-3,15,label,,,RevisionQuestions 9 to 15
+revision-3,15,result,docs/ML_JOURNEY_GUIDE.md,line 36,"Top 15 questions, continued"
+revision-3,9,label,,,9
+revision-3,9,result,docs/ML_JOURNEY_GUIDE.md,line 1265,"Why do you need a baseline?Without one, a score means nothing. In chapter 9, no model beat"
+revision-3,10,label,,,10
+revision-3,5,result,docs/ML_JOURNEY_GUIDE.md,line 1266,"How do you choose k in K-Means?Use several signals: elbow, silhouette and stability. In ch"
+revision-3,5,result,docs/ML_JOURNEY_GUIDE.md,line 1266,"How do you choose k in K-Means?Use several signals: elbow, silhouette and stability. In ch"
+revision-3,11,label,,,11
+revision-3,12,label,,,12
+revision-3,4,result,docs/ML_JOURNEY_GUIDE.md,line 625,Random forest or logistic regression?Try both. Forests catch complex patterns. Logistic re
+revision-3,9,result,docs/ML_JOURNEY_GUIDE.md,line 304,Random forest or logistic regression?Try both. Forests catch complex patterns. Logistic re
+revision-3,13,label,,,13
+revision-3,7,result,docs/ML_JOURNEY_GUIDE.md,line 528,"How do you validate a time series model?Train on the past, test on the future, and never s"
+revision-3,2017,result,docs/ML_JOURNEY_GUIDE.md,line 1269,"How do you validate a time series model?Train on the past, test on the future, and never s"
+revision-3,2019,result,docs/ML_JOURNEY_GUIDE.md,line 1269,"How do you validate a time series model?Train on the past, test on the future, and never s"
+revision-3,2020,result,docs/ML_JOURNEY_GUIDE.md,line 1269,"How do you validate a time series model?Train on the past, test on the future, and never s"
+revision-3,14,label,,,14
+revision-3,8,result,docs/ML_JOURNEY_GUIDE.md,line 1264,"Exploration or exploitation?Trying something new, or using what you know. You need both. I"
+revision-3,1,result,docs/ML_JOURNEY_GUIDE.md,line 1270,"Exploration or exploitation?Trying something new, or using what you know. You need both. I"
+revision-3,0.05,result,docs/ML_JOURNEY_GUIDE.md,line 1270,"Exploration or exploitation?Trying something new, or using what you know. You need both. I"
+revision-3,15,label,,,15
+revision-3,9,result,docs/ML_JOURNEY_GUIDE.md,line 304,"How do you check a model for bias?Compare its results per group, look for proxies, and ask"
+revision-3,5.3,label,,,"Source: docs/ML_JOURNEY_GUIDE.md, section 5.346"
+revision-3,46,label,,,"Source: docs/ML_JOURNEY_GUIDE.md, section 5.346"
+sources,3,label,,,3
+sources,9.44,result,02-regression/README.md,line 77,9.44 → 1.49
+sources,1.49,result,02-regression/README.md,line 18,9.44 → 1.49
+sources,02,label,,,"02-regression/README.mdResults, price models"
+sources,4,label,,,4
+sources,0.993,result,03-web-app/README.md,line 23,0.993
+sources,03,label,,,"03-web-app/README.mdResults, crop recommender"
+sources,5,label,,,5
+sources,0.761,result,04-classification/README.md,line 159,0.761
+sources,04,label,,,"04-classification/README.mdResults, cuisine models"
+sources,6,label,,,6
+sources,0.225,result,05-clustering/models/mood_card.json,/silhouette,0.225
+sources,05,label,,,05-clustering/models/mood_card.jsonsilhouette
+sources,7,label,,,7
+sources,0.596,result,06-nlp/notebooks/03_review_radar.ipynb,cell 26,0.596 → 0.709
+sources,0.709,result,06-nlp/notebooks/03_review_radar.ipynb,cell 31,0.596 → 0.709
+sources,06,label,,,"06-nlp/models/radar_card.jsoncv_scores, macro_f1_mean"
+sources,7,label,,,7
+sources,0.18%,result,06-nlp/notebooks/03_review_radar.ipynb,cell 19,0.18%
+sources,06,label,,,"06-nlp/notebooks/03_review_radar.ipynbsaved output, “word from the lexicon”"
+sources,03,label,,,"06-nlp/notebooks/03_review_radar.ipynbsaved output, “word from the lexicon”"
+sources,8,label,,,8
+sources,−15.8%,result,07-timeseries/README.md,line 24,−15.8%
+sources,07,label,,,"07-timeseries/README.mdResults, lockdown impact"
+sources,9,label,,,9
+sources,24.3,result,08-reinforcement/models/model_card.json,/results/12/avg_minutes,"24.3 → 19.0, 61.3"
+sources,19.0,result,06-nlp/notebooks/03_review_radar.ipynb,cell 10,"24.3 → 19.0, 61.3"
+sources,61.3,result,08-reinforcement/models/model_card.json,/results/3/avg_minutes,"24.3 → 19.0, 61.3"
+sources,08,label,,,"08-reinforcement/models/model_card.jsonresults, avg_minutes"
+sources,10,label,,,"10, 41"
+sources,41,label,,,"10, 41"
+sources,0.346,result,09-real-world/notebooks/01_nyay_lens.ipynb,cell 17,0.346 → 0.036
+sources,0.036,result,09-real-world/notebooks/01_nyay_lens.ipynb,cell 17,0.346 → 0.036
+sources,09,label,,,"09-real-world/models/fairness_metrics.jsonaudits, strict, Property_Area"
+sources,41,label,,,41
+sources,0.10,result,02-regression/README.md,line 76,0.10 → 0.11 → 0.03
+sources,0.11,result,06-nlp/notebooks/03_review_radar.ipynb,cell 51,0.10 → 0.11 → 0.03
+sources,0.03,result,02-regression/README.md,line 77,0.10 → 0.11 → 0.03
+sources,09,label,,,"09-real-world/models/fairness_metrics.jsonaudits, strict, Gender"
+sources,41,label,,,41
+sources,0.10,result,02-regression/README.md,line 76,0.10 → 0.13
+sources,0.13,result,09-real-world/notebooks/01_nyay_lens.ipynb,cell 21,0.10 → 0.13
+sources,09,label,,,"09-real-world/models/fairness_metrics.jsonside_effects, strict, Property_Area"
+sources,41,label,,,41
+sources,61%,result,04-classification/README.md,line 231,61% and 32%
+sources,32%,result,09-real-world/notebooks/01_nyay_lens.ipynb,cell 16,61% and 32%
+sources,09,label,,,"09-real-world/notebooks/01_nyay_lens.ipynbsaved output, “co-applicant income”"
+sources,01,label,,,"09-real-world/notebooks/01_nyay_lens.ipynbsaved output, “co-applicant income”"
+sources,47,label,,,Source: the files in the table47
+back,02,label,,,"02, 04, 06, 08: built by Raj Patil, pair-programmed with Bhavesh Patil.03, 05, 07, 09: bui"
+back,04,label,,,"02, 04, 06, 08: built by Raj Patil, pair-programmed with Bhavesh Patil.03, 05, 07, 09: bui"
+back,06,label,,,"02, 04, 06, 08: built by Raj Patil, pair-programmed with Bhavesh Patil.03, 05, 07, 09: bui"
+back,08,label,,,"02, 04, 06, 08: built by Raj Patil, pair-programmed with Bhavesh Patil.03, 05, 07, 09: bui"
+back,03,label,,,"02, 04, 06, 08: built by Raj Patil, pair-programmed with Bhavesh Patil.03, 05, 07, 09: bui"
+back,05,label,,,"02, 04, 06, 08: built by Raj Patil, pair-programmed with Bhavesh Patil.03, 05, 07, 09: bui"
+back,07,label,,,"02, 04, 06, 08: built by Raj Patil, pair-programmed with Bhavesh Patil.03, 05, 07, 09: bui"
+back,09,label,,,"02, 04, 06, 08: built by Raj Patil, pair-programmed with Bhavesh Patil.03, 05, 07, 09: bui"
+back,48,label,,,Source: README.md48
