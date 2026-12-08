@@ -65,7 +65,7 @@ Module 02 was our first project. It has only the lesson track, with US pumpkin p
 | [08](../08-reinforcement/) | Dabbawala Q | Reinforcement learning | A Mumbai dabbawala learns the fastest tiffin route by trial and error | [Open](https://dabbawala-q.streamlit.app/) | Raj |
 | [09](../09-real-world/) | Nyay Lens | Responsible AI (classification + fairness audit) | Checks if a home-loan model treats groups of people alike | [Open](https://nyay-lens.streamlit.app/) | Bhavesh |
 
-Module [01](../01-intro/) (introduction) is shared and still planned, so it is not in this guide.
+Module [01](../01-intro/) holds our notes on the four introduction lessons. It has no app, so it has no chapter here.
 
 ---
 
@@ -717,7 +717,7 @@ flowchart TD
 
 #### What we learned and honest limitations
 
-- A trained model beats the word lists by about 0.11 macro F1, because it can read word pairs.
+- A trained model beats the word lists: macro F1 0.709 against VADER's 0.596. About half of that gap comes from the neutral class (F1 0.332 against 0.160).
 - **Neutral is the hard class.** Only 28% of 3-star reviews are recognised; 52% are called positive. Many 3-star reviews just say "good".
 - **Star labels are noisy.** Stars rate the product, not the courier. "Late delivery" on its own comes out positive. The app shows this openly as a known limitation.
 - The Hinglish list has about 30 words and phrases. Sarcasm is not understood.
