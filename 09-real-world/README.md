@@ -1,31 +1,48 @@
 # Nyay Lens
 
-> A fairness audit of a home-loan approval model: who gets approved, who gets left out, and what it costs to repair the gap.
+> A fairness audit of a home-loan approval model: who gets approved, who gets left out, and what it costs to repair the gap. *Nyay* (न्याय) means justice.
 
+[![Live Demo](https://img.shields.io/badge/Live_Demo-open_app-2ea44f?logo=streamlit&logoColor=white)](https://nyay-lens.streamlit.app/)
 ![Python](https://img.shields.io/badge/Python-3.12-3776AB?logo=python&logoColor=white)
 ![scikit-learn](https://img.shields.io/badge/scikit--learn-1.9-F7931E?logo=scikitlearn&logoColor=white)
 ![Fairlearn](https://img.shields.io/badge/Fairlearn-0.15-0F2747)
 ![Streamlit](https://img.shields.io/badge/Streamlit-1.67-FF4B4B?logo=streamlit&logoColor=white)
-[![Live Demo](https://img.shields.io/badge/Live_Demo-open_app-2ea44f?logo=streamlit&logoColor=white)](https://nyay-lens.streamlit.app/)
+[![CI](https://github.com/rajpatil1390/ml-journey/actions/workflows/ci.yml/badge.svg?event=pull_request)](https://github.com/rajpatil1390/ml-journey/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](../LICENSE)
 
-**Module 09: ML in the Real World**, part of [ML Journey](../README.md), our 10-day run through Microsoft's ML-For-Beginners where every module ships as a deployed app.
+**Module 09: ML in the Real World**, part of [ML Journey](../README.md), our 10-day run through Microsoft's ML-For-Beginners.
 
-*Nyay* (न्याय) means justice. The module has two tracks:
-
-- **Lesson track:** ML-For-Beginners [9-Real-World](https://github.com/microsoft/ML-For-Beginners/tree/main/9-Real-World). Both lessons are reading lessons, so we wrote notes in our own words: [where ML is used, with Indian examples](notes/01_applications.md), and [the Responsible AI tools, simply explained](notes/02_rai_concepts.md).
-- **India track:** Nyay Lens. We train a loan approval model, audit it by gender, marital status and property area, remove the sensitive columns, repair the gaps with fairlearn, and look at the model in Microsoft's Responsible AI dashboard.
-
-## Live Demo
-
-**[Open the app](https://nyay-lens.streamlit.app/)**
+### ▶ [Try the live app](https://nyay-lens.streamlit.app/)
 
 ![Screenshot of Nyay Lens: the Fairness audit tab by property area at the strict 0.70 cut-off. After ThresholdOptimizer the approval gap is 3.6 points (31.0 points lower) and accuracy 73.6%; the bars show approvals going from 51% to 70% for rural, 86% to 73% for semiurban and 66% to 74% for urban applicants](screenshot.png)
 
 _Screenshot of the deployed app: the Fairness audit tab, by property area at the strict cut-off._
 
-## Problem
+## Highlights
 
-A bank wants a model that says yes or no to home loans. It learns from past decisions, so if the past was unfair to some people, the model can repeat that, and hide it behind a good accuracy score. Nyay Lens asks: does the model treat women and men, married and unmarried people, and rural, semiurban and urban applicants alike? Does deleting those columns help? What does a repair cost? It is a **real-world ML** problem because a wrong answer here is not a bad number but a family without a home.
+- **The cut-off is a fairness decision:** moving it from 0.50 to 0.70 turns a 15-point gap in past decisions (semiurban vs rural) into 35 points.
+- **Deleting the gender column did not help:** co-applicant income gives gender away. Merging two income columns cut the gender gap to 0.03.
+- **Repairs measured, not just claimed:** at the strict cut-off the gaps shrink a lot, accuracy moves between −2 and +3 points, and we show who pays.
+- **Privacy first:** the data has no licence, so we publish only trained models and group averages, never an applicant.
+
+## How it works
+
+```mermaid
+flowchart TD
+    D["614 loan applications<br/>stay on our machine"] --> C["Clean<br/>missing credit record = Unknown"]
+    C --> M["Models<br/>A: with sensitive columns<br/>B: without them<br/>C: B + one household income"]
+    M --> AU["Audit per group<br/>at cut-offs 0.50 and 0.70"]
+    AU --> G{"Is there a gap?"}
+    G -->|yes| MI["Repair with fairlearn"]
+    MI --> AG["Audit again:<br/>who gains, who pays?"]
+    G -->|no| PUB["Publish models and<br/>group averages only"]
+    AG --> PUB
+    PUB --> APP["Streamlit app"]
+```
+
+## Problem and why it matters
+
+A bank wants a model that says yes or no to home loans. It learns from past decisions, so if the past was unfair to some people, the model can repeat that, and hide it behind a good accuracy score. It is a **real-world ML** problem because a wrong answer here is not a bad number but a family without a home.
 
 ## Dataset
 
@@ -36,18 +53,30 @@ A bank wants a model that says yes or no to home loans. It learns from past deci
 | **Provided by** | Kaggle. The lessons come from Microsoft [ML-For-Beginners](https://github.com/microsoft/ML-For-Beginners/tree/main/9-Real-World) (MIT License) and have no dataset |
 | **Size** | 614 rows × 13 columns. Missing: Credit_History 50, Self_Employed 32, LoanAmount 22, Dependents 15, Loan_Amount_Term 14, Gender 13, Married 3 |
 | **Target** | `Loan_Status`: did the lender approve the loan? 422 yes (69%), 192 no |
+| **In this repo?** | **No, download only.** Only trained models and group averages are committed |
 
 **The data is not in this repo.** Without a licence we may not share it, so `data/` is git-ignored. We publish only the trained models (weights, no rows) and group averages. No notebook output, picture or file shows a single applicant.
 
-To run the notebooks, download the data yourself:
+<details>
+<summary><b>Download the data to run the notebooks</b></summary>
 
 1. Sign in to Kaggle and open the [dataset page](https://www.kaggle.com/datasets/altruistdelhite04/loan-prediction-problem-dataset).
 2. Click **Download** and unzip the file. (Downloading from the table preview can leave out columns; you need all 13.)
 3. Put `train_u6lujuX_CVtuZ9i.csv` in `09-real-world/data/`. The test file has no `Loan_Status` and is not used.
 
+</details>
+
 The app and the tests do not need it.
 
 ## Approach
+
+| | Lesson track | India track |
+|---|---|---|
+| **What** | ML-For-Beginners [9-Real-World](https://github.com/microsoft/ML-For-Beginners/tree/main/9-Real-World). Both lessons are reading lessons, so we wrote notes in our own words: [where ML is used, with Indian examples](notes/01_applications.md), and [the Responsible AI tools, simply explained](notes/02_rai_concepts.md) | Train a loan approval model, audit it by gender, marital status and property area, remove the sensitive columns, repair the gaps with fairlearn, and look at the model in Microsoft's Responsible AI dashboard |
+| **Models compared** | None | Two rules that learn nothing, logistic regression (A, B, C) and a random forest |
+
+<details>
+<summary><b>India track, step by step</b></summary>
 
 1. **Explore and clean** (`src/data.py`). A missing **credit history** becomes its own category, "Unknown". Filling it with "good" would invent a clean record, and filling it with "bad" would punish people for an empty file. The data agrees: 74% of the unknowns were approved, against 80% with a good record and 8% with a bad one. A missing gender or marital status is never guessed; those rows train the model but are left out of that audit.
 2. **Features** (`src/model.py`). Credit record, dependents, education, self-employment, both incomes, loan amount and term. **Model A** also sees gender, marital status and property area. **Model B** does not ("fairness through unawareness"). **Model C** is B with the two incomes added into one household income.
@@ -55,6 +84,8 @@ The app and the tests do not need it.
 4. **Evaluate** (`src/fairness.py`). Stratified 5-fold cross-validation, repeated 5 times; everybody is scored by models that never saw them. fairlearn's `MetricFrame` then compares the groups at two cut-offs: **standard 0.50** and **strict 0.70** ([why 0.70?](#why-audit-at-070)).
 5. **Mitigate** (`src/mitigation.py`). fairlearn's `ThresholdOptimizer` (a **separate cut-off for each group**, which is a [legal and policy question](#group-specific-cut-offs-a-legal-and-policy-question)) and `ExponentiatedGradient` (retrain under a fairness rule), each aiming at demographic parity or equalized odds.
 6. **Ship:** two models plus JSON files with group averages are saved to `models/` and served by `app.py` on Streamlit Community Cloud.
+
+</details>
 
 The words we use:
 
@@ -132,6 +163,9 @@ Somebody pays for the repair: semiurban applicants are approved less often than 
 
 ### The trade-off: accuracy against fairness
 
+<details>
+<summary><b>Full table: every method, at both cut-offs</b></summary>
+
 | Attribute | Method | 0.50: accuracy | DP gap | EO gap | 0.70: accuracy | DP gap | EO gap |
 |---|---|---|---|---|---|---|---|
 | Gender | _before (model A)_ | 0.804 | 0.017 | 0.017 | 0.733 | 0.097 | 0.119 |
@@ -150,6 +184,8 @@ Somebody pays for the repair: semiurban applicants are approved less often than 
 | Property area | ExponentiatedGradient, DP goal | 0.805 | 0.031 | 0.112 | 0.733 | 0.037 | 0.096 |
 | Property area | ExponentiatedGradient, EO goal | 0.796 | 0.072 | 0.043 | 0.732 | 0.070 | 0.087 |
 
+</details>
+
 - **Strict cut-off:** the gaps shrink a lot, and accuracy moves between −2 and +3 points.
 - **Standard cut-off:** there is little to repair, and it costs 0 to 2 points.
 - **The two kinds of fairness conflict.** For property area at 0.50, the demographic parity goal shrinks the DP gap (0.038 → 0.010) and widens the EO gap (0.105 → 0.150). The equalized odds goal does the opposite (0.050 and 0.030).
@@ -163,7 +199,17 @@ Model A on a 30% test set (185 people), in `notebooks/02_rai_dashboard.ipynb`. T
 
 More views: [group metrics by property area](images/rai_model_overview.png) and [feature importance](images/rai_feature_importance.png). The dashboard's counterfactual view draws one dot per applicant, so we publish only its summary: the credit record was changed in 94% of the flipped decisions, every other column in fewer than 30%.
 
-### Limitations
+## Key ML concepts
+
+| Concept | In one line | Learn more |
+|---|---|---|
+| Demographic parity and equalized odds | Two definitions of fair that can conflict | [Guide: module 09](../docs/ML_JOURNEY_GUIDE.md#module-09-nyay-lens) |
+| Proxies | A column that gives a deleted one away | [Guide: module 09](../docs/ML_JOURNEY_GUIDE.md#module-09-nyay-lens) |
+| Mitigation | Repair a gap with group cut-offs or by retraining | [Guide: module 09](../docs/ML_JOURNEY_GUIDE.md#module-09-nyay-lens) |
+| Baselines | A one-line rule that no model beats on accuracy | [Guide: key ideas](../docs/ML_JOURNEY_GUIDE.md#24-key-ideas) |
+| ROC AUC | How well the model ranks, without a cut-off | [Guide: metrics](../docs/ML_JOURNEY_GUIDE.md#25-metrics-cheat-sheet) |
+
+## Limitations and honest notes
 
 - **Small data.** 614 rows, 112 of them women. The intervals are wide: the gender gap at 0.70 could be anywhere from about 0 to 0.19.
 - **Unknown origin and licence.** We do not know who collected the rows, when, or whether they describe real people in India. The amounts have no stated currency; we read them as rupees. Nothing here says anything about a real Indian bank.
@@ -174,28 +220,45 @@ More views: [group metrics by property area](images/rai_model_overview.png) and 
 - **The repairs use the group itself.** Different cut-offs for women and men [may be illegal](#group-specific-cut-offs-a-legal-and-policy-question), and `ThresholdOptimizer` also decides some cases near the cut-off by a coin toss.
 - **Counterfactuals describe the model, not a bank.** "Add a co-applicant income of ₹750" moves our model; it promises nothing in real life.
 
-## How to run locally
+## Tech stack
+
+| Area | Tools |
+|---|---|
+| Model and data | scikit-learn, pandas, NumPy, joblib |
+| Fairness | Fairlearn, Microsoft's Responsible AI dashboard (notebook 02) |
+| App | Streamlit, Altair, Streamlit Community Cloud |
+| Notebooks | Jupyter, Matplotlib |
+
+## Run locally
 
 Requires Python 3.12.
+
+**Windows (PowerShell)**
+
+```powershell
+git clone https://github.com/rajpatil1390/ml-journey.git
+cd ml-journey
+python -m venv .venv
+.venv\Scripts\Activate.ps1
+pip install -r 09-real-world/requirements.txt
+streamlit run 09-real-world/app.py
+```
+
+**macOS / Linux (bash)**
 
 ```bash
 git clone https://github.com/rajpatil1390/ml-journey.git
 cd ml-journey
 python -m venv .venv
-.venv\Scripts\activate            # Windows
-# source .venv/bin/activate       # macOS / Linux
+source .venv/bin/activate
 pip install -r 09-real-world/requirements.txt
 streamlit run 09-real-world/app.py
 ```
 
-The tests need no browser, no network and no CSV:
+**Retrain:** download the data (see [Dataset](#dataset)), run `pip install -r requirements-dev.txt`, and run `notebooks/01_nyay_lens.ipynb` top to bottom (about 4 minutes). It rewrites `09-real-world/models/`.
 
-```bash
-python 09-real-world/tests/test_src.py
-python 09-real-world/tests/test_app.py
-```
-
-To retrain, download the data (see [Dataset](#dataset)), run `pip install -r requirements-dev.txt`, and run `notebooks/01_nyay_lens.ipynb` top to bottom (about 4 minutes). It rewrites `09-real-world/models/`.
+<details>
+<summary><b>Notebook 02: the Responsible AI dashboard (Python 3.11)</b></summary>
 
 Notebook 02 needs an older scikit-learn, so it gets its own environment with Python 3.11:
 
@@ -207,6 +270,17 @@ jupyter nbconvert --to notebook --execute --inplace 09-real-world/notebooks/02_r
 ```
 
 To click through the dashboard, open the notebook in an editor such as VS Code with that environment as its kernel, and run all cells.
+
+</details>
+
+### Tests
+
+They need no browser, no network and no CSV. The same commands work in PowerShell and bash:
+
+```bash
+python 09-real-world/tests/test_src.py
+python 09-real-world/tests/test_app.py
+```
 
 ## Project structure
 
@@ -234,14 +308,11 @@ To click through the dashboard, open the notebook in an editor such as VS Code w
 - **Fairness is a choice, not a score.** Two reasonable definitions pulled in opposite directions on the same data.
 - **Check the file first.** The first download was the test file without labels, the second one lacked three columns. `load_raw()` now checks that every column is there.
 
-## Author
+## Credits
 
-[Bhavesh Patil](https://github.com/bhaveshvinodpatil20)
-
-## Reviewer
-
-Reviewed by [Raj Patil](https://github.com/rajpatil1390). Every change to this repo goes through a pull request approved by the partner.
-
-## Acknowledgements
-
-Curriculum and lesson structure: [Microsoft ML-For-Beginners](https://github.com/microsoft/ML-For-Beginners) (MIT License). Dataset: [Loan Prediction Problem Dataset](https://www.kaggle.com/datasets/altruistdelhite04/loan-prediction-problem-dataset) on Kaggle (licence unknown, not redistributed here). Tools: [Fairlearn](https://fairlearn.org) and the [Responsible AI Toolbox](https://github.com/microsoft/responsible-ai-toolbox) (both MIT). The notes and code in this module are our own.
+- **Curriculum and lesson structure:** [Microsoft ML-For-Beginners](https://github.com/microsoft/ML-For-Beginners) (MIT License).
+- **Dataset:** [Loan Prediction Problem Dataset](https://www.kaggle.com/datasets/altruistdelhite04/loan-prediction-problem-dataset) on Kaggle, uploaded by altruistdelhite04 (licence unknown, not redistributed here).
+- **Tools:** [Fairlearn](https://fairlearn.org) and the [Responsible AI Toolbox](https://github.com/microsoft/responsible-ai-toolbox) (both MIT).
+- **Notes and code:** our own.
+- **Author:** [Bhavesh Patil](https://github.com/bhaveshvinodpatil20)
+- Built with [Raj Patil](https://github.com/rajpatil1390) (pair programming)
