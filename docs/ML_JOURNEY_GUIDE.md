@@ -753,7 +753,7 @@ Partly the model, partly the labels. People write "good" and give 3 stars. No mo
 
 ### Module 07: Urja Drishti
 
-*Time series forecasting · Owner: Bhavesh*
+*Time series forecasting · Owner: Bhavesh · Built with Raj Patil (pair programming)*
 
 #### The problem
 
@@ -823,7 +823,7 @@ flowchart TD
 | | Value |
 |---|---|
 | Actual demand | 313,231 MU |
-| Expected without the lockdown | 371,790 MU |
+| Expected without the lockdown | 371,789 MU |
 | **Estimated change** | **−15.8%** |
 | 90% interval | −19.3% to −8.3% |
 | 25–31 March, April, May, June | −26.1%, −24.0%, −13.8%, −7.5% |
