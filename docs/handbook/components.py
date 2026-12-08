@@ -7,9 +7,8 @@ Everything returns an HTML, MathML or SVG string. A number that is not a result 
 
 from html import escape
 
-import kit
 import numpy as np
-from kit import PROJECTS, line, qr, short_url, svg, text
+from kit import PROJECTS, arrow, line, qr, short_url, svg, text, type_name
 
 MODULES = list(PROJECTS)
 PARTNER = {"Raj Patil": "Bhavesh Patil", "Bhavesh Patil": "Raj Patil"}
@@ -60,7 +59,7 @@ def chapter(module, part, blocks, source):
     """One of the three pages of a project chapter."""
     parts = ("concept", "project", "results")
     name, colour, *_ = PROJECTS[module]
-    left = f"Chapter {int(module)}: {kit.type_name(colour)}"
+    left = f"Chapter {int(module)}: {type_name(colour)}"
     return page(f"{module}-{part}", colour, left, f"{name}, {parts.index(part) + 1} of 3", blocks, source)
 
 
@@ -291,11 +290,12 @@ def trend(heading, xs, ys, pick, shown, ticks, w=290, h=170, right=False):
     return svg(w, h, body, label=escape(heading))
 
 
-class Flow(kit.Flow):
+class Flow:
     """A flow diagram in textbook style: thin square boxes, thin arrows, text of at least 22 px."""
 
     def __init__(self, w=936, h=300):
-        super().__init__(w, h, size=24, width=2, head=10)
+        self.w, self.h, self.size, self.width, self.head = w, h, 24, 2, 10
+        self.nodes, self.front, self.back = {}, [], []
 
     def node(self, key, x, y, w, h, html, style="line", size=22, cls=""):
         fill, stroke, ink = {
@@ -310,5 +310,37 @@ class Flow(kit.Flow):
         )
         return self
 
-    def edge(self, a, b, sides="rl", label="", **options):
-        return super().edge(a, b, sides, label, color="var(--navy)", **options)
+    def port(self, key, side, shift=0):
+        x, y, w, h = self.nodes[key]
+        return {
+            "r": (x + w, y + h / 2 + shift),
+            "l": (x, y + h / 2 + shift),
+            "t": (x + w / 2 + shift, y),
+            "b": (x + w / 2 + shift, y + h),
+        }[side]
+
+    def edge(
+        self,
+        a,
+        b,
+        sides="rl",
+        label="",
+        via=(),
+        shift=(0, 0),
+        at=None,
+        anchor="middle",
+        dash="",
+    ):
+        p, q = self.port(a, sides[0], shift[0]), self.port(b, sides[1], shift[1])
+        gap = 4  # leave a little air between arrowhead and box
+        dx, dy = {"l": (-gap, 0), "r": (gap, 0), "t": (0, -gap), "b": (0, gap)}[sides[1]]
+        self.back.append(
+            arrow([p, *via, (q[0] + dx, q[1] + dy)], "var(--navy)", self.width, self.head, dash)
+        )
+        if label:
+            x, y = at or ((p[0] + q[0]) / 2, (p[1] + q[1]) / 2 - 8)
+            self.front.append(text(x, y, label, self.size * 0.93, 600, anchor, "var(--ink)"))
+        return self
+
+    def svg(self, label=""):
+        return svg(self.w, self.h, "".join(self.back + self.front), "flow", label)
