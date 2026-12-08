@@ -107,7 +107,9 @@ The state is the cell plus one bit: has he had his chai yet? Without it, a repea
 | Peter, Q-table, probabilistic | apple found / avg path / eaten | 100% / 5.6 steps / 0 | samples moves in proportion to Q, as in training |
 | _Baseline:_ CartPole, random pushes | average reward, 100 episodes | 23.7 | |
 | CartPole, lesson discretisation | greedy average reward, 100 new episodes | 51.0 | 1,729 states seen in 500 episodes, too many to learn |
-| _Final:_ CartPole, our bins (3 seeds) | greedy average reward, 100 new episodes | 183.3 / 500.0 / 500.0 | 2 of 3 seeds solve it (≥ 195); last 100 training episodes: 413.6 / 493.1 / 438.8 |
+| _Final:_ CartPole, our bins (3 seeds) | greedy average reward, 100 new episodes | 183.3 / 500.0 / 500.0 | seeds 0 / 1 / 2; **seed 0 is not solved: 183 is below the 195 threshold**; last 100 training episodes: 413.6 / 493.1 / 438.8 |
+
+**Why CartPole seed 0 reached only 183 (solved = 195):** the discretisation is coarse: our bins ignore the cart's position, so the pole stays up but the cart drifts off the track in all 100 test episodes; 500 episodes is also short training, but 1,000 and 2,000 episodes with the same bins did not fix it (112 and 134 in a side check outside the notebook).
 
 **Compared with the `/solution` notebooks.** The full tables are at the end of notebooks 01 and 02 ("Differences vs official solution"). The real differences:
 - **Lesson 1:** `np.float` makes the solution fail on NumPy 2.4. Its training loop ends an episode only when Peter dies, so he can collect the same apple again and again, and the `break` comes before the Q update, so the −10 for water or the wolf never reaches the table. Its α = exp(−n/3000) uses the step inside the episode, so α stays near 1. We end at the apple, learn the final move, decay α per epoch, and cap `walk()` at 100 steps (the lesson's Task 1).
@@ -120,7 +122,7 @@ The state is the cell plus one bit: has he had his chai yet? Without it, a repea
 - **The clock is not in the state.** The agent does not know how late it is, so it cannot rush when the deadline is near. Value iteration ignores the deadline too. On this map the learned routes take 15 to 19 minutes on average, far from the 60-minute deadline, so it hardly matters; on a bigger map it would.
 - **One map.** The Q-table is learned for this exact layout; move one jam and it has to be trained again. Tabular Q-learning does not generalise to new maps.
 - **One seed by default.** The app and the saved tables use seed 0; at p = 0.1, 1 of 10 seeds does not find the best route after 2,000 trips.
-- **CartPole varies by seed.** With 500 episodes the greedy average ranges from 183 to 500 over three seeds.
+- **CartPole is not reliably solved.** Over three seeds the greedy average is 183, 500 and 500, so seed 0 misses the 195 threshold (the reason is under the lesson track results).
 
 ## How to run locally
 
