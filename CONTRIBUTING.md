@@ -44,7 +44,9 @@ Use Conventional Commits, imperative mood, at most 72 characters in the subject:
 | `fix:`      | bug fixes                                      | `fix(03-web-app): load model relative to app.py` |
 | `docs:`     | README and documentation                       | `docs(04-classification): add results table`     |
 | `refactor:` | restructure without behaviour change           | `refactor(05-clustering): move plotting into src` |
-| `chore:`    | tooling, CI, dependencies, config              | `chore: bump streamlit to 1.68.0`                |
+| `test:`     | new or changed tests                           | `test(02-regression): add tests`                 |
+| `ci:`       | the GitHub Actions workflow                    | `ci: run module tests in CI`                     |
+| `chore:`    | tooling, dependencies, config                  | `chore: bump streamlit to 1.68.0`                |
 
 The scope in parentheses is the module folder. Leave it out for repo-wide changes.
 
