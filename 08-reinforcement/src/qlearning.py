@@ -142,12 +142,24 @@ def run_trip(env: DabbawalaEnv, policy: Policy, rng: random.Random) -> Trip:
     return Trip(env.clock, info["on_time"], total, path, events, clocks)
 
 
+def run_trips(policy: Policy, monsoon: float, runs: int = 300, seed: int = 123) -> list[Trip]:
+    env = DabbawalaEnv(monsoon=monsoon, seed=seed)
+    rng = random.Random(seed + 1)
+    return [run_trip(env, policy, rng) for _ in range(runs)]
+
+
+def typical_trip(policy: Policy, monsoon: float, runs: int = 300, seed: int = 123) -> Trip:
+    """The trip whose time is closest to the average of the same trips `evaluate()` uses, so an
+    example shown next to that average is never a freak one."""
+    trips = run_trips(policy, monsoon, runs, seed)
+    average = np.mean([t.minutes for t in trips])
+    return min(trips, key=lambda t: abs(t.minutes - average))
+
+
 def evaluate(policy: Policy, monsoon: float, runs: int = 300, seed: int = 123) -> dict:
     """Average over many trips. A late trip counts with the minutes it had used when the
     deadline stopped it (the deadline itself, or a little more after a jam or a slip)."""
-    env = DabbawalaEnv(monsoon=monsoon, seed=seed)
-    rng = random.Random(seed + 1)
-    trips = [run_trip(env, policy, rng) for _ in range(runs)]
+    trips = run_trips(policy, monsoon, runs, seed)
     minutes = np.array([t.minutes for t in trips])
     return {
         "avg_minutes": float(minutes.mean()),
