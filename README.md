@@ -18,8 +18,6 @@ Each project takes one topic from raw data to a live app, with a write-up of wha
 
 **[📘 Read the full ML Journey guide](docs/ML_JOURNEY_GUIDE.md)**: every concept we used, in simple English, with diagrams and interview questions.
 
-**[🎨 Open the visual guide (PDF, 35 pages)](docs/ML_Journey_Visual_Guide.pdf)**: the same ideas and results in pictures, with one colour per ML type and a QR code for every app.
-
 **[📗 Read the handbook (PDF, 48 pages)](docs/ML_Journey_Handbook.pdf)**: a 12-page tour of the projects, then the theory, formulas, results and limits of each one, with a source for every number.
 
 ## Project gallery
@@ -133,8 +131,7 @@ ml-journey/
 │   ├── requirements.txt         #   pinned, module-only dependencies
 │   ├── README.md                #   project write-up (from the template)
 │   ├── notebooks/  data/  src/  models/  tests/
-├── docs/                        # ML_JOURNEY_GUIDE.md, the visual guide (PDF and visual/build.py),
-│                                #   the handbook (PDF and handbook/build_handbook.py), README_TEMPLATE.md
+├── docs/                        # ML_JOURNEY_GUIDE.md, the handbook (PDF and handbook/build_handbook.py), README_TEMPLATE.md
 ├── .github/                     # CI workflow, PR and issue templates
 ├── CONTRIBUTING.md              # working rules: branches, PRs, commits, modules, deploy
 ├── requirements-dev.txt         # dev tools: ruff, jupyterlab
