@@ -1,5 +1,8 @@
 streamlit==1.67.0
-scikit-learn==1.9.1
+scikit-learn==1.9.1  # must match the version that trained models/*.joblib
+fairlearn==0.15.0  # fairness metrics and mitigation in src/
 pandas==3.1.1
 numpy==2.4.6
-joblib==1.6.0
+joblib==1.6.0  # loads the saved models
+altair==6.3.0  # charts in app.py (src/charts.py)
+matplotlib==3.11.2  # notebook 01 only

@@ -1,0 +1,7 @@
+# The loan dataset has no stated licence, so no CSV from data/ is ever committed. The README gives
+# the download steps. Only training reads it: the app runs from the aggregate files in models/.
+data/*
+!data/.gitkeep
+
+# Separate virtual environment for notebooks/02_rai_dashboard.ipynb (requirements-notebooks.txt).
+.venv-rai/
