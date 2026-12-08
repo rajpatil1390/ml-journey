@@ -9,6 +9,7 @@ The app needs only the committed files in models/, and no network.
 The test functions also run under pytest, if you have it.
 """
 
+import re
 import socket
 import sys
 from pathlib import Path
@@ -19,6 +20,8 @@ MODULE_DIR = Path(__file__).resolve().parents[1]
 APP = MODULE_DIR / "app.py"
 # `streamlit run` puts the script's folder on sys.path so `from src import ...` works; do the same.
 sys.path.insert(0, str(MODULE_DIR))
+
+from src.dabbawala_env import REWARDS  # noqa: E402
 
 
 def check(at: AppTest) -> AppTest:
@@ -83,6 +86,19 @@ def test_play_animates_the_trip_and_the_chai_layer_switches():
     assert any(m.value.startswith("🏢 Delivered in") for m in at.markdown)
     at.button_group(key="chai_layer").set_value("After chai")
     check(at.run())
+
+
+def test_sample_trip_is_typical_not_a_freak_one():
+    """The trip beside the map used to be a fixed seed: 39 minutes next to an 18.1 average."""
+    at = run_app()
+    for monsoon in (0.1, 0.05, 0.15, 0.3):
+        at.slider(key="monsoon").set_value(monsoon)
+        check(at.run())
+        text = next(m.value for m in at.markdown if "test trip at p =" in m.value)
+        trip = int(re.search(r"\*\*(\d+) minutes\*\*", text).group(1))
+        average = float(metrics(at)["Q-learning delivery"].removesuffix(" min"))
+        # Trips differ by whole slips, so the closest one is at most half a slip away.
+        assert abs(trip - average) <= REWARDS.slip_delay / 2 + 0.05, (monsoon, trip, average)
 
 
 def test_compare_tab_lists_every_agent():
