@@ -16,9 +16,13 @@
   - [2.5 Metrics cheat sheet](#25-metrics-cheat-sheet)
 - [3. The eight projects](#3-the-eight-projects)
   - [Module 02: Pumpkin Price Predictor](#module-02-pumpkin-price-predictor)
+  - [Module 03: Fasal Salah](#module-03-fasal-salah)
   - [Module 04: Desi Dish Detective](#module-04-desi-dish-detective)
+  - [Module 05: Lata Sur Sangam](#module-05-lata-sur-sangam)
   - [Module 06: Review Radar](#module-06-review-radar)
+  - [Module 07: Urja Drishti](#module-07-urja-drishti)
   - [Module 08: Dabbawala Q](#module-08-dabbawala-q)
+  - [Module 09: Nyay Lens](#module-09-nyay-lens)
 - [4. Engineering and collaboration](#4-engineering-and-collaboration)
   - [4.1 Repo structure](#41-repo-structure)
   - [4.2 From branch to main](#42-from-branch-to-main)
@@ -315,6 +319,104 @@ Because only 64% of its "white" calls are right, and accuracy and F1 both drop. 
 
 ---
 
+### Module 03: Fasal Salah
+
+*Classification in a web app · Owner: Bhavesh*
+
+#### The problem
+
+Which crop suits this field? The farmer knows the soil nutrients (N, P, K), the pH, the temperature, the humidity and the rainfall. The app suggests the three best crops, in English and Hindi (Rice / चावल). *Fasal salah* means "crop advice".
+
+**Why it matters in India:** choosing the crop is one of the biggest decisions a farmer makes each season. Soil test values are increasingly available through Soil Health Cards.
+
+The lesson's real topic is the **web app**: how to save a trained model and serve it through a form.
+
+#### Concepts used
+
+- **Multi-class classification:** one answer out of 22 crops.
+- **Random forest:** many decision trees vote. Like asking many experienced farmers instead of one.
+- **KNN:** look at the five most similar fields and copy their crop.
+- **Label encoder:** turns crop names into numbers, and back again.
+- **Permutation importance:** shuffle one column and see how much the accuracy drops. A big drop means the column matters.
+- **Pickle / joblib:** saves a trained model to a file.
+- **Flask and Streamlit:** two ways to build a web app in Python. Flask gives full control; Streamlit is faster to build.
+
+#### How it works
+
+```mermaid
+flowchart LR
+    D["Crop dataset<br/>2,200 rows, 22 crops"] --> S["Stratified 80/20 split"]
+    S --> CV["5-fold CV:<br/>logistic regression, KNN, random forest"]
+    CV --> B["Random forest wins"]
+    B --> T["One check on 440 test rows"]
+    T --> R["Refit on all rows"]
+    R --> J["crop_model.joblib<br/>+ label encoder + model card"]
+    J --> ST["Streamlit app, deployed"]
+    J --> FL["Flask app, local"]
+    ST --> O["Top 3 crops<br/>English + Hindi"]
+```
+
+#### What we did
+
+| Lesson track | India track |
+|---|---|
+| Clean the UFO sightings data, train a logistic regression that guesses the country, pickle it, reload it and test it. | The same pattern (notebook → saved model → web app) for a crop recommender. Built twice: once in Flask, as in the lesson, and once in Streamlit, which is deployed. |
+
+#### Results
+
+**India track**, 22 balanced crops (guessing would give 4.5%):
+
+| Model | Scored on | Accuracy | Macro F1 |
+|---|---|---|---|
+| Baseline: logistic regression | 5-fold CV | 0.968 ± 0.007 | 0.968 |
+| KNN, k = 5 | 5-fold CV | 0.965 ± 0.012 | 0.965 |
+| Random forest, 300 trees | 5-fold CV | **0.994 ± 0.006** | **0.994** |
+| **Final: random forest** | 440 test rows | **0.993** | **0.993** |
+
+**Lesson track**, UFO country:
+
+| Model | Test accuracy | Macro F1 | Canada recall |
+|---|---|---|---|
+| Baseline: always "us" | 0.917 | – | – |
+| Official solution | 0.951 | 0.60 | 0.02 |
+| **Ours** | **0.970** | **0.92** | 0.46 |
+
+#### What we learned and honest limitations
+
+- **The hand-over is the hard part.** The app must build the input row exactly as in training: same columns, same order, same encoding.
+- **99% says more about the dataset than about farms.** The data is synthetic: public rainfall, climate and fertiliser data, augmented. Nobody measured real fields.
+- The N, P and K values have no clear unit. Farmers cannot simply type in their Soil Health Card.
+- The model ignores season, irrigation, region and market prices. It is a learning project, not farm advice.
+
+#### Interview questions
+
+**Q1. A test accuracy of 0.993. Is that too good to be true? (tricky)**
+For real farms, yes. The test rows come from the same augmented dataset as the training rows, so the crops are neatly separated. The score says the model separates *this* dataset well. It says nothing about a new field. To know that, we would need real soil tests and real harvest results.
+
+**Q2. Your UFO model has 97% accuracy. Is it good?**
+Better than it was, but the number flatters it. Always answering "us" already gets 0.917. Canada's recall is only 0.46, so it misses about half of the Canadian sightings. That is why we also report macro F1.
+
+**Q3. Why is your UFO model better than the official one?**
+Not because of a better idea. It is still logistic regression. The newer scikit-learn solver trains all classes together, while the old one trained one class against the rest. We say that in the README instead of claiming a clever improvement.
+
+**Q4. What can go wrong between a notebook and a deployed model? (tricky)**
+Three things. The column order can differ. The label numbers can be decoded differently. And the library version can differ. The third one happened to us: the notebook silently used scikit-learn 1.9.0 from the system Python instead of 1.9.1 from our environment. The version field in our model card caught it.
+
+**Q5. Why scale the data for KNN but not for the random forest?**
+KNN measures distances, so a feature with big numbers would dominate. A tree only asks "is this value above or below a cut?", so the scale does not matter.
+
+**Q6. Which features matter most, and how do you know?**
+We shuffled each column and measured the drop in accuracy. Humidity 0.31, N 0.21, rainfall 0.17, K 0.16 and P 0.12 matter. pH (0.01) and temperature (0.005) hardly do, in this dataset.
+
+**Q7. Why show three crops and not one?**
+Many fields suit several crops, and the farmer knows things the model does not, such as prices and water. Three options with probabilities support a decision. One answer looks like an order.
+
+#### Links
+
+[Live demo](https://fasal-salah.streamlit.app/) · [Folder and README](../03-web-app/)
+
+---
+
 ### Module 04: Desi Dish Detective
 
 *Classification · Owner: Raj*
@@ -429,6 +531,118 @@ For the region, it reads the logistic regression coefficients of your ingredient
 
 ---
 
+### Module 05: Lata Sur Sangam
+
+*Clustering · Owner: Bhavesh*
+
+#### The problem
+
+Can we sort Lata Mangeshkar's songs by mood, using only numbers measured from the recordings? Nobody has labelled the songs, so there is no right answer to learn from. That makes it **clustering**.
+
+**Why it matters in India:** she sang for Hindi films for over seven decades. Pick a song you love, and the app finds five songs that sound like it. Or set four sliders and find songs for your mood.
+
+#### Concepts used
+
+- **K-Means:** choose *k* centres, give each song to its nearest centre, move each centre to the middle of its songs, repeat.
+- **Scaling:** tempo runs from 70 to 200, the other features from 0 to 1. Without scaling, tempo would decide everything.
+- **Inertia and the elbow:** inertia is the total squared distance to the centres. It always falls with more clusters. Look for the bend.
+- **Silhouette:** is a song closer to its own group than to the next one? From −1 to 1.
+- **Davies-Bouldin index:** spread of the clusters against the distance between them. Lower is better.
+- **Adjusted Rand index (ARI):** how much two groupings agree. 1 is identical, 0 is chance.
+- **Agglomerative clustering:** start with single songs and keep merging the closest groups. Our second opinion.
+- **PCA:** squeezes five features into two, so we can draw a map.
+
+#### How it works
+
+```mermaid
+flowchart LR
+    D["176 songs<br/>Spotify audio features"] --> F["Five mood features<br/>danceability, energy, valence,<br/>acousticness, tempo"]
+    F --> S["Scale"]
+    S --> K["Choose k:<br/>elbow + silhouette + stability"]
+    K --> M["K-Means, k = 5"]
+    M --> N["Look at each group<br/>and name the mood"]
+    S --> NN["Nearest neighbours<br/>= similar songs"]
+    M --> P["PCA map"]
+    N --> A["Streamlit app"]
+    NN --> A
+    P --> A
+```
+
+#### What we did
+
+| Lesson track | India track |
+|---|---|
+| 530 Nigerian songs (286 after the lesson's filtering). K-Means as in the lesson, then our version: scaled, and without the genre as an input. | 176 Lata Mangeshkar songs. Choose *k* with three signals, name the moods, get a second opinion, and follow the moods across her career. |
+
+#### Results
+
+**Choosing k** (the full table up to k = 10 is in the README):
+
+| k | Inertia | Silhouette | Stability (worst ARI, 10 seeds) |
+|---|---|---|---|
+| 2 | 706.2 | 0.194 | 0.71 |
+| 3 | 594.2 | 0.193 | 0.58 |
+| 4 | 502.3 | 0.213 | 0.64 |
+| **5** | **425.5** | **0.225** | **0.94** |
+| 6 | 381.6 | 0.210 | 0.80 |
+| 7 | 346.9 | 0.221 | 0.84 |
+
+**K-Means and a second method**, both with k = 5:
+
+| Model | Silhouette (higher is better) | Davies-Bouldin (lower is better) |
+|---|---|---|
+| Agglomerative (Ward) | 0.183 | 1.370 |
+| **K-Means** | **0.225** | **1.224** |
+
+**The five moods:**
+
+| Mood (our name) | Songs | What defines it |
+|---|---|---|
+| 🌙 Soulful & melancholic | 39 | lowest energy (0.30) and valence (0.48) |
+| 🌹 Slow romantic | 43 | slowest tempo (89.4 BPM), energy 0.59 |
+| 🎉 Upbeat & playful | 43 | most danceable (0.57), happiest (valence 0.81) |
+| 🎛️ Modern studio sound | 14 | least acoustic (0.46) |
+| 🌊 Lilting & swaying | 37 | fastest measured tempo (152.8 BPM), least danceable (0.36) |
+
+**Lesson track:** the lesson's unscaled run has a silhouette of 0.547. Our scaled version has 0.223.
+
+#### What we learned and honest limitations
+
+- **Scaling changes the answer, not just the numbers.** Without it, popularity alone decided the lesson's clusters.
+- **The moods overlap.** A silhouette of 0.225 means the songs are one continuous cloud, not five boxes.
+- **The names are ours.** "Modern studio sound" is about production, not feeling. We named it that way on purpose.
+- **Release dates were a trap.** *Lag Ja Gale* (1964) is dated 2018, because the date belongs to the Spotify album.
+- The sample is small: 176 songs from a singer who recorded thousands.
+
+#### Interview questions
+
+**Q1. How did you choose k = 5? (tricky)**
+Three signals agree. The elbow: inertia falls by 77 on the way to 5, then only by 44. The silhouette: 0.225 is the highest from k = 2 to 10. And stability: with ten random seeds, the worst agreement at k = 5 is 0.94. At k = 3 and 4 it is only 0.58 and 0.64. There the groups depend on luck, so mood names would mean nothing.
+
+**Q2. A silhouette of 0.225 is low. Is your clustering bad? (tricky)**
+It is honest. Moods flow into each other, so many songs sit between two groups. For data like this, 0.2 to 0.3 is typical. The groups are useful regions of one cloud, not separate islands. If someone needs clean, separate groups, I would tell them this data does not have them.
+
+**Q3. The lesson got 0.547. So the lesson's model is better?**
+No. It did not scale the data. Popularity runs from 0 to 73, a much wider range than the other inputs, so it decided the clusters alone. One wide column gives a pretty score. After scaling, every feature counts, and the score falls to 0.223. A higher score on a worse question is not a better model.
+
+**Q4. How do you know the mood names are right?**
+We do not, in a strict sense. K-Means gives numbers, not names. We read the average features of each group and chose a name. Nothing here reads the lyrics. The app and the README say the names are our interpretation.
+
+**Q5. The dataset is CC0. Why did you remove the lyrics column?**
+Lyrics belong to their writers and music labels. A person who uploads them to Kaggle with a CC0 tag cannot give that right away. Clustering uses only audio features, so we committed the CSV without the lyrics.
+
+**Q6. Why a second clustering method?**
+To see if the groups depend on the method. They partly do: the ARI between the two is 0.256. Mostly the modern-sound group carries over. That is one more sign that the moods overlap, and we report it.
+
+**Q7. Two moods overlap on your PCA map. Is that a mistake?**
+No. The map has two axes and keeps 55% of the spread. Tempo hardly shows on it. K-Means works in all five dimensions, where the slow romantic and the lilting songs are apart. The map is only for drawing.
+
+#### Links
+
+[Live demo](https://lata-sur-sangam.streamlit.app/) · [Folder and README](../05-clustering/)
+
+---
+
 ### Module 06: Review Radar
 
 *Natural Language Processing · Owner: Raj*
@@ -529,6 +743,122 @@ Partly the model, partly the labels. People write "good" and give 3 stars. No mo
 #### Links
 
 [Live demo](https://review-radar-india.streamlit.app/) · [Folder and README](../06-nlp/)
+
+---
+
+### Module 07: Urja Drishti
+
+*Time series forecasting · Owner: Bhavesh*
+
+#### The problem
+
+Two questions. How much electricity will a state need in the next 7 or 14 days? And how much did the COVID-19 lockdown cut demand? *Urja Drishti* means "a view of energy".
+
+**Why it matters in India:** the grid operator must match supply and demand every day, state by state. In spring 2020, factories, offices and shops closed almost overnight. Nobody can measure a 2020 without the lockdown, so we have to estimate it.
+
+#### Concepts used
+
+- **Time series:** values in time order. Never shuffle them. The test always comes *after* the training period.
+- **Stationary:** the average and the spread stay the same over time. Most forecasting models need this.
+- **Differencing:** use the change from yesterday, not the value itself.
+- **SARIMA:** forecasts from past values, past errors and a repeating season (here, a week).
+- **SVR:** learns a smooth function from inputs to a number. We give it the last days and the calendar.
+- **Naive forecasts:** "tomorrow = today" and "next Monday = last Monday". Every model has to beat them.
+- **Walk-forward validation:** stand at a past date, forecast, check, step forward, repeat.
+- **Counterfactual:** "what would have happened without the lockdown?" An estimate, never a measurement.
+- **Placebo test:** run the method on a time when nothing happened. It should find no effect.
+- **Prediction interval:** a range that should contain the true value most of the time (90% here).
+
+#### How it works
+
+```mermaid
+flowchart TD
+    K["Kaggle file<br/>looked fine"] --> Q{"Do the dates<br/>make sense?"}
+    Q -->|"No: 3 of 503 labels correct"| G["Switch to Grid-India daily reports<br/>2017 to 2021, 34 states and UTs"]
+    G --> F["Forecast track<br/>4 models, test on Jan and Feb 2020"]
+    G --> L["Lockdown track<br/>train up to 14 March 2020"]
+    F --> S["SARIMA chosen"]
+    L --> P["Placebo test<br/>24 windows in 2019"]
+    P --> C["Counterfactual<br/>25 March to 30 June 2020"]
+    C --> D["Actual minus expected<br/>= estimated impact"]
+    S --> A["Streamlit app"]
+    D --> A
+```
+
+#### What we did
+
+| Lesson track | India track |
+|---|---|
+| Hourly electricity load, 2012–2014. SARIMA with walk-forward validation and SVR with a sliding window. We added a naive baseline, which the lesson does not have. | Daily demand of 34 states and union territories, 2017–2021. Check the data source, compare four forecasting models, then estimate the lockdown's impact. |
+
+#### Results
+
+**Lesson track** (our numbers match the official solution):
+
+| Model | Scored on | MAPE | Official |
+|---|---|---|---|
+| Naive | 1 hour ahead | 3.43% | – |
+| **SARIMA, walk-forward** | 1 hour ahead | **0.56%** | 0.56% |
+| Naive | 1–3 hours ahead | 6.46% | – |
+| **SARIMA, walk-forward** | 1–3 hours ahead | **1.14%** | 1.15% |
+| Naive | test, 44 hours | 3.56% | – |
+| **SVR, sliding window** | test, 44 hours | **1.26%** | 1.26% |
+
+**India track, 14 days ahead** (January–February 2020, before the lockdown):
+
+| Model | All India MAPE | All India RMSE (MU) | Median MAPE, 34 states | States where best |
+|---|---|---|---|---|
+| Naive | 2.71% | 132 | 5.37% | 8 |
+| Seasonal naive (7-day) | 2.69% | 123 | 5.66% | 1 |
+| **SARIMA (used in the app)** | **2.66%** | **121** | 5.27% | **16** |
+| SVR | 3.78% | 166 | **5.22%** | 9 |
+
+**Lockdown impact, All India, 25 March – 30 June 2020** (estimate):
+
+| | Value |
+|---|---|
+| Actual demand | 313,231 MU |
+| Expected without the lockdown | 371,790 MU |
+| **Estimated change** | **−15.8%** |
+| 90% interval | −19.3% to −8.3% |
+| 25–31 March, April, May, June | −26.1%, −24.0%, −13.8%, −7.5% |
+
+The biggest drop was in Dadra & Nagar Haveli (−63.1%), where factories use most of the power. Among the large states, it was Delhi (−31.6%), Haryana (−24.0%) and Gujarat (−21.4%).
+
+#### What we learned and honest limitations
+
+- **Check the dates before anything else.** In a time series, the dates are the data.
+- **In calm times, simple baselines are hard to beat.** SARIMA and both naive forecasts are within 0.05 points for All India.
+- **The impact is a model estimate.** There is no weather data. A cooler spring would also lower demand and would be counted as "lockdown".
+- For 12 states the interval includes 0%. There we cannot separate the lockdown from normal ups and downs.
+- The history is short: just over three years before the lockdown.
+
+#### Interview questions
+
+**Q1. What was wrong with the Kaggle dataset? (tricky)**
+Its weeks are real, but in shuffled order, with new date labels written over them. The first hints: dates up to December 2020 in a file that should end in May, and weeks labelled 2019 with lockdown-level demand. For example, the week labelled 30 January to 6 February 2019 is really 29 March to 4 April 2020.
+
+**Q2. How did you prove it?**
+We compared every day with Grid-India's official daily reports, using the values of all 33 states together. 502 of 503 days match a real day exactly. Only 3 of 503 date labels are correct. So the numbers are real and the dates are wrong.
+
+**Q3. Why not just sort the weeks back into order?**
+Because we would have to guess the order from the numbers, and a February 2019 week looks much like a February 2020 week. The official reports have correct dates and more years. We keep the Kaggle file only so that anyone can repeat the check.
+
+**Q4. How can you measure something that never happened, like 2020 without a lockdown? (tricky)**
+We cannot measure it, only estimate it. We train on data up to 14 March 2020 and forecast 25 March to 30 June. The model knows the trend, the yearly cycle and the weekday. The gap between forecast and reality is the estimated impact: −15.8%, with a 90% interval from −19.3% to −8.3%. I always give the interval with the number.
+
+**Q5. Why should anyone trust that estimate?**
+We tested the method first on 24 windows in 2019, when nothing special happened. It should have found no effect. It over-forecast by about 2.4%. We used those misses to correct the result and to build the interval. A second, simpler method (last year × growth) gives a bigger drop, −19.5%, just outside the interval. But both methods rank the states in a similar way (correlation 0.84).
+
+**Q6. SARIMA beats the naive forecast by only 0.05 points. Why use it?**
+For All India it is nearly a tie, and we say so. But SARIMA is best in 16 of 34 states, and it gives prediction intervals. Those held 95% of the actual days. A planner needs the range, not just one number.
+
+**Q7. Why can you not use a normal random train/test split here?**
+A random split would put tomorrow into training and today into the test. The model would know the future. That is leakage. We always test on a period after the training period.
+
+#### Links
+
+[Live demo](https://urja-drishti.streamlit.app/) · [Folder and README](../07-timeseries/)
 
 ---
 
@@ -635,6 +965,114 @@ The table starts at 0, and every real move costs at least −1. So an untried mo
 #### Links
 
 [Live demo](https://dabbawala-q.streamlit.app/) · [Folder and README](../08-reinforcement/)
+
+---
+
+### Module 09: Nyay Lens
+
+*Responsible AI · Owner: Bhavesh*
+
+#### The problem
+
+A bank wants a model that says yes or no to home loans. The model learns from past decisions. If the past was unfair to some people, the model can repeat that and hide it behind a good accuracy score. *Nyay* means justice.
+
+**Why it matters in India:** here a wrong answer is not a bad number but a family without a home. We ask if the model treats women and men, married and unmarried people, and rural, semiurban and urban applicants alike. One caution: we do not know where this practice data comes from, so nothing here describes a real Indian bank.
+
+#### Concepts used
+
+- **Cut-off (threshold):** the model gives a probability. The cut-off turns it into yes or no.
+- **Selection rate:** the share of a group that gets approved.
+- **TPR and FPR:** of the people the lender approved (or rejected), the share the model approves.
+- **Demographic parity (DP):** every group has the same selection rate.
+- **Equalized odds (EO):** every group has the same TPR and the same FPR.
+- **Fairness through unawareness:** delete the sensitive columns and hope for the best.
+- **Proxy:** a column that gives the deleted one away.
+- **ThresholdOptimizer:** repairs a gap by giving each group its own cut-off.
+- **ExponentiatedGradient:** retrains the model under a fairness rule.
+
+#### How it works
+
+```mermaid
+flowchart TD
+    D["614 loan applications<br/>stay on our machine"] --> C["Clean<br/>missing credit record = Unknown"]
+    C --> M["Models<br/>A: with sensitive columns<br/>B: without them<br/>C: B + one household income"]
+    M --> AU["Audit per group<br/>at cut-offs 0.50 and 0.70"]
+    AU --> G{"Is there a gap?"}
+    G -->|yes| MI["Repair with fairlearn"]
+    MI --> AG["Audit again:<br/>who gains, who pays?"]
+    G -->|no| PUB["Publish models and<br/>group averages only"]
+    AG --> PUB
+    PUB --> APP["Streamlit app"]
+```
+
+#### What we did
+
+| Lesson track | India track |
+|---|---|
+| Both lessons are reading lessons. We wrote notes in our own words: where ML is used, with Indian examples, and the Responsible AI tools, simply explained. | Train a loan model, audit it by gender, marital status and property area, remove the sensitive columns, repair the gaps, and look at the model in Microsoft's Responsible AI dashboard. |
+
+#### Results
+
+**Models**, cut-off 0.50:
+
+| Model | Accuracy | Balanced accuracy | ROC AUC |
+|---|---|---|---|
+| Baseline: approve everybody | 0.687 | 0.500 | 0.500 |
+| Baseline: approve unless the credit record is bad | 0.809 | 0.705 | 0.705 |
+| **A:** logistic regression, with sensitive columns | 0.805 | 0.702 | 0.745 |
+| **B:** without them (the app's default) | 0.808 | 0.704 | 0.714 |
+| **C:** B with one household income | 0.809 | 0.705 | 0.695 |
+
+**Approval gap** in favour of the first group (0 is equal, 0.10 is 10 points):
+
+| Gap | Past decisions | A at 0.50 | A at 0.70 | B at 0.70 | C at 0.70 |
+|---|---|---|---|---|---|
+| Male − Female | 0.02 | 0.02 | **0.10** | **0.11** | 0.03 |
+| Married − Not married | 0.09 | 0.02 | **0.24** | 0.04 | 0.00 |
+| Semiurban − Rural | 0.15 | 0.03 | **0.35** | 0.04 | 0.03 |
+
+**Who gains and who pays** (model A at 0.70, before → after `ThresholdOptimizer` with the DP goal):
+
+| Group | Selection rate | Accuracy |
+|---|---|---|
+| Rural | 0.51 → 0.70 | 0.59 → 0.68 |
+| Semiurban | 0.86 → 0.73 | 0.85 → 0.76 |
+| Urban | 0.66 → 0.74 | 0.71 → 0.76 |
+
+#### What we learned and honest limitations
+
+- **No model beats the one-line credit rule on accuracy.**
+- **Deleting a column does not delete the information.** Without the gender column, the gender gap stayed.
+- **The cut-off is a fairness decision.** Moving it from 0.50 to 0.70 opens a 35-point gap between areas.
+- **The label is a past decision, not the truth.** We cannot see who would have repaid.
+- The data is small: 614 rows, 112 of them women. Its origin and licence are unknown.
+
+#### Interview questions
+
+**Q1. You removed the gender column. Why was the model still unfair? (tricky)**
+Another column gave gender away. 61% of men have a co-applicant with an income, but only 32% of women, and the model rewards it. That is a proxy. The gender gap at 0.70 went from 0.10 to 0.11, so nothing improved. When we merged both incomes into one household income, it fell to 0.03.
+
+**Q2. Does fairness cost accuracy? (tricky)**
+Here, not much. At the strict cut-off, accuracy moved between −2 and +3 points. At 0.50 the repair cost 0 to 2 points. But somebody still pays. After the area repair, rural approvals rose from 0.51 to 0.70, and semiurban approvals fell from 0.86 to 0.73. The average looks fine; the groups feel it.
+
+**Q3. Can a model satisfy both demographic parity and equalized odds?**
+Not in general, when the groups' past approval rates differ. We saw it. For property area at 0.50, the DP goal shrank the DP gap (0.038 → 0.010) but widened the EO gap (0.105 → 0.150). The EO goal did the opposite. Choosing between them is a decision for people, not for code.
+
+**Q4. Why did you audit at 0.70 and not only at 0.50?**
+At 0.70 model A approves 69% of applicants, the same share as the lender did. At 0.50 it approves 85%. A bad loan also usually costs a bank more than a missed customer. And 0.50 hides the gaps, because the credit record decides nearly everything there. But 0.70 is our choice, so we always show both, and the app has a slider.
+
+**Q5. Is it legal to use different cut-offs for women and men?**
+That is a question for law and policy, not for code. Two people with the same score could get different answers because of their group. A real lender must check this with its compliance team and the applicable rules, for example RBI guidelines. We use it only to measure what a repair would cost. The app never judges an applicant with it.
+
+**Q6. If no model beats a one-line rule, what is the point?**
+The point is the audit. Accuracy said "80%, fine". Only the numbers per group showed who was left out. The rule is also a useful warning: on this data, a complex model is not needed.
+
+**Q7. How did you treat a missing credit history?**
+As its own category, "Unknown". Filling it with "good" invents a clean record. Filling it with "bad" punishes people for an empty file. The data agrees: 74% of the unknowns were approved, against 80% with a good record and 8% with a bad one.
+
+#### Links
+
+[Live demo](https://nyay-lens.streamlit.app/) · [Folder and README](../09-real-world/)
 
 ---
 
