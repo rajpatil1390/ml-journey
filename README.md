@@ -14,6 +14,9 @@ Each module is a self-contained mini-project: a notebook that trains a model, re
 `src/`, a saved model, a Streamlit app deployed to Streamlit Community Cloud, and a README
 covering the problem, data, approach and results.
 
+**[📘 Read the full ML Journey guide](docs/ML_JOURNEY_GUIDE.md)**: every ML concept we used and what each
+project does, in simple English, with diagrams and interview questions.
+
 ## Modules
 
 | Module | Topic | Owner | Live Demo | Status |
