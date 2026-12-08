@@ -26,7 +26,7 @@ covering the problem, data, approach and results.
 | [06-nlp](06-nlp/) | NLP: Review Radar, English and Hinglish sentiment and aspects in Indian product reviews | [Raj](https://github.com/rajpatil1390) | [Open app](https://review-radar-india.streamlit.app/) | ✅ Live |
 | [07-timeseries](07-timeseries/) | Time Series: Urja Drishti, India's state-wise electricity demand forecast and the COVID-19 lockdown's impact | [Bhavesh](https://github.com/bhaveshvinodpatil20) | [Open app](https://urja-drishti.streamlit.app/) | ✅ Live |
 | [08-reinforcement](08-reinforcement/) | Reinforcement Learning: Dabbawala Q, a Mumbai dabbawala learns tiffin delivery routes around jams and monsoon potholes with Q-learning | [Raj](https://github.com/rajpatil1390) | [Open app](https://dabbawala-q.streamlit.app/) | ✅ Live |
-| [09-real-world](09-real-world/) | ML in the Real World: Nyay Lens, a fairness audit of a home-loan approval model | [Bhavesh](https://github.com/bhaveshvinodpatil20) | Coming soon | 👀 In review |
+| [09-real-world](09-real-world/) | ML in the Real World: Nyay Lens, a fairness audit of a home-loan approval model | [Bhavesh](https://github.com/bhaveshvinodpatil20) | [Open app](https://nyay-lens.streamlit.app/) | ✅ Live |
 
 Status key: 📋 Planned · 🚧 In progress · 👀 In review · ✅ Live
 
