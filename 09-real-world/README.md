@@ -76,7 +76,7 @@ The words we use:
 
 `ThresholdOptimizer` closes a gap by giving each group its own cut-off. Two people with the same score can then get different answers only because one is a woman and the other a man, or because one lives in a village. That makes the group results more equal and treats the individuals differently.
 
-Whether a lender may do that is a question of law and policy, not of code. In some countries, such as the United States, credit law generally forbids using gender or marital status in the decision, even with good intentions. We have not checked Indian law. A real lender would need legal advice, a written policy and a human review first. `ExponentiatedGradient` sets no cut-offs per group, but our version still has the sensitive columns as inputs, so the same question applies. We use both to **measure** what a repair would cost; the app never uses them to judge an applicant.
+Whether a lender may do that is a question of law and policy, not of code. Group-specific thresholds can raise legal and policy questions; any real lender would need to review this with its compliance team and the applicable regulations (for India, e.g. RBI guidelines). `ExponentiatedGradient` sets no cut-offs per group, but our version still has the sensitive columns as inputs, so the same question applies. We use both to **measure** what a repair would cost; the app never uses them to judge an applicant.
 
 ## Results
 
