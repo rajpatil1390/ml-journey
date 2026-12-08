@@ -20,7 +20,7 @@ The module has two tracks:
 
 ![Screenshot of Dabbawala Q at monsoon intensity 0.3: Q-learning delivers in 19.0 minutes on average, the map app (BFS) in 36.0 and random moves in 61.4; the emoji map shows the learned route in taxi yellow along the clear sea-face road, around the traffic jams and the potholes](screenshot.png)
 
-_Screenshot of the deployed app on Streamlit Community Cloud, with the monsoon slider at p = 0.3._
+_Screenshot with the monsoon slider at p = 0.3, taken from the same code that runs on Streamlit Community Cloud._
 
 ## Problem
 
