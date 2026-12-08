@@ -1,0 +1,11 @@
+# Only for notebooks/02_rai_dashboard.ipynb, on your own machine. Never installed by the app or CI.
+# The Responsible AI dashboard needs scikit-learn 1.5.1 or older, so it cannot share the app's
+# environment. Give it its own, with Python 3.11 (steps in README.md).
+raiwidgets==0.37.0
+responsibleai==0.37.0
+scikit-learn==1.5.1
+pandas==2.3.3
+numpy==1.26.4
+scipy==1.13.1
+ipykernel==7.4.0
+nbconvert==7.17.2
