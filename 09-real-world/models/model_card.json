@@ -1,0 +1,138 @@
+{
+ "rows": 614,
+ "approval_rate": 0.687,
+ "versions": {
+  "scikit-learn": "1.9.1",
+  "fairlearn": "0.15.0"
+ },
+ "cross_validation": [
+  {
+   "model": "always_approve",
+   "accuracy": 0.687,
+   "balanced_accuracy": 0.5,
+   "roc_auc": 0.5
+  },
+  {
+   "model": "credit_rule",
+   "accuracy": 0.809,
+   "balanced_accuracy": 0.705,
+   "roc_auc": 0.705
+  },
+  {
+   "model": "with_sensitive",
+   "accuracy": 0.805,
+   "balanced_accuracy": 0.702,
+   "roc_auc": 0.745
+  },
+  {
+   "model": "without_sensitive",
+   "accuracy": 0.808,
+   "balanced_accuracy": 0.704,
+   "roc_auc": 0.714
+  },
+  {
+   "model": "household_income",
+   "accuracy": 0.809,
+   "balanced_accuracy": 0.705,
+   "roc_auc": 0.695
+  },
+  {
+   "model": "forest_with_sensitive",
+   "accuracy": 0.809,
+   "balanced_accuracy": 0.705,
+   "roc_auc": 0.743
+  },
+  {
+   "model": "forest_without_sensitive",
+   "accuracy": 0.809,
+   "balanced_accuracy": 0.705,
+   "roc_auc": 0.731
+  }
+ ],
+ "coefficients": {
+  "with_sensitive": {
+   "ApplicantIncome": 0.1952,
+   "CoapplicantIncome": 0.2336,
+   "LoanAmount": -0.2535,
+   "Loan_Amount_Term": -0.0587,
+   "Credit_History_Bad": -2.2747,
+   "Credit_History_Good": 1.2942,
+   "Credit_History_Unknown": 0.9877,
+   "Dependents_0": 0.0272,
+   "Dependents_1": -0.3638,
+   "Dependents_2": 0.2794,
+   "Dependents_3+": 0.0644,
+   "Education_Graduate": 0.1718,
+   "Education_Not Graduate": -0.1646,
+   "Self_Employed_No": -0.0082,
+   "Self_Employed_Yes": 0.0153,
+   "Gender_Female": 0.205,
+   "Gender_Male": 0.0765,
+   "Married_Not married": -0.4341,
+   "Married_Married": 0.0389,
+   "Property_Area_Rural": -0.3608,
+   "Property_Area_Semiurban": 0.5037,
+   "Property_Area_Urban": -0.1357
+  },
+  "without_sensitive": {
+   "ApplicantIncome": 0.1993,
+   "CoapplicantIncome": 0.2755,
+   "LoanAmount": -0.2446,
+   "Loan_Amount_Term": -0.0584,
+   "Credit_History_Bad": -2.235,
+   "Credit_History_Good": 1.2785,
+   "Credit_History_Unknown": 0.9708,
+   "Dependents_0": -0.0985,
+   "Dependents_1": -0.3145,
+   "Dependents_2": 0.3423,
+   "Dependents_3+": 0.085,
+   "Education_Graduate": 0.1978,
+   "Education_Not Graduate": -0.1835,
+   "Self_Employed_No": -0.008,
+   "Self_Employed_Yes": 0.0223
+  }
+ },
+ "feature_means": {
+  "with_sensitive": {
+   "ApplicantIncome": 0.0,
+   "CoapplicantIncome": 0.0,
+   "LoanAmount": 0.0,
+   "Loan_Amount_Term": 0.0,
+   "Credit_History_Bad": 0.145,
+   "Credit_History_Good": 0.7736,
+   "Credit_History_Unknown": 0.0814,
+   "Dependents_0": 0.5863,
+   "Dependents_1": 0.1661,
+   "Dependents_2": 0.1645,
+   "Dependents_3+": 0.0831,
+   "Education_Graduate": 0.7818,
+   "Education_Not Graduate": 0.2182,
+   "Self_Employed_No": 0.8664,
+   "Self_Employed_Yes": 0.1336,
+   "Gender_Female": 0.1824,
+   "Gender_Male": 0.7964,
+   "Married_Not married": 0.3469,
+   "Married_Married": 0.6482,
+   "Property_Area_Rural": 0.2915,
+   "Property_Area_Semiurban": 0.3795,
+   "Property_Area_Urban": 0.329
+  },
+  "without_sensitive": {
+   "ApplicantIncome": 0.0,
+   "CoapplicantIncome": 0.0,
+   "LoanAmount": 0.0,
+   "Loan_Amount_Term": 0.0,
+   "Credit_History_Bad": 0.145,
+   "Credit_History_Good": 0.7736,
+   "Credit_History_Unknown": 0.0814,
+   "Dependents_0": 0.5863,
+   "Dependents_1": 0.1661,
+   "Dependents_2": 0.1645,
+   "Dependents_3+": 0.0831,
+   "Education_Graduate": 0.7818,
+   "Education_Not Graduate": 0.2182,
+   "Self_Employed_No": 0.8664,
+   "Self_Employed_Yes": 0.1336
+  }
+ }
+}
