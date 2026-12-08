@@ -37,6 +37,11 @@ def metrics(at: AppTest) -> dict[str, str]:
     return {metric.label: metric.value for metric in at.metric}
 
 
+def learned_route(at: AppTest) -> str:
+    heading = "#### Learned route: "
+    return next(m.value for m in at.markdown if m.value.startswith(heading)).removeprefix(heading)
+
+
 def sidebar_text(at: AppTest) -> str:
     return " ".join(caption.value for caption in at.sidebar.caption)
 
@@ -54,7 +59,7 @@ def test_default_view_loads_the_saved_q_table():
     shown = metrics(at)
     assert shown["Q-learning delivery"].endswith(" min")
     assert shown["Map app (BFS) delivery"] == "36.0 min"
-    assert shown["Learned route"] == "pothole lane"
+    assert learned_route(at) == "pothole lane"
     grid = next(m.value for m in at.markdown if "grid-template-columns" in m.value)
     assert grid.count("🍱") == 1 and "🏢" in grid and "🚦" in grid
 
@@ -63,7 +68,7 @@ def test_heavy_monsoon_switches_to_the_sea_face_road():
     at = run_app()
     at.slider(key="monsoon").set_value(0.3)
     check(at.run())
-    assert metrics(at)["Learned route"] == "sea-face road"
+    assert learned_route(at) == "sea-face road"
     assert metrics(at)["Q-learning delivery"] == "19.0 min"
     assert at.subheader[0].value == "The sea-face road"
 
@@ -101,6 +106,16 @@ def test_sample_trip_is_typical_not_a_freak_one():
         assert abs(trip - average) <= REWARDS.slip_delay / 2 + 0.05, (monsoon, trip, average)
 
 
+def test_route_name_is_never_in_a_card_that_cuts_it_off():
+    """st.metric shortens long values ("sea-face ro…"), so cards hold only minutes."""
+    at = run_app()
+    for monsoon, route in ((0.1, "pothole lane"), (0.3, "sea-face road")):
+        at.slider(key="monsoon").set_value(monsoon)
+        check(at.run())
+        assert [m.value for m in at.metric if not m.value.endswith(" min")] == []
+        assert learned_route(at) == route
+
+
 def test_compare_tab_lists_every_agent():
     at = run_app()
     table = next(frame.value for frame in at.dataframe if "agent" in frame.value.columns)
@@ -128,7 +143,7 @@ def test_runs_offline():
         at = run_app()
         at.slider(key="monsoon").set_value(0.2)
         check(at.run())
-        assert metrics(at)["Learned route"] == "sea-face road"
+        assert learned_route(at) == "sea-face road"
     finally:
         socket.socket.connect = original_connect
 
