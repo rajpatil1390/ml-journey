@@ -132,7 +132,7 @@ Its [Kaggle page](https://www.kaggle.com/datasets/mansithummar67/flipkart-produc
 | Multinomial NB (alpha = 1.0) | macro F1 / accuracy | 0.676 ± 0.004 / 0.842 | 0.800 / 0.311 / 0.916 |
 | _Final model:_ **Linear SVC (C = 0.05, balanced)** | macro F1 / accuracy | **0.709 ± 0.004 / 0.889** | **0.850 / 0.332 / 0.946** |
 
-- **Trained beats word lists by about 0.11 macro F1** on identical folds. The models learn that "not" signals a complaint but "not bad" praise, and that "but" and "average" mean neutral. TextBlob and VADER know neither.
+- **Trained beats word lists.** Linear SVC reaches a macro F1 of 0.709, against 0.596 for VADER and 0.577 for TextBlob, on the same five folds of 189,856 reviews. Neutral gains the most: F1 0.332 against VADER's 0.160. The two words that point most strongly to neutral are "but" and "average" (notebook 03, section 8).
 - **Neutral is the hard class.** Out of fold, 87% of negative and 96% of positive reviews are recognised, but only 28% of 3-star reviews; 52% of them are called positive. Many 3-star reviews just say "good" or "nice".
 - **Tuning barely matters:** the three settings per model are within 0.005 of each other.
 
@@ -266,7 +266,7 @@ python 06-nlp/tests/test_app.py
 
 ## What I learned
 
-- **A model beats a word list once it can read pairs.** The trained models learn "not bad" as praise and "not" as a complaint, and they learn "but" and "average" as neutral. That is most of the 0.11 macro F1 gap over VADER and TextBlob.
+- **A model trained on the reviews beats a fixed word list.** Macro F1 is 0.709 against VADER's 0.596, and about half of that gap comes from the neutral class (F1 0.332 against 0.160).
 - **Check what a column really is before you use it.** The `Review` column looked like review text, but it was a stock title picked from the stars, and it predicted the label 96.6% of the time. Training on it would have produced a great score and a useless model.
 - **Duplicates and cross-validation are subtle.** Grouping every repeated text made the scores jump around (one fold's accuracy went from 0.85 to 0.52 when only C changed), because a single one-word review was 8.6% of the data. Grouping only long repeated reviews keeps the real leak out without that side effect.
 - **Normalisation can matter more than the model.** A list of about 30 Hinglish words and phrases lifted every method by 0.23 to 0.31 accuracy on Hinglish text, the word lists as much as the model. For code-mixed text, the vocabulary is the bottleneck.
