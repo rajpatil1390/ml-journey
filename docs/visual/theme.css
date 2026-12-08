@@ -1,0 +1,116 @@
+/* Visual design system, shared by the study guide and the slides.
+   One colour per ML type. Each type has four steps:
+     --c    solid fill          --on    text on the solid fill
+     --ink  dark step for lines, arrows and coloured text
+     --soft light tint for backgrounds
+   Every text/background pair used here is at least 4.5:1 (WCAG AA).
+   Amber and saffron are light colours, so their shapes always get an --ink outline.
+   build.py replaces the FONTS marker below with the bundled fonts. */
+
+/*FONTS*/
+
+:root {
+  --navy: #14213D;
+  --ink2: #46516B;
+  --cream: #FFF9EC;
+  --card: #FFFFFF;
+  --line: #DDD5C2;
+  --saffron: #FF9933;
+  --saffron-ink: #7A3F00;
+  --saffron-soft: #FFE9D1;
+  --font: "Inter", "Noto Sans Devanagari", "Noto Sans", "Nirmala UI", "Segoe UI", sans-serif;
+}
+
+.t-reg { --c: #1D5FBF; --ink: #154A96; --soft: #E3EDFB; --on: #FFFFFF; }  /* Regression: blue */
+.t-cls { --c: #1E7B3A; --ink: #17602D; --soft: #E0F2E4; --on: #FFFFFF; }  /* Classification: green */
+.t-clu { --c: #7A3DB8; --ink: #5F2E91; --soft: #F0E6FA; --on: #FFFFFF; }  /* Clustering: purple */
+.t-nlp { --c: #C84B05; --ink: #963804; --soft: #FDE8D9; --on: #FFFFFF; }  /* NLP: orange */
+.t-ts  { --c: #00808B; --ink: #005E66; --soft: #D8F1F2; --on: #FFFFFF; }  /* Time series: teal */
+.t-rl  { --c: #E8A200; --ink: #6E4A00; --soft: #FFF0C2; --on: #14213D; }  /* Reinforcement learning: amber */
+.t-rai { --c: #A3182B; --ink: #82111F; --soft: #FAE1E4; --on: #FFFFFF; }  /* Responsible AI: deep red */
+.t-nav { --c: #14213D; --ink: #14213D; --soft: #E9ECF3; --on: #FFFFFF; }  /* no ML type: navy */
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+body { font-family: var(--font); color: var(--navy); background: var(--cream); line-height: 1.45; }
+a { color: inherit; text-decoration: none; }
+b, strong { font-weight: 600; }
+svg { display: block; overflow: visible; }
+svg text { font-family: var(--font); }
+
+/* ---- Diagrams ---- */
+.node { width: 100%; height: 100%; display: flex; flex-direction: column; align-items: center;
+  justify-content: center; text-align: center; line-height: 1.22; padding: 4px 8px; }
+.node > div { width: 100%; }
+.node.left { align-items: flex-start; text-align: left; line-height: 1.35; padding: 0 4px; }
+.node b { font-weight: 800; }
+.node small { font-size: .84em; line-height: 1.25; margin-top: .2em; }
+
+/* ---- Legend ---- */
+.legend { display: flex; flex-wrap: wrap; gap: 4px 14px; align-items: center; font-weight: 600; }
+.legend span { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
+.legend i { width: 1em; height: 1em; border-radius: .28em; background: var(--c); border: 1.5px solid var(--ink); }
+.legend i.saffron { background: var(--saffron); border-color: var(--saffron-ink); }
+
+/* ---- Study guide pages (A4 at 96 dpi) ---- */
+.page { width: 210mm; height: 1122px; padding: 44px 50px 0; position: relative; overflow: hidden;
+  background: var(--cream); break-after: page; font-size: 16px; }
+.page:last-child { break-after: auto; }
+.foot { position: absolute; left: 50px; right: 50px; bottom: 16px; height: 42px; display: flex; align-items: center;
+  justify-content: space-between; border-top: 1.5px solid var(--line); font-size: 12px; color: var(--ink2); }
+.foot .legend { font-size: 12px; gap: 1px 16px; color: var(--navy); max-width: 620px; line-height: 1.3; }
+.foot .num { font-weight: 800; font-size: 14px; color: var(--navy); }
+h1 { font-size: 34px; line-height: 1.12; font-weight: 800; letter-spacing: -.01em; }
+h2 { font-size: 21px; line-height: 1.2; font-weight: 800; }
+.kicker { font-size: 13px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--ink); margin-bottom: 4px; }
+.lead { font-size: 18px; color: var(--ink2); margin-top: 8px; }
+.fig { background: var(--card); border: 2px solid var(--line); border-radius: 20px; padding: 18px; margin-top: 16px; }
+.fig .cap { font-size: 13px; color: var(--ink2); margin-top: 10px; text-align: center; }
+ul.lines { list-style: none; margin-top: 18px; display: grid; gap: 11px; font-size: 18px; line-height: 1.4; }
+ul.lines li { padding-left: 28px; position: relative; }
+ul.lines li::before { content: ""; position: absolute; left: 2px; top: .38em; width: 13px; height: 13px; border-radius: 4px;
+  background: var(--c); border: 1.5px solid var(--ink); }
+.half { font-size: 16px; }
+.half + .half { margin-top: 22px; }
+.half h1 { font-size: 27px; }
+.half .fig { margin-top: 10px; padding: 14px; }
+.half ul.lines { font-size: 16px; gap: 6px; margin-top: 12px; }
+.ours { margin-top: 18px; border-radius: 16px; background: var(--soft); border: 2px solid var(--c); padding: 14px 18px; font-size: 17px; line-height: 1.42; }
+.ours b:first-child { color: var(--ink); }
+
+/* ---- Project spreads ---- */
+.band { margin: -44px -50px 0; padding: 34px 50px 24px; background: var(--c); color: var(--on); display: flex; gap: 24px; align-items: center; }
+.band h1 { font-size: 38px; }
+.band .kicker { color: var(--on); }
+.band .sub { font-size: 16px; margin-top: 4px; }
+.band .icon { flex: 0 0 104px; width: 104px; height: 104px; }
+.chip { display: inline-block; border-radius: 99px; padding: 3px 12px; font-size: 13px; font-weight: 600; background: var(--soft); color: var(--ink); border: 1.5px solid var(--ink); }
+.chip.saffron { background: var(--saffron); color: var(--navy); border-color: var(--saffron-ink); }
+.india { margin-top: 14px; border-radius: 16px; background: var(--saffron-soft); border: 2px solid var(--saffron); border-left-width: 12px; padding: 12px 16px; font-size: 16px; }
+.india b:first-child { color: var(--saffron-ink); }
+.sect { margin-top: 18px; }
+.sect h2 { color: var(--ink); margin-bottom: 6px; }
+.cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 10px; }
+.stat { background: var(--soft); border: 2px solid var(--c); border-radius: 16px; padding: 12px 14px; }
+.stat .v { font-size: 29px; line-height: 1.12; font-weight: 800; color: var(--ink); white-space: nowrap; }
+.stat .l { font-size: 13.5px; line-height: 1.3; margin-top: 4px; }
+table { border-collapse: separate; border-spacing: 0; width: 100%; font-size: 14px; background: var(--card); border: 2px solid var(--line); border-radius: 14px; overflow: hidden; }
+th { text-align: left; background: var(--soft); color: var(--ink); font-weight: 800; padding: 6px 12px; }
+td { padding: 6px 12px; border-top: 1.5px solid var(--line); vertical-align: top; }
+td.n, th.n { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+tr.best td { font-weight: 800; background: var(--soft); }
+.try { display: flex; align-items: center; gap: 20px; background: var(--navy); color: #FFFFFF; border-radius: 20px; padding: 14px 20px; position: absolute; left: 50px; right: 50px; bottom: 72px; }
+.try .qr { width: 112px; height: 112px; background: #FFFFFF; border-radius: 10px; padding: 4px; flex: none; }
+.try .t { font-size: 21px; font-weight: 800; }
+.try .u { font-size: 17px; font-weight: 600; margin-top: 2px; text-decoration: underline; text-underline-offset: 3px; }
+.try .o { font-size: 14px; margin-top: 6px; }
+.ours.plain { margin-top: 14px; background: var(--card); border-color: var(--line); font-size: 16px; }
+
+/* ---- Interview revision ---- */
+.rev { display: grid; grid-template-columns: 168px 1fr; margin-top: 14px; border: 2px solid var(--ink); border-radius: 18px; overflow: hidden; background: var(--card); }
+.rev .side { background: var(--c); color: var(--on); padding: 12px 14px; display: flex; flex-direction: column; justify-content: center; }
+.rev .side svg { width: 46px; height: 46px; margin-bottom: 6px; }
+.rev .side .p { font-weight: 800; font-size: 17px; line-height: 1.15; }
+.rev .side .k { font-size: 13px; line-height: 1.3; margin-top: 6px; }
+.rev .qa { padding: 10px 16px; display: grid; gap: 7px; font-size: 15.5px; line-height: 1.36; align-content: center; }
+.rev .qa b { color: var(--ink); }
