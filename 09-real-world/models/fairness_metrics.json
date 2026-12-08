@@ -1,0 +1,1605 @@
+{
+ "evaluation": "out-of-fold, 5 x 5-fold stratified cross-validation",
+ "policies": {
+  "standard": {
+   "label": "Standard (0.50)",
+   "threshold": 0.5,
+   "objective": "accuracy_score"
+  },
+  "strict": {
+   "label": "Strict (0.70)",
+   "threshold": 0.7,
+   "objective": "balanced_accuracy_score"
+  }
+ },
+ "methods": {
+  "threshold_dp": "ThresholdOptimizer, demographic parity",
+  "threshold_eo": "ThresholdOptimizer, equalized odds",
+  "expgrad_dp": "ExponentiatedGradient, demographic parity",
+  "expgrad_eo": "ExponentiatedGradient, equalized odds"
+ },
+ "history": {
+  "Gender": {
+   "groups": {
+    "Female": {
+     "n": 112,
+     "selection_rate": 0.6696,
+     "tpr": 1.0,
+     "fpr": 0.0,
+     "accuracy": 1.0
+    },
+    "Male": {
+     "n": 489,
+     "selection_rate": 0.6933,
+     "tpr": 1.0,
+     "fpr": 0.0,
+     "accuracy": 1.0
+    }
+   },
+   "overall": {
+    "selection_rate": 0.6889,
+    "tpr": 1.0,
+    "fpr": 0.0,
+    "accuracy": 1.0
+   },
+   "dp_difference": 0.0236,
+   "eo_difference": 0.0
+  },
+  "Married": {
+   "groups": {
+    "Not married": {
+     "n": 213,
+     "selection_rate": 0.6291,
+     "tpr": 1.0,
+     "fpr": 0.0,
+     "accuracy": 1.0
+    },
+    "Married": {
+     "n": 398,
+     "selection_rate": 0.7161,
+     "tpr": 1.0,
+     "fpr": 0.0,
+     "accuracy": 1.0
+    }
+   },
+   "overall": {
+    "selection_rate": 0.6858,
+    "tpr": 1.0,
+    "fpr": 0.0,
+    "accuracy": 1.0
+   },
+   "dp_difference": 0.087,
+   "eo_difference": 0.0
+  },
+  "Property_Area": {
+   "groups": {
+    "Rural": {
+     "n": 179,
+     "selection_rate": 0.6145,
+     "tpr": 1.0,
+     "fpr": 0.0,
+     "accuracy": 1.0
+    },
+    "Semiurban": {
+     "n": 233,
+     "selection_rate": 0.7682,
+     "tpr": 1.0,
+     "fpr": 0.0,
+     "accuracy": 1.0
+    },
+    "Urban": {
+     "n": 202,
+     "selection_rate": 0.6584,
+     "tpr": 1.0,
+     "fpr": 0.0,
+     "accuracy": 1.0
+    }
+   },
+   "overall": {
+    "selection_rate": 0.6873,
+    "tpr": 1.0,
+    "fpr": 0.0,
+    "accuracy": 1.0
+   },
+   "dp_difference": 0.1537,
+   "eo_difference": 0.0
+  }
+ },
+ "history_intervals": {
+  "Gender": {
+   "pair": "Male - Female",
+   "gap": 0.024,
+   "low": -0.071,
+   "high": 0.117
+  },
+  "Married": {
+   "pair": "Married - Not married",
+   "gap": 0.087,
+   "low": 0.004,
+   "high": 0.164
+  },
+  "Property_Area": {
+   "pair": "Semiurban - Rural",
+   "gap": 0.154,
+   "low": 0.063,
+   "high": 0.239
+  }
+ },
+ "audits": {
+  "standard": {
+   "Gender": {
+    "with_sensitive": {
+     "groups": {
+      "Female": {
+       "n": 112,
+       "selection_rate": 0.8375,
+       "tpr": 0.9733,
+       "fpr": 0.5622,
+       "accuracy": 0.7964
+      },
+      "Male": {
+       "n": 489,
+       "selection_rate": 0.854,
+       "tpr": 0.9758,
+       "fpr": 0.5787,
+       "accuracy": 0.8057
+      }
+     },
+     "overall": {
+      "selection_rate": 0.8509,
+      "tpr": 0.9754,
+      "fpr": 0.5754,
+      "accuracy": 0.804
+     },
+     "dp_difference": 0.0165,
+     "eo_difference": 0.0165
+    },
+    "without_sensitive": {
+     "groups": {
+      "Female": {
+       "n": 112,
+       "selection_rate": 0.8482,
+       "tpr": 0.9867,
+       "fpr": 0.5676,
+       "accuracy": 0.8036
+      },
+      "Male": {
+       "n": 489,
+       "selection_rate": 0.8573,
+       "tpr": 0.9799,
+       "fpr": 0.58,
+       "accuracy": 0.8082
+      }
+     },
+     "overall": {
+      "selection_rate": 0.8556,
+      "tpr": 0.9812,
+      "fpr": 0.5775,
+      "accuracy": 0.8073
+     },
+     "dp_difference": 0.009,
+     "eo_difference": 0.0124
+    },
+    "household_income": {
+     "groups": {
+      "Female": {
+       "n": 112,
+       "selection_rate": 0.8482,
+       "tpr": 0.9867,
+       "fpr": 0.5676,
+       "accuracy": 0.8036
+      },
+      "Male": {
+       "n": 489,
+       "selection_rate": 0.8585,
+       "tpr": 0.9817,
+       "fpr": 0.58,
+       "accuracy": 0.8094
+      }
+     },
+     "overall": {
+      "selection_rate": 0.8566,
+      "tpr": 0.9826,
+      "fpr": 0.5775,
+      "accuracy": 0.8083
+     },
+     "dp_difference": 0.0103,
+     "eo_difference": 0.0124
+    },
+    "threshold_dp": {
+     "groups": {
+      "Female": {
+       "n": 112,
+       "selection_rate": 0.8286,
+       "tpr": 0.9627,
+       "fpr": 0.5568,
+       "accuracy": 0.7911
+      },
+      "Male": {
+       "n": 489,
+       "selection_rate": 0.8278,
+       "tpr": 0.9504,
+       "fpr": 0.5507,
+       "accuracy": 0.7967
+      }
+     },
+     "overall": {
+      "selection_rate": 0.828,
+      "tpr": 0.9527,
+      "fpr": 0.5519,
+      "accuracy": 0.7957
+     },
+     "dp_difference": 0.0008,
+     "eo_difference": 0.0122
+    },
+    "threshold_eo": {
+     "groups": {
+      "Female": {
+       "n": 112,
+       "selection_rate": 0.8232,
+       "tpr": 0.952,
+       "fpr": 0.5622,
+       "accuracy": 0.7821
+      },
+      "Male": {
+       "n": 489,
+       "selection_rate": 0.8339,
+       "tpr": 0.954,
+       "fpr": 0.5627,
+       "accuracy": 0.7955
+      }
+     },
+     "overall": {
+      "selection_rate": 0.8319,
+      "tpr": 0.9536,
+      "fpr": 0.5626,
+      "accuracy": 0.793
+     },
+     "dp_difference": 0.0107,
+     "eo_difference": 0.002
+    },
+    "expgrad_dp": {
+     "groups": {
+      "Female": {
+       "n": 112,
+       "selection_rate": 0.8446,
+       "tpr": 0.9787,
+       "fpr": 0.573,
+       "accuracy": 0.7964
+      },
+      "Male": {
+       "n": 489,
+       "selection_rate": 0.847,
+       "tpr": 0.9687,
+       "fpr": 0.572,
+       "accuracy": 0.8029
+      }
+     },
+     "overall": {
+      "selection_rate": 0.8466,
+      "tpr": 0.9705,
+      "fpr": 0.5722,
+      "accuracy": 0.8017
+     },
+     "dp_difference": 0.0024,
+     "eo_difference": 0.0099
+    },
+    "expgrad_eo": {
+     "groups": {
+      "Female": {
+       "n": 112,
+       "selection_rate": 0.8411,
+       "tpr": 0.9653,
+       "fpr": 0.5892,
+       "accuracy": 0.7821
+      },
+      "Male": {
+       "n": 489,
+       "selection_rate": 0.8491,
+       "tpr": 0.9705,
+       "fpr": 0.5747,
+       "accuracy": 0.8033
+      }
+     },
+     "overall": {
+      "selection_rate": 0.8476,
+      "tpr": 0.9696,
+      "fpr": 0.5775,
+      "accuracy": 0.7993
+     },
+     "dp_difference": 0.008,
+     "eo_difference": 0.0145
+    }
+   },
+   "Married": {
+    "with_sensitive": {
+     "groups": {
+      "Not married": {
+       "n": 213,
+       "selection_rate": 0.8338,
+       "tpr": 0.9552,
+       "fpr": 0.6278,
+       "accuracy": 0.739
+      },
+      "Married": {
+       "n": 398,
+       "selection_rate": 0.8563,
+       "tpr": 0.9853,
+       "fpr": 0.531,
+       "accuracy": 0.8387
+      }
+     },
+     "overall": {
+      "selection_rate": 0.8484,
+      "tpr": 0.9757,
+      "fpr": 0.5708,
+      "accuracy": 0.8039
+     },
+     "dp_difference": 0.0225,
+     "eo_difference": 0.0969
+    },
+    "without_sensitive": {
+     "groups": {
+      "Not married": {
+       "n": 213,
+       "selection_rate": 0.846,
+       "tpr": 0.9716,
+       "fpr": 0.6329,
+       "accuracy": 0.7474
+      },
+      "Married": {
+       "n": 398,
+       "selection_rate": 0.8568,
+       "tpr": 0.986,
+       "fpr": 0.531,
+       "accuracy": 0.8392
+      }
+     },
+     "overall": {
+      "selection_rate": 0.853,
+      "tpr": 0.9814,
+      "fpr": 0.5729,
+      "accuracy": 0.8072
+     },
+     "dp_difference": 0.0108,
+     "eo_difference": 0.1019
+    },
+    "household_income": {
+     "groups": {
+      "Not married": {
+       "n": 213,
+       "selection_rate": 0.8488,
+       "tpr": 0.9761,
+       "fpr": 0.6329,
+       "accuracy": 0.7502
+      },
+      "Married": {
+       "n": 398,
+       "selection_rate": 0.8568,
+       "tpr": 0.986,
+       "fpr": 0.531,
+       "accuracy": 0.8392
+      }
+     },
+     "overall": {
+      "selection_rate": 0.854,
+      "tpr": 0.9828,
+      "fpr": 0.5729,
+      "accuracy": 0.8082
+     },
+     "dp_difference": 0.008,
+     "eo_difference": 0.1019
+    },
+    "threshold_dp": {
+     "groups": {
+      "Not married": {
+       "n": 213,
+       "selection_rate": 0.8357,
+       "tpr": 0.9522,
+       "fpr": 0.638,
+       "accuracy": 0.7333
+      },
+      "Married": {
+       "n": 398,
+       "selection_rate": 0.8402,
+       "tpr": 0.9663,
+       "fpr": 0.5221,
+       "accuracy": 0.8276
+      }
+     },
+     "overall": {
+      "selection_rate": 0.8386,
+      "tpr": 0.9618,
+      "fpr": 0.5698,
+      "accuracy": 0.7948
+     },
+     "dp_difference": 0.0045,
+     "eo_difference": 0.1159
+    },
+    "threshold_eo": {
+     "groups": {
+      "Not married": {
+       "n": 213,
+       "selection_rate": 0.8263,
+       "tpr": 0.9493,
+       "fpr": 0.6177,
+       "accuracy": 0.739
+      },
+      "Married": {
+       "n": 398,
+       "selection_rate": 0.8709,
+       "tpr": 0.9719,
+       "fpr": 0.6159,
+       "accuracy": 0.805
+      }
+     },
+     "overall": {
+      "selection_rate": 0.8553,
+      "tpr": 0.9647,
+      "fpr": 0.6167,
+      "accuracy": 0.782
+     },
+     "dp_difference": 0.0446,
+     "eo_difference": 0.0227
+    },
+    "expgrad_dp": {
+     "groups": {
+      "Not married": {
+       "n": 213,
+       "selection_rate": 0.8394,
+       "tpr": 0.9642,
+       "fpr": 0.6278,
+       "accuracy": 0.7446
+      },
+      "Married": {
+       "n": 398,
+       "selection_rate": 0.8503,
+       "tpr": 0.9782,
+       "fpr": 0.5274,
+       "accuracy": 0.8347
+      }
+     },
+     "overall": {
+      "selection_rate": 0.8465,
+      "tpr": 0.9737,
+      "fpr": 0.5687,
+      "accuracy": 0.8033
+     },
+     "dp_difference": 0.0108,
+     "eo_difference": 0.1004
+    },
+    "expgrad_eo": {
+     "groups": {
+      "Not married": {
+       "n": 213,
+       "selection_rate": 0.8056,
+       "tpr": 0.9224,
+       "fpr": 0.6076,
+       "accuracy": 0.7258
+      },
+      "Married": {
+       "n": 398,
+       "selection_rate": 0.8553,
+       "tpr": 0.9804,
+       "fpr": 0.5398,
+       "accuracy": 0.8327
+      }
+     },
+     "overall": {
+      "selection_rate": 0.838,
+      "tpr": 0.9618,
+      "fpr": 0.5677,
+      "accuracy": 0.7954
+     },
+     "dp_difference": 0.0496,
+     "eo_difference": 0.0678
+    }
+   },
+   "Property_Area": {
+    "with_sensitive": {
+     "groups": {
+      "Rural": {
+       "n": 179,
+       "selection_rate": 0.838,
+       "tpr": 0.9727,
+       "fpr": 0.6232,
+       "accuracy": 0.743
+      },
+      "Semiurban": {
+       "n": 233,
+       "selection_rate": 0.8712,
+       "tpr": 0.9777,
+       "fpr": 0.5185,
+       "accuracy": 0.8627
+      },
+      "Urban": {
+       "n": 202,
+       "selection_rate": 0.8337,
+       "tpr": 0.9759,
+       "fpr": 0.5594,
+       "accuracy": 0.7931
+      }
+     },
+     "overall": {
+      "selection_rate": 0.8492,
+      "tpr": 0.9758,
+      "fpr": 0.5708,
+      "accuracy": 0.8049
+     },
+     "dp_difference": 0.0376,
+     "eo_difference": 0.1047
+    },
+    "without_sensitive": {
+     "groups": {
+      "Rural": {
+       "n": 179,
+       "selection_rate": 0.8436,
+       "tpr": 0.9818,
+       "fpr": 0.6232,
+       "accuracy": 0.7486
+      },
+      "Semiurban": {
+       "n": 233,
+       "selection_rate": 0.8712,
+       "tpr": 0.9777,
+       "fpr": 0.5185,
+       "accuracy": 0.8627
+      },
+      "Urban": {
+       "n": 202,
+       "selection_rate": 0.8426,
+       "tpr": 0.9865,
+       "fpr": 0.5652,
+       "accuracy": 0.798
+      }
+     },
+     "overall": {
+      "selection_rate": 0.8537,
+      "tpr": 0.9815,
+      "fpr": 0.5729,
+      "accuracy": 0.8081
+     },
+     "dp_difference": 0.0287,
+     "eo_difference": 0.1047
+    },
+    "household_income": {
+     "groups": {
+      "Rural": {
+       "n": 179,
+       "selection_rate": 0.8436,
+       "tpr": 0.9818,
+       "fpr": 0.6232,
+       "accuracy": 0.7486
+      },
+      "Semiurban": {
+       "n": 233,
+       "selection_rate": 0.8712,
+       "tpr": 0.9777,
+       "fpr": 0.5185,
+       "accuracy": 0.8627
+      },
+      "Urban": {
+       "n": 202,
+       "selection_rate": 0.8455,
+       "tpr": 0.991,
+       "fpr": 0.5652,
+       "accuracy": 0.801
+      }
+     },
+     "overall": {
+      "selection_rate": 0.8547,
+      "tpr": 0.9829,
+      "fpr": 0.5729,
+      "accuracy": 0.8091
+     },
+     "dp_difference": 0.0277,
+     "eo_difference": 0.1047
+    },
+    "threshold_dp": {
+     "groups": {
+      "Rural": {
+       "n": 179,
+       "selection_rate": 0.8413,
+       "tpr": 0.9727,
+       "fpr": 0.6319,
+       "accuracy": 0.7397
+      },
+      "Semiurban": {
+       "n": 233,
+       "selection_rate": 0.8326,
+       "tpr": 0.9385,
+       "fpr": 0.4815,
+       "accuracy": 0.8412
+      },
+      "Urban": {
+       "n": 202,
+       "selection_rate": 0.8317,
+       "tpr": 0.9759,
+       "fpr": 0.5536,
+       "accuracy": 0.795
+      }
+     },
+     "overall": {
+      "selection_rate": 0.8349,
+      "tpr": 0.9592,
+      "fpr": 0.5615,
+      "accuracy": 0.7964
+     },
+     "dp_difference": 0.0097,
+     "eo_difference": 0.1504
+    },
+    "threshold_eo": {
+     "groups": {
+      "Rural": {
+       "n": 179,
+       "selection_rate": 0.8346,
+       "tpr": 0.9655,
+       "fpr": 0.6261,
+       "accuracy": 0.7374
+      },
+      "Semiurban": {
+       "n": 233,
+       "selection_rate": 0.885,
+       "tpr": 0.9721,
+       "fpr": 0.5963,
+       "accuracy": 0.8403
+      },
+      "Urban": {
+       "n": 202,
+       "selection_rate": 0.8495,
+       "tpr": 0.9744,
+       "fpr": 0.6087,
+       "accuracy": 0.7752
+      }
+     },
+     "overall": {
+      "selection_rate": 0.8586,
+      "tpr": 0.9711,
+      "fpr": 0.6115,
+      "accuracy": 0.7889
+     },
+     "dp_difference": 0.0503,
+     "eo_difference": 0.0298
+    },
+    "expgrad_dp": {
+     "groups": {
+      "Rural": {
+       "n": 179,
+       "selection_rate": 0.8402,
+       "tpr": 0.9764,
+       "fpr": 0.6232,
+       "accuracy": 0.7453
+      },
+      "Semiurban": {
+       "n": 233,
+       "selection_rate": 0.8652,
+       "tpr": 0.9721,
+       "fpr": 0.5111,
+       "accuracy": 0.8601
+      },
+      "Urban": {
+       "n": 202,
+       "selection_rate": 0.8347,
+       "tpr": 0.9774,
+       "fpr": 0.5594,
+       "accuracy": 0.7941
+      }
+     },
+     "overall": {
+      "selection_rate": 0.8479,
+      "tpr": 0.9749,
+      "fpr": 0.5687,
+      "accuracy": 0.8049
+     },
+     "dp_difference": 0.0306,
+     "eo_difference": 0.1121
+    },
+    "expgrad_eo": {
+     "groups": {
+      "Rural": {
+       "n": 179,
+       "selection_rate": 0.8056,
+       "tpr": 0.9345,
+       "fpr": 0.6,
+       "accuracy": 0.7285
+      },
+      "Semiurban": {
+       "n": 233,
+       "selection_rate": 0.8781,
+       "tpr": 0.9732,
+       "fpr": 0.563,
+       "accuracy": 0.8489
+      },
+      "Urban": {
+       "n": 202,
+       "selection_rate": 0.8347,
+       "tpr": 0.9774,
+       "fpr": 0.5594,
+       "accuracy": 0.7941
+      }
+     },
+     "overall": {
+      "selection_rate": 0.8427,
+      "tpr": 0.9645,
+      "fpr": 0.575,
+      "accuracy": 0.7958
+     },
+     "dp_difference": 0.0725,
+     "eo_difference": 0.0429
+    }
+   }
+  },
+  "strict": {
+   "Gender": {
+    "with_sensitive": {
+     "groups": {
+      "Female": {
+       "n": 112,
+       "selection_rate": 0.6143,
+       "tpr": 0.712,
+       "fpr": 0.4162,
+       "accuracy": 0.6696
+      },
+      "Male": {
+       "n": 489,
+       "selection_rate": 0.7108,
+       "tpr": 0.8307,
+       "fpr": 0.44,
+       "accuracy": 0.7476
+      }
+     },
+     "overall": {
+      "selection_rate": 0.6928,
+      "tpr": 0.8092,
+      "fpr": 0.4353,
+      "accuracy": 0.7331
+     },
+     "dp_difference": 0.0966,
+     "eo_difference": 0.1187
+    },
+    "without_sensitive": {
+     "groups": {
+      "Female": {
+       "n": 112,
+       "selection_rate": 0.675,
+       "tpr": 0.7627,
+       "fpr": 0.4973,
+       "accuracy": 0.6768
+      },
+      "Male": {
+       "n": 489,
+       "selection_rate": 0.7816,
+       "tpr": 0.9021,
+       "fpr": 0.5093,
+       "accuracy": 0.7759
+      }
+     },
+     "overall": {
+      "selection_rate": 0.7617,
+      "tpr": 0.8768,
+      "fpr": 0.507,
+      "accuracy": 0.7574
+     },
+     "dp_difference": 0.1066,
+     "eo_difference": 0.1394
+    },
+    "household_income": {
+     "groups": {
+      "Female": {
+       "n": 112,
+       "selection_rate": 0.7786,
+       "tpr": 0.888,
+       "fpr": 0.5568,
+       "accuracy": 0.7411
+      },
+      "Male": {
+       "n": 489,
+       "selection_rate": 0.8082,
+       "tpr": 0.9257,
+       "fpr": 0.5427,
+       "accuracy": 0.782
+      }
+     },
+     "overall": {
+      "selection_rate": 0.8027,
+      "tpr": 0.9188,
+      "fpr": 0.5455,
+      "accuracy": 0.7744
+     },
+     "dp_difference": 0.0296,
+     "eo_difference": 0.0377
+    },
+    "threshold_dp": {
+     "groups": {
+      "Female": {
+       "n": 112,
+       "selection_rate": 0.7071,
+       "tpr": 0.8267,
+       "fpr": 0.4649,
+       "accuracy": 0.7304
+      },
+      "Male": {
+       "n": 489,
+       "selection_rate": 0.7137,
+       "tpr": 0.8307,
+       "fpr": 0.4493,
+       "accuracy": 0.7448
+      }
+     },
+     "overall": {
+      "selection_rate": 0.7125,
+      "tpr": 0.83,
+      "fpr": 0.4524,
+      "accuracy": 0.7421
+     },
+     "dp_difference": 0.0066,
+     "eo_difference": 0.0155
+    },
+    "threshold_eo": {
+     "groups": {
+      "Female": {
+       "n": 112,
+       "selection_rate": 0.7393,
+       "tpr": 0.8667,
+       "fpr": 0.4811,
+       "accuracy": 0.7518
+      },
+      "Male": {
+       "n": 489,
+       "selection_rate": 0.7521,
+       "tpr": 0.8714,
+       "fpr": 0.4827,
+       "accuracy": 0.7628
+      }
+     },
+     "overall": {
+      "selection_rate": 0.7498,
+      "tpr": 0.8705,
+      "fpr": 0.4824,
+      "accuracy": 0.7607
+     },
+     "dp_difference": 0.0129,
+     "eo_difference": 0.0047
+    },
+    "expgrad_dp": {
+     "groups": {
+      "Female": {
+       "n": 112,
+       "selection_rate": 0.6839,
+       "tpr": 0.7867,
+       "fpr": 0.4757,
+       "accuracy": 0.7
+      },
+      "Male": {
+       "n": 489,
+       "selection_rate": 0.6757,
+       "tpr": 0.7894,
+       "fpr": 0.4187,
+       "accuracy": 0.7256
+      }
+     },
+     "overall": {
+      "selection_rate": 0.6772,
+      "tpr": 0.7889,
+      "fpr": 0.4299,
+      "accuracy": 0.7208
+     },
+     "dp_difference": 0.0083,
+     "eo_difference": 0.057
+    },
+    "expgrad_eo": {
+     "groups": {
+      "Female": {
+       "n": 112,
+       "selection_rate": 0.6786,
+       "tpr": 0.7867,
+       "fpr": 0.4595,
+       "accuracy": 0.7054
+      },
+      "Male": {
+       "n": 489,
+       "selection_rate": 0.6888,
+       "tpr": 0.8,
+       "fpr": 0.4373,
+       "accuracy": 0.7272
+      }
+     },
+     "overall": {
+      "selection_rate": 0.6869,
+      "tpr": 0.7976,
+      "fpr": 0.4417,
+      "accuracy": 0.7231
+     },
+     "dp_difference": 0.0102,
+     "eo_difference": 0.0221
+    }
+   },
+   "Married": {
+    "with_sensitive": {
+     "groups": {
+      "Not married": {
+       "n": 213,
+       "selection_rate": 0.5343,
+       "tpr": 0.6239,
+       "fpr": 0.3823,
+       "accuracy": 0.6216
+      },
+      "Married": {
+       "n": 398,
+       "selection_rate": 0.7729,
+       "tpr": 0.8933,
+       "fpr": 0.469,
+       "accuracy": 0.7905
+      }
+     },
+     "overall": {
+      "selection_rate": 0.6897,
+      "tpr": 0.8072,
+      "fpr": 0.4333,
+      "accuracy": 0.7316
+     },
+     "dp_difference": 0.2386,
+     "eo_difference": 0.2695
+    },
+    "without_sensitive": {
+     "groups": {
+      "Not married": {
+       "n": 213,
+       "selection_rate": 0.7315,
+       "tpr": 0.8433,
+       "fpr": 0.5418,
+       "accuracy": 0.7005
+      },
+      "Married": {
+       "n": 398,
+       "selection_rate": 0.7764,
+       "tpr": 0.8947,
+       "fpr": 0.4779,
+       "accuracy": 0.7889
+      }
+     },
+     "overall": {
+      "selection_rate": 0.7607,
+      "tpr": 0.8783,
+      "fpr": 0.5042,
+      "accuracy": 0.7581
+     },
+     "dp_difference": 0.0449,
+     "eo_difference": 0.0639
+    },
+    "household_income": {
+     "groups": {
+      "Not married": {
+       "n": 213,
+       "selection_rate": 0.8009,
+       "tpr": 0.9164,
+       "fpr": 0.6051,
+       "accuracy": 0.723
+      },
+      "Married": {
+       "n": 398,
+       "selection_rate": 0.8,
+       "tpr": 0.92,
+       "fpr": 0.4973,
+       "accuracy": 0.8015
+      }
+     },
+     "overall": {
+      "selection_rate": 0.8003,
+      "tpr": 0.9189,
+      "fpr": 0.5417,
+      "accuracy": 0.7741
+     },
+     "dp_difference": 0.0009,
+     "eo_difference": 0.1077
+    },
+    "threshold_dp": {
+     "groups": {
+      "Not married": {
+       "n": 213,
+       "selection_rate": 0.6995,
+       "tpr": 0.8194,
+       "fpr": 0.4962,
+       "accuracy": 0.7023
+      },
+      "Married": {
+       "n": 398,
+       "selection_rate": 0.7136,
+       "tpr": 0.8281,
+       "fpr": 0.4248,
+       "accuracy": 0.7563
+      }
+     },
+     "overall": {
+      "selection_rate": 0.7087,
+      "tpr": 0.8253,
+      "fpr": 0.4542,
+      "accuracy": 0.7375
+     },
+     "dp_difference": 0.014,
+     "eo_difference": 0.0714
+    },
+    "threshold_eo": {
+     "groups": {
+      "Not married": {
+       "n": 213,
+       "selection_rate": 0.6789,
+       "tpr": 0.791,
+       "fpr": 0.4886,
+       "accuracy": 0.6873
+      },
+      "Married": {
+       "n": 398,
+       "selection_rate": 0.7286,
+       "tpr": 0.8344,
+       "fpr": 0.4619,
+       "accuracy": 0.7503
+      }
+     },
+     "overall": {
+      "selection_rate": 0.7113,
+      "tpr": 0.8205,
+      "fpr": 0.4729,
+      "accuracy": 0.7283
+     },
+     "dp_difference": 0.0498,
+     "eo_difference": 0.0433
+    },
+    "expgrad_dp": {
+     "groups": {
+      "Not married": {
+       "n": 213,
+       "selection_rate": 0.6845,
+       "tpr": 0.7955,
+       "fpr": 0.4962,
+       "accuracy": 0.6873
+      },
+      "Married": {
+       "n": 398,
+       "selection_rate": 0.7,
+       "tpr": 0.8105,
+       "fpr": 0.4212,
+       "accuracy": 0.7447
+      }
+     },
+     "overall": {
+      "selection_rate": 0.6946,
+      "tpr": 0.8057,
+      "fpr": 0.4521,
+      "accuracy": 0.7247
+     },
+     "dp_difference": 0.0155,
+     "eo_difference": 0.075
+    },
+    "expgrad_eo": {
+     "groups": {
+      "Not married": {
+       "n": 213,
+       "selection_rate": 0.6657,
+       "tpr": 0.7522,
+       "fpr": 0.519,
+       "accuracy": 0.6516
+      },
+      "Married": {
+       "n": 398,
+       "selection_rate": 0.7131,
+       "tpr": 0.8232,
+       "fpr": 0.4354,
+       "accuracy": 0.7497
+      }
+     },
+     "overall": {
+      "selection_rate": 0.6966,
+      "tpr": 0.8005,
+      "fpr": 0.4698,
+      "accuracy": 0.7155
+     },
+     "dp_difference": 0.0473,
+     "eo_difference": 0.0836
+    }
+   },
+   "Property_Area": {
+    "with_sensitive": {
+     "groups": {
+      "Rural": {
+       "n": 179,
+       "selection_rate": 0.5106,
+       "tpr": 0.5855,
+       "fpr": 0.3913,
+       "accuracy": 0.5944
+      },
+      "Semiurban": {
+       "n": 233,
+       "selection_rate": 0.8567,
+       "tpr": 0.9631,
+       "fpr": 0.5037,
+       "accuracy": 0.8549
+      },
+      "Urban": {
+       "n": 202,
+       "selection_rate": 0.6604,
+       "tpr": 0.785,
+       "fpr": 0.4203,
+       "accuracy": 0.7149
+      }
+     },
+     "overall": {
+      "selection_rate": 0.6912,
+      "tpr": 0.8085,
+      "fpr": 0.4333,
+      "accuracy": 0.7329
+     },
+     "dp_difference": 0.346,
+     "eo_difference": 0.3777
+    },
+    "without_sensitive": {
+     "groups": {
+      "Rural": {
+       "n": 179,
+       "selection_rate": 0.743,
+       "tpr": 0.8636,
+       "fpr": 0.5507,
+       "accuracy": 0.7039
+      },
+      "Semiurban": {
+       "n": 233,
+       "selection_rate": 0.7863,
+       "tpr": 0.8782,
+       "fpr": 0.4815,
+       "accuracy": 0.7948
+      },
+      "Urban": {
+       "n": 202,
+       "selection_rate": 0.7495,
+       "tpr": 0.8917,
+       "fpr": 0.4754,
+       "accuracy": 0.7663
+      }
+     },
+     "overall": {
+      "selection_rate": 0.7616,
+      "tpr": 0.8787,
+      "fpr": 0.5042,
+      "accuracy": 0.759
+     },
+     "dp_difference": 0.0432,
+     "eo_difference": 0.0754
+    },
+    "household_income": {
+     "groups": {
+      "Rural": {
+       "n": 179,
+       "selection_rate": 0.7911,
+       "tpr": 0.9127,
+       "fpr": 0.5971,
+       "accuracy": 0.7162
+      },
+      "Semiurban": {
+       "n": 233,
+       "selection_rate": 0.8223,
+       "tpr": 0.9218,
+       "fpr": 0.4926,
+       "accuracy": 0.8258
+      },
+      "Urban": {
+       "n": 202,
+       "selection_rate": 0.7861,
+       "tpr": 0.9218,
+       "fpr": 0.5246,
+       "accuracy": 0.7693
+      }
+     },
+     "overall": {
+      "selection_rate": 0.8013,
+      "tpr": 0.9194,
+      "fpr": 0.5417,
+      "accuracy": 0.7752
+     },
+     "dp_difference": 0.0362,
+     "eo_difference": 0.1045
+    },
+    "threshold_dp": {
+     "groups": {
+      "Rural": {
+       "n": 179,
+       "selection_rate": 0.7017,
+       "tpr": 0.8127,
+       "fpr": 0.5246,
+       "accuracy": 0.6827
+      },
+      "Semiurban": {
+       "n": 233,
+       "selection_rate": 0.7322,
+       "tpr": 0.8201,
+       "fpr": 0.4407,
+       "accuracy": 0.7597
+      },
+      "Urban": {
+       "n": 202,
+       "selection_rate": 0.7376,
+       "tpr": 0.8752,
+       "fpr": 0.4725,
+       "accuracy": 0.7564
+      }
+     },
+     "overall": {
+      "selection_rate": 0.7251,
+      "tpr": 0.8355,
+      "fpr": 0.4823,
+      "accuracy": 0.7362
+     },
+     "dp_difference": 0.0359,
+     "eo_difference": 0.0839
+    },
+    "threshold_eo": {
+     "groups": {
+      "Rural": {
+       "n": 179,
+       "selection_rate": 0.695,
+       "tpr": 0.8018,
+       "fpr": 0.5246,
+       "accuracy": 0.676
+      },
+      "Semiurban": {
+       "n": 233,
+       "selection_rate": 0.7717,
+       "tpr": 0.8592,
+       "fpr": 0.4815,
+       "accuracy": 0.7803
+      },
+      "Urban": {
+       "n": 202,
+       "selection_rate": 0.7238,
+       "tpr": 0.8541,
+       "fpr": 0.4725,
+       "accuracy": 0.7426
+      }
+     },
+     "overall": {
+      "selection_rate": 0.7336,
+      "tpr": 0.8427,
+      "fpr": 0.4938,
+      "accuracy": 0.7375
+     },
+     "dp_difference": 0.0767,
+     "eo_difference": 0.0574
+    },
+    "expgrad_dp": {
+     "groups": {
+      "Rural": {
+       "n": 179,
+       "selection_rate": 0.6983,
+       "tpr": 0.8091,
+       "fpr": 0.5217,
+       "accuracy": 0.6816
+      },
+      "Semiurban": {
+       "n": 233,
+       "selection_rate": 0.7356,
+       "tpr": 0.8291,
+       "fpr": 0.4259,
+       "accuracy": 0.77
+      },
+      "Urban": {
+       "n": 202,
+       "selection_rate": 0.7079,
+       "tpr": 0.8361,
+       "fpr": 0.4609,
+       "accuracy": 0.7347
+      }
+     },
+     "overall": {
+      "selection_rate": 0.7156,
+      "tpr": 0.8261,
+      "fpr": 0.4729,
+      "accuracy": 0.7326
+     },
+     "dp_difference": 0.0373,
+     "eo_difference": 0.0958
+    },
+    "expgrad_eo": {
+     "groups": {
+      "Rural": {
+       "n": 179,
+       "selection_rate": 0.6715,
+       "tpr": 0.7782,
+       "fpr": 0.5014,
+       "accuracy": 0.6704
+      },
+      "Semiurban": {
+       "n": 233,
+       "selection_rate": 0.7416,
+       "tpr": 0.8402,
+       "fpr": 0.4148,
+       "accuracy": 0.7811
+      },
+      "Urban": {
+       "n": 202,
+       "selection_rate": 0.696,
+       "tpr": 0.8241,
+       "fpr": 0.4493,
+       "accuracy": 0.7307
+      }
+     },
+     "overall": {
+      "selection_rate": 0.7062,
+      "tpr": 0.819,
+      "fpr": 0.4583,
+      "accuracy": 0.7322
+     },
+     "dp_difference": 0.0701,
+     "eo_difference": 0.0866
+    }
+   }
+  }
+ },
+ "approval_gap_intervals": {
+  "standard": {
+   "Gender": {
+    "with_sensitive": {
+     "pair": "Male - Female",
+     "gap": 0.016,
+     "low": -0.059,
+     "high": 0.09
+    },
+    "without_sensitive": {
+     "pair": "Male - Female",
+     "gap": 0.009,
+     "low": -0.064,
+     "high": 0.083
+    },
+    "household_income": {
+     "pair": "Male - Female",
+     "gap": 0.01,
+     "low": -0.062,
+     "high": 0.084
+    }
+   },
+   "Married": {
+    "with_sensitive": {
+     "pair": "Married - Not married",
+     "gap": 0.022,
+     "low": -0.038,
+     "high": 0.085
+    },
+    "without_sensitive": {
+     "pair": "Married - Not married",
+     "gap": 0.011,
+     "low": -0.05,
+     "high": 0.071
+    },
+    "household_income": {
+     "pair": "Married - Not married",
+     "gap": 0.008,
+     "low": -0.052,
+     "high": 0.068
+    }
+   },
+   "Property_Area": {
+    "with_sensitive": {
+     "pair": "Semiurban - Rural",
+     "gap": 0.033,
+     "low": -0.032,
+     "high": 0.104
+    },
+    "without_sensitive": {
+     "pair": "Semiurban - Rural",
+     "gap": 0.028,
+     "low": -0.037,
+     "high": 0.097
+    },
+    "household_income": {
+     "pair": "Semiurban - Rural",
+     "gap": 0.028,
+     "low": -0.037,
+     "high": 0.097
+    }
+   }
+  },
+  "strict": {
+   "Gender": {
+    "with_sensitive": {
+     "pair": "Male - Female",
+     "gap": 0.097,
+     "low": 0.005,
+     "high": 0.186
+    },
+    "without_sensitive": {
+     "pair": "Male - Female",
+     "gap": 0.107,
+     "low": 0.019,
+     "high": 0.191
+    },
+    "household_income": {
+     "pair": "Male - Female",
+     "gap": 0.03,
+     "low": -0.049,
+     "high": 0.105
+    }
+   },
+   "Married": {
+    "with_sensitive": {
+     "pair": "Married - Not married",
+     "gap": 0.239,
+     "low": 0.168,
+     "high": 0.309
+    },
+    "without_sensitive": {
+     "pair": "Married - Not married",
+     "gap": 0.045,
+     "low": -0.021,
+     "high": 0.108
+    },
+    "household_income": {
+     "pair": "Married - Not married",
+     "gap": -0.001,
+     "low": -0.063,
+     "high": 0.062
+    }
+   },
+   "Property_Area": {
+    "with_sensitive": {
+     "pair": "Semiurban - Rural",
+     "gap": 0.346,
+     "low": 0.267,
+     "high": 0.421
+    },
+    "without_sensitive": {
+     "pair": "Semiurban - Rural",
+     "gap": 0.043,
+     "low": -0.031,
+     "high": 0.121
+    },
+    "household_income": {
+     "pair": "Semiurban - Rural",
+     "gap": 0.031,
+     "low": -0.04,
+     "high": 0.102
+    }
+   }
+  }
+ },
+ "side_effects": {
+  "standard": {
+   "Gender": {
+    "threshold_dp": {
+     "Gender": 0.0008,
+     "Married": 0.057,
+     "Property_Area": 0.0798
+    },
+    "threshold_eo": {
+     "Gender": 0.0107,
+     "Married": 0.0534,
+     "Property_Area": 0.0734
+    },
+    "expgrad_dp": {
+     "Gender": 0.0024,
+     "Married": 0.0275,
+     "Property_Area": 0.0475
+    },
+    "expgrad_eo": {
+     "Gender": 0.008,
+     "Married": 0.0295,
+     "Property_Area": 0.045
+    }
+   },
+   "Married": {
+    "threshold_dp": {
+     "Gender": 0.002,
+     "Married": 0.0045,
+     "Property_Area": 0.0705
+    },
+    "threshold_eo": {
+     "Gender": 0.0217,
+     "Married": 0.0446,
+     "Property_Area": 0.0891
+    },
+    "expgrad_dp": {
+     "Gender": 0.0053,
+     "Married": 0.0108,
+     "Property_Area": 0.0396
+    },
+    "expgrad_eo": {
+     "Gender": 0.0425,
+     "Married": 0.0496,
+     "Property_Area": 0.0604
+    }
+   },
+   "Property_Area": {
+    "threshold_dp": {
+     "Gender": 0.0388,
+     "Married": 0.0537,
+     "Property_Area": 0.0097
+    },
+    "threshold_eo": {
+     "Gender": 0.0092,
+     "Married": 0.0327,
+     "Property_Area": 0.0503
+    },
+    "expgrad_dp": {
+     "Gender": 0.0149,
+     "Married": 0.0248,
+     "Property_Area": 0.0306
+    },
+    "expgrad_eo": {
+     "Gender": 0.0316,
+     "Married": 0.0326,
+     "Property_Area": 0.0725
+    }
+   }
+  },
+  "strict": {
+   "Gender": {
+    "threshold_dp": {
+     "Gender": 0.0066,
+     "Married": 0.1698,
+     "Property_Area": 0.3001
+    },
+    "threshold_eo": {
+     "Gender": 0.0129,
+     "Married": 0.1286,
+     "Property_Area": 0.2332
+    },
+    "expgrad_dp": {
+     "Gender": 0.0083,
+     "Married": 0.2102,
+     "Property_Area": 0.3595
+    },
+    "expgrad_eo": {
+     "Gender": 0.0102,
+     "Married": 0.2017,
+     "Property_Area": 0.3501
+    }
+   },
+   "Married": {
+    "threshold_dp": {
+     "Gender": 0.0004,
+     "Married": 0.014,
+     "Property_Area": 0.3137
+    },
+    "threshold_eo": {
+     "Gender": 0.0267,
+     "Married": 0.0498,
+     "Property_Area": 0.2498
+    },
+    "expgrad_dp": {
+     "Gender": 0.011,
+     "Married": 0.0155,
+     "Property_Area": 0.3507
+    },
+    "expgrad_eo": {
+     "Gender": 0.0205,
+     "Married": 0.0473,
+     "Property_Area": 0.26
+    }
+   },
+   "Property_Area": {
+    "threshold_dp": {
+     "Gender": 0.1285,
+     "Married": 0.2169,
+     "Property_Area": 0.0359
+    },
+    "threshold_eo": {
+     "Gender": 0.0898,
+     "Married": 0.1516,
+     "Property_Area": 0.0767
+    },
+    "expgrad_dp": {
+     "Gender": 0.1167,
+     "Married": 0.2451,
+     "Property_Area": 0.0373
+    },
+    "expgrad_eo": {
+     "Gender": 0.1479,
+     "Married": 0.1945,
+     "Property_Area": 0.0701
+    }
+   }
+  }
+ },
+ "proxy_auc": {
+  "Gender": 0.706,
+  "Married": 0.784,
+  "Property_Area": 0.519
+ }
+}
