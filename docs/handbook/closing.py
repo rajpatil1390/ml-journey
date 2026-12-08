@@ -13,7 +13,7 @@ def engineering_1():
         .node("lint", 249, 0, 270, 86, "<b>Ruff lint</b><br>code and notebooks")
         .node("find", 249, 120, 270, 76, "<b>Find changed</b><br>modules")
         .node("pins", 249, 230, 270, 96, "<b>Layout check</b><br>every package pinned")
-        .node("run", 578, 230, 150, 96, "<b>Start</b><br>the app")
+        .node("run", 578, 230, 150, 96, "<b>Start app</b><br>run its tests")
         .node("ok", 786, 110, 150, 96, "<b>CI<br>passed</b>", "solid")
         .edge("pr", "lint", via=((219, 158), (219, 43)))
         .edge("pr", "find")
@@ -50,8 +50,8 @@ def engineering_2():
         plain("If the licence is closed or unknown", "Git-ignore the data and train on your own machine. Commit only the models, the scores and group totals. Explain in the README how to download the file. And remember the history: a file deleted in a new commit is still in git."),
         plain("A weak spot we name", "Modules 07 and 09 both lack a clear licence. We share a slice of 07, because it holds daily totals from public reports and no people. Module 09 has one row per applicant, so it stays private."),
         columns(
-            note("What we test", "Modules 03 to 09 have tests for the code and the app. Most also run the app with the network blocked."),
-            note("What is missing", "CI does not run those test folders yet, and module 02 has no tests of its own."),
+            note("What we test", "Modules 02 to 09 have 177 tests for the code and the app. Most also run the app with the network blocked."),
+            note("What CI runs", "Every changed module’s tests must pass before a merge. That now includes module 02."),
         ),
     ]  # fmt: skip
     return page("engineering-2", "nav", "Chapter 10: Engineering", "Licences and tests", blocks, f"{GUIDE}, sections 4.5 and 4.6")

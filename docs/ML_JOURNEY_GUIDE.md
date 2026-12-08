@@ -1222,7 +1222,7 @@ assert not at.exception
 assert at.subheader[0].value == "The sea-face road"
 ```
 
-- **What the tests check:** the files in `tests/` (modules 02 to 09) check predictions, texts and edge cases. Modules 02 and 04 to 09 also run the app with all remote connections blocked, to prove it needs no network.
+- **What the tests check:** the 177 tests in the `tests/` folders (modules 02 to 09) check predictions, texts and edge cases. Modules 02 and 04 to 09 also run the app with all remote connections blocked, to prove it needs no network.
 - **In CI:** every changed module's app must start without an error, and then all its tests must pass. One failing test fails the pull request, so it cannot be merged.
 - **On our machine:** the same files run as plain scripts from the repo root, for example `python 02-regression/tests/test_app.py`.
 

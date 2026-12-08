@@ -995,9 +995,10 @@ engineering-2,07,result,docs/ML_JOURNEY_GUIDE.md,line 1206,"Modules 07 and 09 bo
 engineering-2,09,result,docs/ML_JOURNEY_GUIDE.md,line 1206,"Modules 07 and 09 both lack a clear licence. We share a slice of 07, because it holds dail"
 engineering-2,07,result,docs/ML_JOURNEY_GUIDE.md,line 1206,"Modules 07 and 09 both lack a clear licence. We share a slice of 07, because it holds dail"
 engineering-2,09,result,docs/ML_JOURNEY_GUIDE.md,line 1206,"Modules 07 and 09 both lack a clear licence. We share a slice of 07, because it holds dail"
-engineering-2,03,result,docs/ML_JOURNEY_GUIDE.md,line 1226,Modules 03 to 09 have tests for the code and the app. Most also run the app with the netwo
-engineering-2,09,result,docs/ML_JOURNEY_GUIDE.md,line 1226,Modules 03 to 09 have tests for the code and the app. Most also run the app with the netwo
-engineering-2,02,result,docs/ML_JOURNEY_GUIDE.md,line 1227,"CI does not run those test folders yet, and module 02 has no tests of its own."
+engineering-2,02,result,docs/ML_JOURNEY_GUIDE.md,line 1225,Modules 02 to 09 have 177 tests for the code and the app. Most also run the app with the n
+engineering-2,09,result,docs/ML_JOURNEY_GUIDE.md,line 1225,Modules 02 to 09 have 177 tests for the code and the app. Most also run the app with the n
+engineering-2,177,result,docs/ML_JOURNEY_GUIDE.md,line 1225,Modules 02 to 09 have 177 tests for the code and the app. Most also run the app with the n
+engineering-2,02,result,docs/ML_JOURNEY_GUIDE.md,line 18,Every changed module’s tests must pass before a merge. That now includes module 02.
 engineering-2,4.5,label,,,"Source: docs/ML_JOURNEY_GUIDE.md, sections 4.5 and 4.643"
 engineering-2,4.6,label,,,"Source: docs/ML_JOURNEY_GUIDE.md, sections 4.5 and 4.643"
 engineering-2,43,label,,,"Source: docs/ML_JOURNEY_GUIDE.md, sections 4.5 and 4.643"
