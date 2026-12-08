@@ -650,7 +650,7 @@ No. The map has two axes and keeps 55% of the spread. Tempo hardly shows on it. 
 
 ### Module 06: Review Radar
 
-*Natural Language Processing · Owner: Raj*
+*Natural Language Processing · Owner: Raj · Built with Bhavesh Patil (pair programming)*
 
 #### The problem
 
