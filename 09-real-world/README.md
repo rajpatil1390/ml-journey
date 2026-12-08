@@ -6,7 +6,7 @@
 ![scikit-learn](https://img.shields.io/badge/scikit--learn-1.9-F7931E?logo=scikitlearn&logoColor=white)
 ![Fairlearn](https://img.shields.io/badge/Fairlearn-0.15-0F2747)
 ![Streamlit](https://img.shields.io/badge/Streamlit-1.67-FF4B4B?logo=streamlit&logoColor=white)
-[![Live Demo](https://img.shields.io/badge/Live_Demo-coming_soon-lightgrey?logo=streamlit&logoColor=white)](#live-demo)
+[![Live Demo](https://img.shields.io/badge/Live_Demo-open_app-2ea44f?logo=streamlit&logoColor=white)](https://nyay-lens.streamlit.app/)
 
 **Module 09: ML in the Real World**, part of [ML Journey](../README.md), our 10-day run through Microsoft's ML-For-Beginners where every module ships as a deployed app.
 
@@ -17,7 +17,11 @@
 
 ## Live Demo
 
-_TODO: not deployed yet. The link and a screenshot go here after the first deploy to Streamlit Community Cloud._
+**[Open the app](https://nyay-lens.streamlit.app/)**
+
+![Screenshot of Nyay Lens: the Fairness audit tab by property area at the strict 0.70 cut-off. After ThresholdOptimizer the approval gap is 3.6 points (31.0 points lower) and accuracy 73.6%; the bars show approvals going from 51% to 70% for rural, 86% to 73% for semiurban and 66% to 74% for urban applicants](screenshot.png)
+
+_Screenshot of the deployed app: the Fairness audit tab, by property area at the strict cut-off._
 
 ## Problem
 
