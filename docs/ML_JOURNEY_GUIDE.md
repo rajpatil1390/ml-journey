@@ -975,7 +975,7 @@ The table starts at 0, and every real move costs at least −1. So an untried mo
 
 ### Module 09: Nyay Lens
 
-*Responsible AI · Owner: Bhavesh*
+*Responsible AI · Owner: Bhavesh · Built with Raj Patil (pair programming)*
 
 #### The problem
 
