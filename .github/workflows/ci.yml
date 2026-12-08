@@ -136,6 +136,35 @@ jobs:
           print(f"{path} ran without exceptions")
           EOF
 
+      - name: Install extra requirements the tests need
+        # For example 03-web-app/flask_app/requirements.txt. Installed after the smoke run, which
+        # must pass with the module's own requirements.txt alone, as on Streamlit Cloud.
+        run: find "$MODULE" -mindepth 2 -name requirements.txt -print0 | xargs -0 -r -n 1 pip install -r
+
+      - name: Run the module's tests
+        # Each file is a plain script, run from the repo root as its docstring says. Every file
+        # runs even if an earlier one failed; any failure fails the job, and so the PR.
+        run: |
+          shopt -s nullglob
+          tests=("$MODULE"/tests/test_*.py)
+          if [ ${#tests[@]} -eq 0 ]; then
+            echo "::notice::$MODULE has no tests/test_*.py files"
+            exit 0
+          fi
+          failed=0
+          for t in "${tests[@]}"; do
+            echo "== python $t"
+            # Without this block the script would define its tests, run none and still exit 0.
+            if ! grep -q '^if __name__ == "__main__":' "$t"; then
+              echo "::error file=$t::No __main__ block, so its tests would never run"
+              failed=1
+            elif ! python "$t"; then
+              echo "::error file=$t::Tests failed"
+              failed=1
+            fi
+          done
+          exit $failed
+
   ci-passed:
     name: CI passed
     if: always()
