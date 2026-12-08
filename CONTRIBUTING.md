@@ -108,7 +108,7 @@ Every module folder (`01-intro` … `09-real-world`) has exactly this shape:
 
 - **Every module README follows `docs/README_TEMPLATE.md`**: same sections, same order, all
   `{{TOKENS}}` and _TODO_ markers replaced, real numbers in the Results table.
-- When a module is deployed, update its row in the root `README.md` table (Live Demo link, Status).
+- When a module is deployed, update its row in the root `README.md` project gallery (live app link).
 
 ## 8. Useful commands
 
