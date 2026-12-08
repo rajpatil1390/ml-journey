@@ -48,8 +48,8 @@ The app and the tests do not need it.
 1. **Explore and clean** (`src/data.py`). A missing **credit history** becomes its own category, "Unknown". Filling it with "good" would invent a clean record, and filling it with "bad" would punish people for an empty file. The data agrees: 74% of the unknowns were approved, against 80% with a good record and 8% with a bad one. A missing gender or marital status is never guessed; those rows train the model but are left out of that audit.
 2. **Features** (`src/model.py`). Credit record, dependents, education, self-employment, both incomes, loan amount and term. **Model A** also sees gender, marital status and property area. **Model B** does not ("fairness through unawareness"). **Model C** is B with the two incomes added into one household income.
 3. **Models.** Logistic regression and a random forest, against two rules that learn nothing: "approve everybody" and "approve unless the credit record is bad".
-4. **Evaluate** (`src/fairness.py`). Stratified 5-fold cross-validation, repeated 5 times; everybody is scored by models that never saw them. fairlearn's `MetricFrame` then compares the groups at two cut-offs: **standard 0.50**, and **strict 0.70**, the choice of a lender for whom a wrong approval costs about 2.3 times a wrong rejection.
-5. **Mitigate** (`src/mitigation.py`). fairlearn's `ThresholdOptimizer` (a cut-off per group) and `ExponentiatedGradient` (retrain under a fairness rule), each aiming at demographic parity or equalized odds.
+4. **Evaluate** (`src/fairness.py`). Stratified 5-fold cross-validation, repeated 5 times; everybody is scored by models that never saw them. fairlearn's `MetricFrame` then compares the groups at two cut-offs: **standard 0.50** and **strict 0.70** ([why 0.70?](#why-audit-at-070)).
+5. **Mitigate** (`src/mitigation.py`). fairlearn's `ThresholdOptimizer` (a **separate cut-off for each group**, which is a [legal and policy question](#group-specific-cut-offs-a-legal-and-policy-question)) and `ExponentiatedGradient` (retrain under a fairness rule), each aiming at demographic parity or equalized odds.
 6. **Ship:** two models plus JSON files with group averages are saved to `models/` and served by `app.py` on Streamlit Community Cloud.
 
 The words we use:
@@ -61,6 +61,22 @@ The words we use:
 | FPR | Of the people the lender rejected, the share the model approves |
 | DP gap (demographic parity difference) | Highest minus lowest selection rate; 0 is equal |
 | EO gap (equalized odds difference) | The larger of the TPR gap and the FPR gap; 0 is equal |
+
+### Why audit at 0.70?
+
+0.50 is the usual default, but it is not how a careful lender would use this model:
+
+- **It matches how many loans the lender gave.** At 0.70 model A approves 69% of applicants, the same share as the lender did. At 0.50 it approves 85%.
+- **It matches the cost of mistakes.** A cut-off of 0.70 is the best choice when a wrong approval costs 0.7 / 0.3 ≈ 2.3 times as much as a wrong rejection. An unpaid loan usually costs a bank more than a missed customer.
+- **It shows what 0.50 hides.** At 0.50 the credit record decides nearly everything, so the groups look alike. At 0.70 the other columns start to matter, and so do their gaps.
+
+0.70 is our choice, not a law of nature. We tried a few cut-offs while exploring and then fixed this one, it is less accurate than 0.50 (73% against 80%), and the size of the gaps depends on it. That is why every audit shows both, and the app's slider shows every cut-off from 0.30 to 0.90.
+
+### Group-specific cut-offs: a legal and policy question
+
+`ThresholdOptimizer` closes a gap by giving each group its own cut-off. Two people with the same score can then get different answers only because one is a woman and the other a man, or because one lives in a village. That makes the group results more equal and treats the individuals differently.
+
+Whether a lender may do that is a question of law and policy, not of code. In some countries, such as the United States, credit law generally forbids using gender or marital status in the decision, even with good intentions. We have not checked Indian law. A real lender would need legal advice, a written policy and a human review first. `ExponentiatedGradient` sets no cut-offs per group, but our version still has the sensitive columns as inputs, so the same question applies. We use both to **measure** what a repair would cost; the app never uses them to judge an applicant.
 
 ## Results
 
@@ -96,7 +112,7 @@ Approval gap in favour of the first group, with a 95% bootstrap interval:
 
 ### Group metrics before and after mitigation
 
-Strict cut-off. Before: model A. After: `ThresholdOptimizer` with the demographic parity goal, one attribute at a time.
+Strict cut-off (0.70). Before: model A, one cut-off for everybody. After: `ThresholdOptimizer` with the demographic parity goal, so a separate cut-off for each group, one attribute at a time.
 
 | Group | People | Selection rate | TPR | FPR | Accuracy |
 |---|---|---|---|---|---|
@@ -151,7 +167,7 @@ More views: [group metrics by property area](images/rai_model_overview.png) and 
 - **A binary gender field.** The data knows only Male and Female. Everybody else is invisible to the audit. Caste, religion, language and disability are not in the data at all.
 - **One attribute at a time.** Combinations, such as unmarried rural women, are too few to audit.
 - **Fairness metrics conflict.** Demographic parity and equalized odds cannot both hold for a useful model when past approval rates differ. Choosing one is a decision for people.
-- **The repairs use the group itself.** A different cut-off for women and men may be illegal, and `ThresholdOptimizer` decides some cases near the cut-off by a coin toss. The app shows its results but never uses it to judge an applicant.
+- **The repairs use the group itself.** Different cut-offs for women and men [may be illegal](#group-specific-cut-offs-a-legal-and-policy-question), and `ThresholdOptimizer` also decides some cases near the cut-off by a coin toss.
 - **Counterfactuals describe the model, not a bank.** "Add a co-applicant income of ₹750" moves our model; it promises nothing in real life.
 
 ## How to run locally
