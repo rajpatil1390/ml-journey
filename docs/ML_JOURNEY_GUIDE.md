@@ -869,7 +869,7 @@ A random split would put tomorrow into training and today into the test. The mod
 
 ### Module 08: Dabbawala Q
 
-*Reinforcement Learning · Owner: Raj*
+*Reinforcement Learning · Owner: Raj · Built with Bhavesh Patil (pair programming)*
 
 #### The problem
 
