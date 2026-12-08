@@ -1,30 +1,44 @@
 # Dabbawala Q
 
-> A Mumbai dabbawala learns the fastest tiffin route from Churchgate station to an office with Q-learning, dodging traffic jams and monsoon potholes, and you can watch him learn.
+> The shortest route is not always the fastest. A Mumbai dabbawala learns the fastest tiffin route from Churchgate station to an office with Q-learning, dodging traffic jams and monsoon potholes, and you can watch him learn.
 
+[![Live Demo](https://img.shields.io/badge/Live_Demo-open_app-2ea44f?logo=streamlit&logoColor=white)](https://dabbawala-q.streamlit.app/)
 ![Python](https://img.shields.io/badge/Python-3.12-3776AB?logo=python&logoColor=white)
 ![Gymnasium](https://img.shields.io/badge/Gymnasium-1.4-0081A5?logo=openaigym&logoColor=white)
 ![Streamlit](https://img.shields.io/badge/Streamlit-1.67-FF4B4B?logo=streamlit&logoColor=white)
-[![Live Demo](https://img.shields.io/badge/Live_Demo-open_app-2ea44f?logo=streamlit&logoColor=white)](https://dabbawala-q.streamlit.app/)
+[![CI](https://github.com/rajpatil1390/ml-journey/actions/workflows/ci.yml/badge.svg?event=pull_request)](https://github.com/rajpatil1390/ml-journey/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](../LICENSE)
 
-**Module 08: Reinforcement Learning**, part of [ML Journey](../README.md), our 10-day run through Microsoft's ML-For-Beginners where every module ships as a deployed app.
+**Module 08: Reinforcement Learning**, part of [ML Journey](../README.md), our 10-day run through Microsoft's ML-For-Beginners.
 
-The module has two tracks:
-
-- **Lesson track:** ML-For-Beginners [8-Reinforcement](https://github.com/microsoft/ML-For-Beginners/tree/main/8-Reinforcement), lessons 1–2. Notebook 01 is Peter and the wolf: a board, a random walk, policy evaluation, the reward function and Q-learning. Notebook 02 balances Gymnasium's CartPole with discretised Q-learning.
-- **India track:** Dabbawala Q. Our own 10 × 10 grid of south Mumbai streets with traffic jams, monsoon potholes and a chai tapri. Q-learning is compared with a shortest-path (BFS) agent, a random agent and the exact optimum, at three monsoon intensities. The app trains it live.
-
-## Live Demo
-
-**[Open the app](https://dabbawala-q.streamlit.app/)**
+### ▶ [Try the live app](https://dabbawala-q.streamlit.app/)
 
 ![Screenshot of Dabbawala Q at monsoon intensity 0.3: Q-learning delivers in 19.0 minutes on average, the map app (BFS) in 36.0 and random moves in 61.4; the emoji map shows the learned route in taxi yellow along the clear sea-face road, around the traffic jams and the potholes](screenshot.png)
 
 _Screenshot with the monsoon slider at p = 0.3, taken from the same code that runs on Streamlit Community Cloud._
 
-## Problem
+## Highlights
 
-Mumbai's dabbawalas deliver some 200,000 home-cooked lunches a day, famously on time. The last stretch, from the station to the office, is where minutes are lost: a jammed main road, or in the monsoon a flooded lane where one slip costs minutes. A map app that counts only moves sends the dabbawala straight into the jams. Which route is fastest depends on how heavy the rain is, and nobody hands him the odds. That makes it a **Reinforcement Learning** problem: there is no labelled data, only an agent that acts, gets a reward (here, minus the minutes spent) and has to discover by trial and error which action pays off in each state, including risks it can only feel on average.
+- **Reaches the optimum:** at every monsoon level tested, Q-learning picks the same route as value iteration, which knows the exact rules.
+- **Shortest is not fastest:** the shortest path takes 36.0 minutes through three jams; the learned route takes 15.0 when it is dry.
+- **The rain changes the policy:** nobody tells the agent the odds, yet from p = 0.2 on it switches to the dry sea-face road.
+- **Seed variance reported:** results over 10 seeds for the dabbawala and 3 for CartPole, including the CartPole seed that missed the threshold.
+
+## How it works
+
+```mermaid
+flowchart LR
+    AG["Agent<br/>the dabbawala"] -->|"action: up, down, left, right"| EN["Environment<br/>10 × 10 Mumbai grid"]
+    EN -->|"new state: cell + had chai or not"| AG
+    EN -->|"reward: minus the minutes"| AG
+    AG --> Q["Q-table<br/>200 states × 4 actions"]
+    Q -->|"2,000 training trips"| AG
+    Q --> APP["Streamlit app<br/>loads or trains the table live,<br/>shows the learned route"]
+```
+
+## Problem and why it matters
+
+Mumbai's dabbawalas deliver some 200,000 home-cooked lunches a day, famously on time. On the last stretch, from the station to the office, the fastest route depends on jams and on how heavy the rain is, and nobody hands the dabbawala the odds. That makes it a **Reinforcement Learning** problem: no labelled data, only an agent that acts, gets a reward (here, minus the minutes spent) and discovers by trial and error which action pays off.
 
 ## Dataset
 
@@ -35,10 +49,17 @@ Mumbai's dabbawalas deliver some 200,000 home-cooked lunches a day, famously on 
 | **Provided by** | Microsoft [ML-For-Beginners](https://github.com/microsoft/ML-For-Beginners/tree/main/8-Reinforcement) (MIT License): the lessons and the Peter and wolf idea |
 | **Size** | Dabbawala Q: 200 states (100 cells × chai yes/no) × 4 actions; 2,000 training trips per Q-table. Peter: 64 cells × 4 actions, 5,000 epochs. CartPole: 4 continuous values, cut into up to 72 states; 500 episodes |
 | **Target** | none: the agent maximises its total reward |
+| **In this repo?** | Nothing to download: all experience is simulated. The trained Q-tables are in `models/` |
 
 Dataset and lesson material credited to the [ML-For-Beginners](https://github.com/microsoft/ML-For-Beginners) curriculum by Microsoft.
 
 ## Approach
+
+| | Lesson track | India track |
+|---|---|---|
+| **What** | ML-For-Beginners [8-Reinforcement](https://github.com/microsoft/ML-For-Beginners/tree/main/8-Reinforcement), lessons 1–2: Peter and the wolf, and Gymnasium's CartPole | Our own 10 × 10 grid of south Mumbai streets with traffic jams, monsoon potholes and a chai tapri |
+| **Agents compared** | Random against Q-learning | Q-learning, BFS shortest path, BFS avoiding jams, random moves, value iteration |
+| **In the app** | Not used | Trained live, at any monsoon intensity |
 
 **The map.** Churchgate station 🚉 (left) to the office 🏢 (right), with buildings in between. Three streets lead there: the **main road** (9 moves, three 🚦 traffic jams), the **pothole lane** (15 moves, four 🌧️ potholes and a ☕ chai tapri) and the **sea-face road** (19 moves, always clear). A cross street links them. The **monsoon intensity p** is the chance of slipping in a pothole.
 
@@ -57,6 +78,9 @@ Dataset and lesson material credited to the [ML-For-Beginners](https://github.co
 
 The state is the cell plus one bit: has he had his chai yet? Without it, a repeatable chai bonus would teach him to walk circles around the tapri.
 
+<details>
+<summary><b>India track, step by step</b></summary>
+
 **India track** (`notebooks/03_dabbawala_q.ipynb`, code in `src/`):
 
 1. **Q-learning with epsilon-greedy** (`src/qlearning.py`). The Q-table holds, for each state and move, the reward expected from there on. After every move: Q(s, a) ← Q(s, a) + α · (r + γ · max Q(s′) − Q(s, a)).
@@ -67,14 +91,21 @@ The state is the cell plus one bit: has he had his chai yet? Without it, a repea
 3. **Evaluate:** 2,000 training trips per Q-table (seed 0), then 500 test trips per agent without exploring, at p = 0, 0.1 and 0.3. The measures are average delivery minutes (a late trip counts the minutes it had used when the deadline stopped it) and the share delivered on time. Then come a sweep over p from 0 to 0.5, 10 seeds per training length, and one-at-a-time changes of α, γ and ε.
 4. **Ship:** the three Q-tables and their training logs are saved to `models/q_tables.npz`, with `models/model_card.json`. `app.py` loads them when its sliders match (p = 0, 0.1 or 0.3 with 2,000 trips), and trains live with `@st.cache_data` for any other setting. Training is deterministic and takes about 0.1 s, and a test checks that a fresh run reproduces the saved tables.
 
-**Lesson track.**
+</details>
+
+<details>
+<summary><b>Lesson track, step by step</b></summary>
 
 - **Notebook 01 (lesson 1, Peter and the wolf):** our own board (`src/peter_board.py`), a random-walk policy and its evaluation over 100 walks, the lesson's reward function (−0.1 per move, +10 apple, −10 water or wolf), and Q-learning with the Bellman update. Actions are sampled in proportion to Q as in the lesson; γ = 0.5. The learned policy is evaluated strictly (best action) and probabilistically.
 - **Notebook 02 (lesson 2, CartPole):** Gymnasium's CartPole-v1, the lesson's discretisation (divide and truncate) and our own bins (6 for the pole angle, 12 for its angular velocity, cart position and speed ignored), epsilon-greedy Q-learning for 500 episodes, a training curve and the average reward.
 
+</details>
+
 ## Results
 
-**India track: average delivery time in minutes** (500 test trips per agent; every agent except random is on time in 100% of trips):
+### India track: average delivery time in minutes
+
+500 test trips per agent; every agent except random is on time in 100% of trips.
 
 | Agent | p = 0 (dry) | p = 0.1 | p = 0.3 (heavy rain) | Notes |
 |---|---|---|---|---|
@@ -98,7 +129,7 @@ The state is the cell plus one bit: has he had his chai yet? Without it, a repea
   p = 0.1 is the hardest case: the lane (18.2 min) and the sea face (19 min) are close, so a few unlucky slips during training can tip the choice.
 - **The knobs** (p = 0.1, 2,000 trips, mean over 10 seeds; default 18.4 min, 100% on time): α = 0.01 learns nothing in time (60.0 min, 0% on time); α = 0.5 gets 20.6 min; γ = 0.5 is short-sighted (27.2 min, 80% on time); γ = 0.99 gets 18.3 min; a constant ε = 0.5 gets 22.5 min. ε fixed at 0.05 still works (18.7 min): the table starts at 0 and every real move costs at least −1, so untried moves always look best and get tried anyway.
 
-**Lesson track.**
+### Lesson track
 
 | Model | Metric | Score | Notes |
 |---|---|---|---|
@@ -111,11 +142,27 @@ The state is the cell plus one bit: has he had his chai yet? Without it, a repea
 
 **Why CartPole seed 0 reached only 183 (solved = 195):** the discretisation is coarse: our bins ignore the cart's position, so the pole stays up but the cart drifts off the track in all 100 test episodes; 500 episodes is also short training, but 1,000 and 2,000 episodes with the same bins did not fix it (112 and 134 in a side check outside the notebook).
 
-**Compared with the `/solution` notebooks.** The full tables are at the end of notebooks 01 and 02 ("Differences vs official solution"). The real differences:
+<details>
+<summary><b>Compared with the official solution notebooks</b></summary>
+
+The full tables are at the end of notebooks 01 and 02 ("Differences vs official solution"). The real differences:
+
 - **Lesson 1:** `np.float` makes the solution fail on NumPy 2.4. Its training loop ends an episode only when Peter dies, so he can collect the same apple again and again, and the `break` comes before the Q update, so the −10 for water or the wolf never reaches the table. Its α = exp(−n/3000) uses the step inside the episode, so α stays near 1. We end at the apple, learn the final move, decay α per epoch, and cap `walk()` at 100 steps (the lesson's Task 1).
 - **Lesson 2:** the solution uses the old `gym` API (4-value `step()`) and `np.int`. Its ε means "exploit" (ε = 0.9). It bootstraps past a fallen pole, and `Qbest = Q` keeps a reference, not a copy, so the "best" table is the final one. It trains 100,000 episodes; we train 500 with bins focused on the pole, and test on 100 new episodes.
 
-### Limitations
+</details>
+
+## Key ML concepts
+
+| Concept | In one line | Learn more |
+|---|---|---|
+| Q-learning and the Q-table | Learn the long-term value of each move by trial and error | [Guide: module 08](../docs/ML_JOURNEY_GUIDE.md#module-08-dabbawala-q) |
+| Exploration and exploitation | Try new streets, or use the best known one | [Guide: module 08](../docs/ML_JOURNEY_GUIDE.md#module-08-dabbawala-q) |
+| BFS and value iteration | Shortest path, and the exact optimum as the answer key | [Guide: module 08](../docs/ML_JOURNEY_GUIDE.md#module-08-dabbawala-q) |
+| Hyperparameters (α, γ, ε) | Settings you choose before training | [Guide: key ideas](../docs/ML_JOURNEY_GUIDE.md#24-key-ideas) |
+| Reinforcement learning on the map of ML | How it differs from learning with labels | [Guide: ML types](../docs/ML_JOURNEY_GUIDE.md#23-the-map-of-ml-types) |
+
+## Limitations and honest notes
 
 - **A toy grid.** Ten by ten cells with three streets, hand-placed jams and potholes, and fixed tiles. Real Mumbai traffic changes by the minute and by the day; here a jam always costs exactly 9 minutes.
 - **Hand-made rewards.** The minutes, the +20 delivery bonus, the −20 late penalty and the +2 chai bonus are our choices, and the results depend on them. The chai bonus already makes the agent choose a slower route at p = 0.15. A different bonus would move the point where the route switches.
@@ -124,28 +171,50 @@ The state is the cell plus one bit: has he had his chai yet? Without it, a repea
 - **One seed by default.** The app and the saved tables use seed 0; at p = 0.1, 1 of 10 seeds does not find the best route after 2,000 trips.
 - **CartPole is not reliably solved.** Over three seeds the greedy average is 183, 500 and 500, so seed 0 misses the 195 threshold (the reason is under the lesson track results).
 
-## How to run locally
+## Tech stack
+
+| Area | Tools |
+|---|---|
+| Learning | NumPy (our own Q-learning, BFS and value iteration), Gymnasium (CartPole) |
+| App | Streamlit, Altair, pandas, Streamlit Community Cloud |
+| Notebooks | Jupyter, Matplotlib |
+
+## Run locally
 
 Requires Python 3.12.
+
+**Windows (PowerShell)**
+
+```powershell
+git clone https://github.com/rajpatil1390/ml-journey.git
+cd ml-journey
+python -m venv .venv
+.venv\Scripts\Activate.ps1
+pip install -r 08-reinforcement/requirements.txt
+streamlit run 08-reinforcement/app.py
+```
+
+**macOS / Linux (bash)**
 
 ```bash
 git clone https://github.com/rajpatil1390/ml-journey.git
 cd ml-journey
 python -m venv .venv
-.venv\Scripts\activate            # Windows
-# source .venv/bin/activate       # macOS / Linux
+source .venv/bin/activate
 pip install -r 08-reinforcement/requirements.txt
 streamlit run 08-reinforcement/app.py
 ```
 
-Tests need no browser and no network. `test_app.py` also runs the app with every remote connection blocked:
+**Rerun the notebooks:** also run `pip install -r requirements-dev.txt`, then run the notebooks in `08-reinforcement/notebooks/` top to bottom with the virtual environment active. Notebook 03 rewrites `08-reinforcement/models/`; notebooks 01 and 02 write nothing.
+
+### Tests
+
+They need no browser and no network. `test_app.py` also runs the app with every remote connection blocked. The same commands work in PowerShell and bash:
 
 ```bash
 python 08-reinforcement/tests/test_src.py
 python 08-reinforcement/tests/test_app.py
 ```
-
-To rerun the notebooks, also run `pip install -r requirements-dev.txt`, then run the notebooks in `08-reinforcement/notebooks/` top to bottom with the virtual environment active. Notebook 03 rewrites `08-reinforcement/models/`; notebooks 01 and 02 write nothing.
 
 ## Project structure
 
@@ -170,14 +239,10 @@ To rerun the notebooks, also run `pip install -r requirements-dev.txt`, then run
 - **Exploration is more than ε.** Starting the Q-table at 0 when every move costs −1 makes untried moves look best, so even ε = 0.05 explored the map. The lesson's CartPole has no such push, so there ε has to do all the exploring.
 - **Read the official code critically.** The lesson 1 solution never learns from the move that kills Peter, and the lesson 2 solution's "best" Q-table is just a second name for the final one. Both run without an error, so only reading the code shows it.
 
-## Author
+## Credits
 
-[Raj Patil](https://github.com/rajpatil1390)
-
-## Reviewer
-
-Reviewed by [Bhavesh Patil](https://github.com/bhaveshvinodpatil20). Every change to this repo goes through a pull request approved by the partner.
-
-## Acknowledgements
-
-Curriculum, lesson structure and the Peter and the wolf idea: [Microsoft ML-For-Beginners](https://github.com/microsoft/ML-For-Beginners) (MIT License); the lesson's `rlboard.py` by Dmitry Soshnikov was the model for our own board. CartPole: [Gymnasium](https://gymnasium.farama.org) by the Farama Foundation (MIT). The dabbawala map, rewards and code in this module are our own; we compared them with the lesson's `/solution` afterwards.
+- **Curriculum, lesson structure and the Peter and the wolf idea:** [Microsoft ML-For-Beginners](https://github.com/microsoft/ML-For-Beginners) (MIT License); the lesson's `rlboard.py` by Dmitry Soshnikov was the model for our own board.
+- **CartPole:** [Gymnasium](https://gymnasium.farama.org) by the Farama Foundation (MIT).
+- **Code:** the dabbawala map, rewards and code in this module are our own; we compared them with the lesson's `/solution` afterwards.
+- **Author:** [Raj Patil](https://github.com/rajpatil1390)
+- Built with [Bhavesh Patil](https://github.com/bhaveshvinodpatil20) (pair programming)
