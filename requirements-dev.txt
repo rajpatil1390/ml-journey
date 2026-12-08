@@ -4,6 +4,8 @@ ruff==0.17.6
 jupyterlab==4.6.6
 ipykernel==7.4.0
 
-# Visual guide (docs/visual/build.py). Needs an installed Edge or Chrome.
+# Visual guide (docs/visual/build.py) and handbook (docs/handbook/build_handbook.py).
+# Need an installed Edge or Chrome. The handbook also needs scikit-learn and pandas.
 playwright==1.65.3
 qrcode==8.2
+pypdfium2==5.15.2
