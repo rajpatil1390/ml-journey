@@ -1,0 +1,20 @@
+# Nyay Lens theme: navy text, surfaces and sidebar with gold accents, on a warm off-white page.
+# Streamlit reads this file because it sits next to app.py, also when the app is started from the
+# repo root (`streamlit run 09-real-world/app.py`, as Streamlit Community Cloud does).
+[theme]
+base = "light"
+primaryColor = "#946B00"
+backgroundColor = "#FFFDF7"
+secondaryBackgroundColor = "#EEF2F9"
+textColor = "#0F2747"
+borderColor = "#CBD5E6"
+linkColor = "#24559A"
+chartCategoricalColors = ["#24559A", "#B8860B", "#1B8A6B"]
+
+# Navy sidebar with white text and gold links.
+[theme.sidebar]
+backgroundColor = "#0F2747"
+secondaryBackgroundColor = "#1E3B66"
+textColor = "#FFFFFF"
+borderColor = "#3B5680"
+linkColor = "#F2C14E"
