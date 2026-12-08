@@ -424,7 +424,7 @@ Many fields suit several crops, and the farmer knows things the model does not, 
 
 ### Module 04: Desi Dish Detective
 
-*Classification · Owner: Raj*
+*Classification · Owner: Raj · Built with Bhavesh Patil (pair programming)*
 
 #### The problem
 
