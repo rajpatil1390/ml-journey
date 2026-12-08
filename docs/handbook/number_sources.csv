@@ -20,7 +20,7 @@ glance,06,label,,,06
 glance,07,label,,,07
 glance,08,label,,,08
 glance,09,label,,,09
-glance,01,result,README.md,line 38,And module 01?
+glance,01,result,README.md,line 36,And module 01?
 glance,02,result,01-intro/README.md,line 3,"It holds our notes on the four introduction lessons. It has no app, so the projects start "
 glance,01,label,,,Source: README.md and 01-intro/README.md2
 glance,2,label,,,Source: README.md and 01-intro/README.md2
@@ -92,7 +92,7 @@ A05,6,label,,,Source: 05-clustering/README.md and models/mood_card.json6
 A06,06,label,,,Part A: OverviewModule 06
 A06,0.596,result,06-nlp/README.md,line 22,0.596
 A06,0.709,result,06-nlp/README.md,line 22,0.709
-A06,"189,856",result,06-nlp/README.md,line 22,"Macro-F1, from a fixed word list (VADER) to our trained model189,856 product reviews, 5-fo"
+A06,"189,856",result,06-nlp/README.md,line 135,"Macro-F1, from a fixed word list (VADER) to our trained model189,856 product reviews, 5-fo"
 A06,5,result,06-nlp/README.md,line 115,"Macro-F1, from a fixed word list (VADER) to our trained model189,856 product reviews, 5-fo"
 A06,0,axis,,,0
 A06,0.5,axis,,,0.5
@@ -678,7 +678,7 @@ foundations-5,17,label,,,"Source: docs/ML_JOURNEY_GUIDE.md, section 2.517"
 06-results,78.1%,result,06-nlp/README.md,line 54,“Why macro-F1 and not accuracy?” Because 78.1% of the reviews are positive. VADER beats lo
 06-results,0.817,result,06-nlp/README.md,line 130,“Why macro-F1 and not accuracy?” Because 78.1% of the reviews are positive. VADER beats lo
 06-results,0.786,result,06-nlp/README.md,line 131,“Why macro-F1 and not accuracy?” Because 78.1% of the reviews are positive. VADER beats lo
-06-results,0.596,result,06-nlp/README.md,line 22,“Why macro-F1 and not accuracy?” Because 78.1% of the reviews are positive. VADER beats lo
+06-results,0.596,result,06-nlp/README.md,line 135,“Why macro-F1 and not accuracy?” Because 78.1% of the reviews are positive. VADER beats lo
 06-results,0.670,result,06-nlp/README.md,line 131,“Why macro-F1 and not accuracy?” Because 78.1% of the reviews are positive. VADER beats lo
 06-results,06,label,,,"Source: 06-nlp/README.md, Results32"
 06-results,32,label,,,"Source: 06-nlp/README.md, Results32"
