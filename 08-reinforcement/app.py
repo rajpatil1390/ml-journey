@@ -151,7 +151,8 @@ results = compare_agents(monsoon, episodes)
 minutes = results.set_index("agent")["avg minutes"]
 trip = sample_trip(monsoon, episodes)
 
-st.sidebar.caption(f"Q-table {source}.")
+# Not a caption: Streamlit fades those, which is hard to read on the black sidebar.
+st.sidebar.markdown(f"Q-table {source}.")
 
 # Full width, because st.metric cuts long text off ("sea-face ro…").
 st.markdown(f"#### Learned route: {route_name(trip.path)}")

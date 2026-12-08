@@ -43,7 +43,7 @@ def learned_route(at: AppTest) -> str:
 
 
 def sidebar_text(at: AppTest) -> str:
-    return " ".join(caption.value for caption in at.sidebar.caption)
+    return " ".join(markdown.value for markdown in at.sidebar.markdown)
 
 
 def test_default_view_loads_the_saved_q_table():
@@ -114,6 +114,17 @@ def test_route_name_is_never_in_a_card_that_cuts_it_off():
         check(at.run())
         assert [m.value for m in at.metric if not m.value.endswith(" min")] == []
         assert learned_route(at) == route
+
+
+def test_q_table_note_is_normal_text_not_a_faded_caption():
+    """Streamlit fades captions: our yellow became dark olive on the black sidebar."""
+    at = run_app()
+    assert not at.sidebar.caption
+    assert "Q-table loaded from" in sidebar_text(at)
+    at.slider(key="episodes").set_value(1500)
+    check(at.run())
+    assert not at.sidebar.caption
+    assert "Q-table trained live in" in sidebar_text(at)
 
 
 def test_compare_tab_lists_every_agent():
