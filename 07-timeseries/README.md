@@ -23,7 +23,6 @@ _Screenshot of the Lockdown impact tab for All India, taken from the same code t
 - **A broken dataset exposed:** 502 of 503 days in a public Kaggle file are real, but only 3 date labels are right. We switched to the official grid reports.
 - **Lockdown impact with an honest range:** an estimated −15.8% for All India (90% interval −19.3% to −8.3%), 25 March – 30 June 2020.
 - **The method was tested first:** a placebo test on 24 windows in 2019, when nothing special happened, gave the correction and the interval.
-- **Every model faces a naive baseline:** SARIMA is best in 16 of 34 states, and for All India it is only just ahead.
 
 ## How it works
 
@@ -41,67 +40,17 @@ flowchart TD
     D --> A
 ```
 
-## Problem and why it matters
+The ideas behind it, in simple English: [the guide's chapter on this module](../docs/ML_JOURNEY_GUIDE.md#module-07-urja-drishti).
+
+<details>
+<summary><b>The problem and why it matters</b></summary>
 
 India's grid operator has to match supply and demand every day, state by state, so it needs good short-term forecasts. In spring 2020 the COVID-19 lockdown shut factories, offices and shops almost overnight. **How much electricity did India not use, and where?** Nobody can measure a 2020 without the lockdown, so we forecast it from the years before and compare it with what happened.
 
-## Dataset
-
-| | Lesson track | India track |
-|---|---|---|
-| **Dataset** | Hourly electricity load and temperature, 2012–2014: `data/energy.csv` | Daily energy met per state, 2017–2021: `data/india_energy_met_2017_2021.csv` |
-| **Origin** | GEFCom2014, the Global Energy Forecasting Competition 2014 | Grid-India (POSOCO) Daily Power Supply Position reports, collated into a CSV by [Robbie Andrew](https://robbieandrew.github.io/india/) |
-| **Provided by** | Microsoft [ML-For-Beginners](https://github.com/microsoft/ML-For-Beginners/tree/main/7-TimeSeries) (MIT License), copied unchanged | `python -m src.download`; the raw download stays git-ignored in `data/raw/` |
-| **Size** | 26,304 hours × 2 columns, no missing hours | 63,841 rows × 3 columns (date, state, energy met in MU): 34 states and UTs plus the All India total, 1,826 days |
-| **Target** | hourly load | daily energy met (MU) per state |
-| **In this repo?** | Yes | Yes, a small slice with three columns |
-
-**What "energy met" means.** The electricity a state actually received in a day, in **MU** (million units): 1 unit = 1 kWh, so 1 MU = 1 GWh. **All India** is the report's own national total. The 34 states add up to 97.8% of it; the rest is the Damodar Valley Corporation (DVC), railways and bulk consumers. On 10 June 2019 there is no report at all, and on 30 September 2020 only All India was reported. A few states also have a single zero. The loader fills these 1–3 days per state by interpolation in time.
-
-**Licences and terms.**
-
-- **Grid-India data:** the source page and its GitHub repository state **no licence**. The only stated term is a suggested citation, which we follow under [Credits](#credits). The numbers come from Grid-India's public daily reports. We commit only a small slice with three columns.
-- **Kaggle file:** CC0: Public Domain.
-- **Lesson data:** comes with the MIT-licensed curriculum.
-
-### Data quality investigation
-
-We started with the Kaggle dataset [Power Consumption In India (2019-2020)](https://www.kaggle.com/datasets/twinkle0705/state-wise-power-consumption-in-india) by twinkle0705 (file `long_data_.csv`, CC0: Public Domain). **Its weeks are real but shuffled, so we did not use it for modelling.** Both files come from the same daily reports, so for every Kaggle day we searched Grid-India for the day with the closest 33 state values (`match_to_reference` in `src/data.py`):
-
-| Check | Result |
-|---|---|
-| Kaggle days that match a Grid-India day exactly (all 33 states) | **502 of 503** |
-| Kaggle date labels that equal the true date | **3 of 503** |
-| True dates covered | 7 Jan 2019 – 23 May 2020: 495 distinct days, 8 of them repeated |
-| Runs of consecutive true days | 70 runs of 7 days, 2 of 6 and 1 of 1: real Monday–Sunday weeks |
-
-**What happened.** The file is made of real weeks in a shuffled order. The date labels were then written in sequence over them, so a label says nothing about the numbers in its row.
-
-<details>
-<summary><b>The red flags, examples and why we switched</b></summary>
-
-The Kaggle file has 16,599 rows: 33 states × 503 days, with the columns `States, Regions, latitude, longitude, Dates, Usage`. Its page says it covers early January 2019 to late May 2020. Before modelling, we checked the dates (`notebooks/02_urja_drishti.ipynb`, section 1).
-
-**Red flags**
-
-1. **Dates past the end of the data.** The labels run from 2 January 2019 to **5 December 2020**, seven months past the dataset's own description.
-2. **Lockdown-level weeks labelled 2019.** India's lockdown began on 25 March 2020. During it, Delhi used about 45 MU a day and Maharashtra under 380 MU. The file has 14 days that low, and 11 of them carry 2019 labels. One example is the week labelled 30 January to 6 February 2019: Delhi 42–45 MU, Maharashtra 344–378 MU.
-3. **Punjab's paddy-season level in "March 2019".** Punjab's demand more than doubles from mid-June to September, when farmers pump water for rice. The week the file labels 8–14 March 2019 averages **255 MU a day**. Grid-India's real March 2019 averages 115 MU and July 2019 averages 234 MU.
-
-**Examples**
-
-| Week as labelled in the file | Its true dates | What it is |
-|---|---|---|
-| 30 Jan – 6 Feb 2019 | 29 Mar – 4 Apr 2020 | the first full week of the lockdown |
-| 8 – 14 Mar 2019 | 26 Aug – 1 Sep 2019 | Punjab's paddy season |
-| 26 May – 2 Jun 2019 | 22 – 28 Mar 2020 | the Janata curfew and the start of the lockdown |
-| 2 – 8 Jan 2019 (the first rows) | 30 Dec 2019 – 5 Jan 2020 | a week from the next winter |
-
-**Why we switched.** With shuffled weeks, every date-based result would be wrong: the weekly and yearly patterns, the forecasts and the lockdown estimate. Rebuilding the order from the numbers alone isn't reliable either, because a February 2019 week looks much like a February 2020 week. So the India track uses Grid-India's daily reports, which have correct dates and cover 2017–2021, enough years to learn the yearly cycle and to show the recovery. The Kaggle CSV stays in `data/` unchanged, only to reproduce this check.
-
 </details>
 
-## Approach
+<details>
+<summary><b>Approach, step by step</b></summary>
 
 | | Lesson track | India track |
 |---|---|---|
@@ -167,6 +116,8 @@ The Kaggle file has 16,599 rows: 33 states × 503 days, with the columns `States
 
 </details>
 
+</details>
+
 ## Results
 
 Every number below is printed by the notebooks and comes from the files in `models/`.
@@ -229,6 +180,9 @@ What the pattern says:
 
 **Recovery:** All India demand was back above the same month of 2019 from September 2020 (+4.6%), and stayed above it for most of 2021. The exception is May–June 2021, during the second COVID-19 wave (−9.1% in May).
 
+<details>
+<summary><b>More results: Lesson track</b></summary>
+
 ### Lesson track: hourly load, 30–31 December 2014
 
 | Model | Scored on | MAPE | Official solution |
@@ -258,17 +212,9 @@ The full table is at the end of notebook 01.
 
 </details>
 
-## Key ML concepts
+</details>
 
-| Concept | In one line | Learn more |
-|---|---|---|
-| SARIMA and SVR | Forecast from past values and the season, or from lags and the calendar | [Guide: module 07](../docs/ML_JOURNEY_GUIDE.md#module-07-urja-drishti) |
-| Walk-forward validation | Train on the past, test on the future, step forward | [Guide: module 07](../docs/ML_JOURNEY_GUIDE.md#module-07-urja-drishti) |
-| Counterfactual and placebo test | Estimate what would have happened, after testing the method | [Guide: module 07](../docs/ML_JOURNEY_GUIDE.md#module-07-urja-drishti) |
-| Baselines | Simple forecasts that every model has to beat | [Guide: key ideas](../docs/ML_JOURNEY_GUIDE.md#24-key-ideas) |
-| MAPE and RMSE | The average miss in percent, and in MU | [Guide: metrics](../docs/ML_JOURNEY_GUIDE.md#25-metrics-cheat-sheet) |
-
-## Limitations and honest notes
+## Limitations
 
 - **Short history.** The counterfactual learns the yearly cycle from just over three years (2017 to mid-March 2020). One unusual year weighs a lot: 2019 had weak growth (+1.3%) and a long, wet monsoon, which is why the method over-forecast by 2.4% in the placebo test.
 - **A one-off shock.** The lockdown happened once, so there is no second lockdown to check the method against. The placebo test only shows how the method behaves when *nothing* happens.
@@ -277,13 +223,73 @@ The full table is at the end of notebook 01.
 - **Short-term forecasts** were compared over 9 weeks of a calm period. In bumpier periods the ranking can change, as the SVR's validation result shows.
 - **States are not the whole grid.** The 34 states and UTs are 97.8% of All India; DVC, railways and bulk consumers are left out of the per-state view.
 
-## Tech stack
+## Lessons learned
 
-| Area | Tools |
+- **Check the dates before anything else.** The Kaggle file looked fine and had a free licence, but its weeks were shuffled. Only a comparison with the official reports showed it: 502 of 503 days were real, yet only 3 labels were right. In time series, the dates are the data.
+- **A forecast needs a baseline next to it.** The lesson's 0.56% MAPE sounds great, and it is: the naive forecast is 3.4%. In India's calm early 2020, "next Monday = last Monday" was almost as good as SARIMA.
+- **Stationarity is something you test, not assume.** ADF and KPSS showed why SARIMA needs d = 1 and a weekly season, and why the SVR works better on week-over-week changes than on raw levels.
+- **A counterfactual has to prove itself on placebo periods first.** Running the method on 2019, when nothing happened, showed that it over-forecasts by about 2.4%. That gave us the correction and an honest interval instead of a single, overconfident number.
+
+## Data and licence
+
+| | Lesson track | India track |
+|---|---|---|
+| **Dataset** | Hourly electricity load and temperature, 2012–2014: `data/energy.csv` | Daily energy met per state, 2017–2021: `data/india_energy_met_2017_2021.csv` |
+| **Origin** | GEFCom2014, the Global Energy Forecasting Competition 2014 | Grid-India (POSOCO) Daily Power Supply Position reports, collated into a CSV by [Robbie Andrew](https://robbieandrew.github.io/india/) |
+| **Provided by** | Microsoft [ML-For-Beginners](https://github.com/microsoft/ML-For-Beginners/tree/main/7-TimeSeries) (MIT License), copied unchanged | `python -m src.download`; the raw download stays git-ignored in `data/raw/` |
+| **Size** | 26,304 hours × 2 columns, no missing hours | 63,841 rows × 3 columns (date, state, energy met in MU): 34 states and UTs plus the All India total, 1,826 days |
+| **Target** | hourly load | daily energy met (MU) per state |
+| **In this repo?** | Yes | Yes, a small slice with three columns |
+
+**What "energy met" means.** The electricity a state actually received in a day, in **MU** (million units): 1 unit = 1 kWh, so 1 MU = 1 GWh. **All India** is the report's own national total. The 34 states add up to 97.8% of it; the rest is the Damodar Valley Corporation (DVC), railways and bulk consumers. On 10 June 2019 there is no report at all, and on 30 September 2020 only All India was reported. A few states also have a single zero. The loader fills these 1–3 days per state by interpolation in time.
+
+**Licences and terms.**
+
+- **Grid-India data:** the source page and its GitHub repository state **no licence**. The only stated term is a suggested citation, which we follow under [Credits](#credits). The numbers come from Grid-India's public daily reports. We commit only a small slice with three columns.
+- **Kaggle file:** CC0: Public Domain.
+- **Lesson data:** comes with the MIT-licensed curriculum.
+
+<details>
+<summary><b>Data quality investigation</b></summary>
+
+We started with the Kaggle dataset [Power Consumption In India (2019-2020)](https://www.kaggle.com/datasets/twinkle0705/state-wise-power-consumption-in-india) by twinkle0705 (file `long_data_.csv`, CC0: Public Domain). **Its weeks are real but shuffled, so we did not use it for modelling.** Both files come from the same daily reports, so for every Kaggle day we searched Grid-India for the day with the closest 33 state values (`match_to_reference` in `src/data.py`):
+
+| Check | Result |
 |---|---|
-| Models and data | statsmodels, scikit-learn, pandas, NumPy |
-| App | Streamlit, Altair, Streamlit Community Cloud |
-| Notebooks | Jupyter, Matplotlib |
+| Kaggle days that match a Grid-India day exactly (all 33 states) | **502 of 503** |
+| Kaggle date labels that equal the true date | **3 of 503** |
+| True dates covered | 7 Jan 2019 – 23 May 2020: 495 distinct days, 8 of them repeated |
+| Runs of consecutive true days | 70 runs of 7 days, 2 of 6 and 1 of 1: real Monday–Sunday weeks |
+
+**What happened.** The file is made of real weeks in a shuffled order. The date labels were then written in sequence over them, so a label says nothing about the numbers in its row.
+
+<details>
+<summary><b>The red flags, examples and why we switched</b></summary>
+
+The Kaggle file has 16,599 rows: 33 states × 503 days, with the columns `States, Regions, latitude, longitude, Dates, Usage`. Its page says it covers early January 2019 to late May 2020. Before modelling, we checked the dates (`notebooks/02_urja_drishti.ipynb`, section 1).
+
+**Red flags**
+
+1. **Dates past the end of the data.** The labels run from 2 January 2019 to **5 December 2020**, seven months past the dataset's own description.
+2. **Lockdown-level weeks labelled 2019.** India's lockdown began on 25 March 2020. During it, Delhi used about 45 MU a day and Maharashtra under 380 MU. The file has 14 days that low, and 11 of them carry 2019 labels. One example is the week labelled 30 January to 6 February 2019: Delhi 42–45 MU, Maharashtra 344–378 MU.
+3. **Punjab's paddy-season level in "March 2019".** Punjab's demand more than doubles from mid-June to September, when farmers pump water for rice. The week the file labels 8–14 March 2019 averages **255 MU a day**. Grid-India's real March 2019 averages 115 MU and July 2019 averages 234 MU.
+
+**Examples**
+
+| Week as labelled in the file | Its true dates | What it is |
+|---|---|---|
+| 30 Jan – 6 Feb 2019 | 29 Mar – 4 Apr 2020 | the first full week of the lockdown |
+| 8 – 14 Mar 2019 | 26 Aug – 1 Sep 2019 | Punjab's paddy season |
+| 26 May – 2 Jun 2019 | 22 – 28 Mar 2020 | the Janata curfew and the start of the lockdown |
+| 2 – 8 Jan 2019 (the first rows) | 30 Dec 2019 – 5 Jan 2020 | a week from the next winter |
+
+**Why we switched.** With shuffled weeks, every date-based result would be wrong: the weekly and yearly patterns, the forecasts and the lockdown estimate. Rebuilding the order from the numbers alone isn't reliable either, because a February 2019 week looks much like a February 2020 week. So the India track uses Grid-India's daily reports, which have correct dates and cover 2017–2021, enough years to learn the yearly cycle and to show the recovery. The Kaggle CSV stays in `data/` unchanged, only to reproduce this check.
+
+</details>
+
+</details>
+
+The code is under the [MIT License](../LICENSE).
 
 ## Run locally
 
@@ -351,12 +357,25 @@ python 07-timeseries/tests/test_app.py
 └── tests/             # unit tests for src/, AppTest tests for app.py
 ```
 
-## What I learned
+<details>
+<summary><b>Tech stack</b></summary>
 
-- **Check the dates before anything else.** The Kaggle file looked fine and had a free licence, but its weeks were shuffled. Only a comparison with the official reports showed it: 502 of 503 days were real, yet only 3 labels were right. In time series, the dates are the data.
-- **A forecast needs a baseline next to it.** The lesson's 0.56% MAPE sounds great, and it is: the naive forecast is 3.4%. In India's calm early 2020, "next Monday = last Monday" was almost as good as SARIMA.
-- **Stationarity is something you test, not assume.** ADF and KPSS showed why SARIMA needs d = 1 and a weekly season, and why the SVR works better on week-over-week changes than on raw levels.
-- **A counterfactual has to prove itself on placebo periods first.** Running the method on 2019, when nothing happened, showed that it over-forecasts by about 2.4%. That gave us the correction and an honest interval instead of a single, overconfident number.
+| Area | Tools |
+|---|---|
+| Models and data | statsmodels, scikit-learn, pandas, NumPy |
+| App | Streamlit, Altair, Streamlit Community Cloud |
+| Notebooks | Jupyter, Matplotlib |
+
+</details>
+
+## Team
+
+| | |
+|---|---|
+| **Built by** | [Bhavesh Patil](https://github.com/bhaveshvinodpatil20) |
+| **Pair-programmed with and reviewed by** | [Raj Patil](https://github.com/rajpatil1390) |
+
+Every change went through a pull request with a review and green CI: [how we work](../CONTRIBUTING.md).
 
 ## Credits
 
@@ -364,5 +383,3 @@ python 07-timeseries/tests/test_app.py
 - **India data:** Grid-India (formerly POSOCO), Daily Power Supply Position reports, collated by Robbie Andrew. As the source page suggests: Andrew, R. (2026): "Indian Energy and Emissions Data", available at: https://robbieandrew.github.io/india/ (accessed: 1 December 2026). The data were originally collated for Andrew, R. 2020: "Timely estimates of India's annual and monthly fossil CO₂ emissions", *Earth System Science Data* 12, 2411–2421, [doi:10.5194/essd-12-2411-2020](https://doi.org/10.5194/essd-12-2411-2020).
 - **First source examined:** [Power Consumption In India (2019-2020)](https://www.kaggle.com/datasets/twinkle0705/state-wise-power-consumption-in-india) by twinkle0705 on Kaggle (CC0: Public Domain). Its date problem is described above.
 - **Code:** our own; we compared it with the lesson's `/solution` afterwards.
-- **Author:** [Bhavesh Patil](https://github.com/bhaveshvinodpatil20)
-- Built with [Raj Patil](https://github.com/rajpatil1390) (pair programming)

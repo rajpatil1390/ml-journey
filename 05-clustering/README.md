@@ -23,7 +23,6 @@ _Screenshot of the Streamlit app running locally._
 - **k = 5 backed by three signals:** the elbow, the best silhouette of k = 2–10 (0.225), and stability across ten random seeds (worst ARI 0.94).
 - **A flattering score explained:** the lesson's silhouette of 0.547 comes from one unscaled column; scaled, the honest score is 0.22.
 - **Data traps found:** Spotify's "release date" is often a re-issue date, so *Lag Ja Gale* (1964) is dated 2018.
-- **Copyright respected:** the dataset is labelled CC0, but the lyrics are not the uploader's to give, so we removed that column.
 
 ## How it works
 
@@ -41,53 +40,17 @@ flowchart LR
     P --> A
 ```
 
-## Problem and why it matters
+The ideas behind it, in simple English: [the guide's chapter on this module](../docs/ML_JOURNEY_GUIDE.md#module-05-lata-sur-sangam).
+
+<details>
+<summary><b>The problem and why it matters</b></summary>
 
 Lata Mangeshkar sang for Hindi films for over seven decades. Can we sort her songs by **mood** using only numbers measured from the recordings? Nobody has labelled the songs, so there is no right answer to learn from: this is **clustering** (unsupervised learning). A listener can use the app to find songs like one they love, or songs that match a mood.
 
-## Dataset
-
-| | Lesson track | India track |
-|---|---|---|
-| **Dataset** | Nigerian songs: `data/nigerian-songs.csv` | [Lata Mangeshkar Songs on Spotify](https://www.kaggle.com/datasets/rprkh15/lata-mangeshkar-songs-on-spotify): `data/lata_mangeshkar_songs.csv` |
-| **Origin** | Scraped from Spotify, [shared on Kaggle](https://www.kaggle.com/sootersaalu/nigerian-songs-spotify), as credited by the lesson | Rahil Parikh on Kaggle, from Spotify; licence **CC0: Public Domain** |
-| **Provided by** | Microsoft [ML-For-Beginners](https://github.com/microsoft/ML-For-Beginners/tree/main/5-Clustering) (MIT License), copied unchanged | Kaggle; committed here **without its Lyrics column** (see below) |
-| **Size** | 530 songs × 16 columns; 286 after the lesson's filtering (three genres, popularity > 0) | 176 songs × 16 columns, no missing values |
-| **Target** | none (unsupervised); the genre is only used afterwards to check the clusters | none (unsupervised) |
-| **In this repo?** | Yes | Yes, without the lyrics |
-
-### What the audio features mean
-
-Spotify computes them from each recording with its own models:
-
-| Feature | Meaning | Range |
-|---|---|---|
-| danceability | how easy it is to dance to: a steady beat and rhythm | 0–1 |
-| energy | intensity and activity: fast, loud and busy feels energetic | 0–1 |
-| valence | how positive it sounds: high is happy or cheerful, low is sad or tense | 0–1 |
-| acousticness | how sure Spotify is that the recording is acoustic | 0–1 |
-| tempo | estimated speed in beats per minute | BPM |
-
-### Why the lyrics are not in this repo
-
-The Kaggle file also has a `Lyrics` column with the full words of every song. The dataset is labelled CC0, but song lyrics belong to their writers and music labels, and a CC0 tag on Kaggle can't give that right away. Clustering only uses the audio features, so we commit the CSV with every other column unchanged and the lyrics column removed.
-
-<details>
-<summary><b>Rebuild the CSV from a fresh download</b></summary>
-
-1. Download the dataset from its [Kaggle page](https://www.kaggle.com/datasets/rprkh15/lata-mangeshkar-songs-on-spotify) (Download button, free account).
-2. Save the CSV as `05-clustering/data/raw/lata_mangeshkar_songs.csv` (`data/raw/` is git-ignored).
-3. Inside `05-clustering/`, run `python -m src.data`. It writes `data/lata_mangeshkar_songs.csv` without lyrics.
-
 </details>
 
-### A trap in the dates
-
-`Release Date` is the date of the Spotify album, not of the song. Up to the mid-1980s it matches the film. From 1990 on, almost every row is a compilation or re-issue: *Lag Ja Gale* (1964) is dated 2018, *Pyar Hua Iqrar Hua* (1955) is dated 2020, and 27 of the 56 later rows say *From "&lt;film&gt;"* in the title.
-
-So songs dated 1990 or later share one bucket, **"1990+ (mostly re-issues)"**, instead of a decade. One song is in the data twice: *Lag Ja Gale Se Phir* and its re-issue have almost identical features.
-
-## Approach
+<details>
+<summary><b>Approach, step by step</b></summary>
 
 | | Lesson track | India track |
 |---|---|---|
@@ -135,6 +98,8 @@ So songs dated 1990 or later share one bucket, **"1990+ (mostly re-issues)"**, i
 7. **Second opinion:** agglomerative clustering (Ward) with the same k, compared by silhouette and ARI.
 8. **PCA** to 2-D for the map, and the **share of each mood per era**.
 9. **Ship:** the scaler, K-Means model and PCA saved with joblib to `models/`, plus `mood_card.json` (mood names, scores, scikit-learn version). `app.py` loads them with `@st.cache_resource`.
+
+</details>
 
 </details>
 
@@ -237,6 +202,9 @@ In this sample, the 1960s are the most upbeat and lilting decade, the 1970s turn
 
 **PCA:** two axes keep 55% of the spread (28% + 27%). PC1 is mostly danceability and valence, PC2 mostly energy against acousticness. Tempo barely shows, so the lilting and slow-romantic songs overlap on the map although K-Means keeps them apart in five dimensions.
 
+<details>
+<summary><b>More results: Lesson track</b></summary>
+
 ### Lesson track: 286 Nigerian songs, 3 genres
 
 | Set-up | Chosen k | Why that k | Silhouette | Matched accuracy vs genre | ARI vs genre |
@@ -256,17 +224,9 @@ The solution puts the encoded genre (the answer it later scores against) into th
 
 </details>
 
-## Key ML concepts
+</details>
 
-| Concept | In one line | Learn more |
-|---|---|---|
-| K-Means and choosing k | Group by nearest centre; pick k with several signals | [Guide: module 05](../docs/ML_JOURNEY_GUIDE.md#module-05-lata-sur-sangam) |
-| Silhouette | Is a song closer to its own group than to the next one? | [Guide: metrics](../docs/ML_JOURNEY_GUIDE.md#25-metrics-cheat-sheet) |
-| Scaling | Stop one wide column from deciding everything | [Guide: key ideas](../docs/ML_JOURNEY_GUIDE.md#24-key-ideas) |
-| PCA and agglomerative clustering | A map for drawing, and a second opinion | [Guide: module 05](../docs/ML_JOURNEY_GUIDE.md#module-05-lata-sur-sangam) |
-| Unsupervised learning | Learning without given answers | [Guide: ML types](../docs/ML_JOURNEY_GUIDE.md#23-the-map-of-ml-types) |
-
-## Limitations and honest notes
+## Limitations
 
 - **The clusters are unsupervised.** Nobody labelled these songs, so there is no accuracy to report. The silhouette of 0.225 says the moods **overlap**: Lata's songs form one continuous cloud, and many sit on a border. A second method (agglomerative) agreed only partly (ARI 0.256).
 - **The mood names are our interpretation.** K-Means returns cluster numbers. We named each cluster from its average features, and one name ("Modern studio sound") describes production rather than feeling. Nothing here reads the lyrics or knows what a song is about, so a "romantic" cluster is a guess from the sound.
@@ -274,13 +234,62 @@ The solution puts the encoded genre (the answer it later scores against) into th
 - **Release dates are often re-issue dates**, so the career chart only uses decades up to the 1980s, and two of those decades have about 10 songs each.
 - **A small, hand-picked sample.** 176 songs from a singer who recorded thousands, chosen by the dataset's author. The results describe this dataset, not her whole career. One song appears twice (original and re-issue).
 
-## Tech stack
+## Lessons learned
 
-| Area | Tools |
-|---|---|
-| Model and data | scikit-learn, pandas, NumPy, joblib |
-| App | Streamlit, Plotly, Streamlit Community Cloud |
-| Notebooks | Jupyter, Matplotlib, Seaborn |
+- **Scaling changes the answer, not just the numbers.** In the lesson, unscaled popularity alone decided the clusters and produced a flattering silhouette of 0.55. Scaled, the honest score is 0.22, and the clusters finally use every feature.
+- **Pick k with more than one signal.** Elbow, silhouette and seed stability all pointed to k = 5 for the Lata songs. At k = 3 or 4, different random seeds gave different groups, so names given to them would have been luck.
+- **Read the fine print of a dataset.** Spotify's "release date" is often a re-issue date, which would have shown a fake late-career boom. And a CC0 label doesn't make song lyrics free to republish.
+- **Naming clusters is interpretation.** Looking at the evidence showed that one cluster is about recording style, not mood, and another rests on 3/4 time more than on speed. Saying so is part of the result.
+
+## Data and licence
+
+| | Lesson track | India track |
+|---|---|---|
+| **Dataset** | Nigerian songs: `data/nigerian-songs.csv` | [Lata Mangeshkar Songs on Spotify](https://www.kaggle.com/datasets/rprkh15/lata-mangeshkar-songs-on-spotify): `data/lata_mangeshkar_songs.csv` |
+| **Origin** | Scraped from Spotify, [shared on Kaggle](https://www.kaggle.com/sootersaalu/nigerian-songs-spotify), as credited by the lesson | Rahil Parikh on Kaggle, from Spotify; licence **CC0: Public Domain** |
+| **Provided by** | Microsoft [ML-For-Beginners](https://github.com/microsoft/ML-For-Beginners/tree/main/5-Clustering) (MIT License), copied unchanged | Kaggle; committed here **without its Lyrics column** (see below) |
+| **Size** | 530 songs × 16 columns; 286 after the lesson's filtering (three genres, popularity > 0) | 176 songs × 16 columns, no missing values |
+| **Target** | none (unsupervised); the genre is only used afterwards to check the clusters | none (unsupervised) |
+| **In this repo?** | Yes | Yes, without the lyrics |
+
+<details>
+<summary><b>What the audio features mean</b></summary>
+
+Spotify computes them from each recording with its own models:
+
+| Feature | Meaning | Range |
+|---|---|---|
+| danceability | how easy it is to dance to: a steady beat and rhythm | 0–1 |
+| energy | intensity and activity: fast, loud and busy feels energetic | 0–1 |
+| valence | how positive it sounds: high is happy or cheerful, low is sad or tense | 0–1 |
+| acousticness | how sure Spotify is that the recording is acoustic | 0–1 |
+| tempo | estimated speed in beats per minute | BPM |
+
+</details>
+
+### Why the lyrics are not in this repo
+
+The Kaggle file also has a `Lyrics` column with the full words of every song. The dataset is labelled CC0, but song lyrics belong to their writers and music labels, and a CC0 tag on Kaggle can't give that right away. Clustering only uses the audio features, so we commit the CSV with every other column unchanged and the lyrics column removed.
+
+<details>
+<summary><b>Rebuild the CSV from a fresh download</b></summary>
+
+1. Download the dataset from its [Kaggle page](https://www.kaggle.com/datasets/rprkh15/lata-mangeshkar-songs-on-spotify) (Download button, free account).
+2. Save the CSV as `05-clustering/data/raw/lata_mangeshkar_songs.csv` (`data/raw/` is git-ignored).
+3. Inside `05-clustering/`, run `python -m src.data`. It writes `data/lata_mangeshkar_songs.csv` without lyrics.
+
+</details>
+
+<details>
+<summary><b>A trap in the dates</b></summary>
+
+`Release Date` is the date of the Spotify album, not of the song. Up to the mid-1980s it matches the film. From 1990 on, almost every row is a compilation or re-issue: *Lag Ja Gale* (1964) is dated 2018, *Pyar Hua Iqrar Hua* (1955) is dated 2020, and 27 of the 56 later rows say *From "&lt;film&gt;"* in the title.
+
+So songs dated 1990 or later share one bucket, **"1990+ (mostly re-issues)"**, instead of a decade. One song is in the data twice: *Lag Ja Gale Se Phir* and its re-issue have almost identical features.
+
+</details>
+
+The code is under the [MIT License](../LICENSE).
 
 ## Run locally
 
@@ -336,17 +345,28 @@ python 05-clustering/tests/test_app.py
 └── tests/             # unit tests for src/, AppTest tests for app.py
 ```
 
-## What I learned
+<details>
+<summary><b>Tech stack</b></summary>
 
-- **Scaling changes the answer, not just the numbers.** In the lesson, unscaled popularity alone decided the clusters and produced a flattering silhouette of 0.55. Scaled, the honest score is 0.22, and the clusters finally use every feature.
-- **Pick k with more than one signal.** Elbow, silhouette and seed stability all pointed to k = 5 for the Lata songs. At k = 3 or 4, different random seeds gave different groups, so names given to them would have been luck.
-- **Read the fine print of a dataset.** Spotify's "release date" is often a re-issue date, which would have shown a fake late-career boom. And a CC0 label doesn't make song lyrics free to republish.
-- **Naming clusters is interpretation.** Looking at the evidence showed that one cluster is about recording style, not mood, and another rests on 3/4 time more than on speed. Saying so is part of the result.
+| Area | Tools |
+|---|---|
+| Model and data | scikit-learn, pandas, NumPy, joblib |
+| App | Streamlit, Plotly, Streamlit Community Cloud |
+| Notebooks | Jupyter, Matplotlib, Seaborn |
+
+</details>
+
+## Team
+
+| | |
+|---|---|
+| **Built by** | [Bhavesh Patil](https://github.com/bhaveshvinodpatil20) |
+| **Pair-programmed with and reviewed by** | [Raj Patil](https://github.com/rajpatil1390) |
+
+Every change went through a pull request with a review and green CI: [how we work](../CONTRIBUTING.md).
 
 ## Credits
 
 - **Curriculum, lesson structure and Nigerian songs dataset:** [Microsoft ML-For-Beginners](https://github.com/microsoft/ML-For-Beginners) (MIT License); the songs were originally [shared on Kaggle](https://www.kaggle.com/sootersaalu/nigerian-songs-spotify).
 - **Lata Mangeshkar songs:** [Lata Mangeshkar Songs on Spotify](https://www.kaggle.com/datasets/rprkh15/lata-mangeshkar-songs-on-spotify) by Rahil Parikh (CC0: Public Domain), with the lyrics column removed. Audio features by Spotify.
 - **Code:** our own; we compared it with the lesson's `/solution` afterwards.
-- **Author:** [Bhavesh Patil](https://github.com/bhaveshvinodpatil20)
-- Built with [Raj Patil](https://github.com/rajpatil1390) (pair programming)
