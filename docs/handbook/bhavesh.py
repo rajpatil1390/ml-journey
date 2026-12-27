@@ -107,7 +107,7 @@ def project_03():
         note("A bug our version card caught", "The first training run silently used scikit-learn 1.9.0 instead of the pinned 1.9.1. We noticed because the saved model card lists the version."),
         live_line("03"),
     ]  # fmt: skip
-    return chapter("03", "project", blocks, "03-web-app/README.md, Dataset and Highlights")
+    return chapter("03", "project", blocks, "03-web-app/README.md, Data and Highlights")
 
 
 def results_03():
@@ -126,7 +126,7 @@ def results_03():
             "500px 1fr", rule=True,
         ),
         plain("Limitations", "The N, P and K values have no clear unit, so farmers cannot type in their Soil Health Card. The model ignores season, irrigation, region and market prices. It is a learning project, not farm advice."),
-        note("Interview angle", "<b>“0.993. Is that too good to be true?”</b> For real farms, yes. The test rows come from the same synthetic dataset as the training rows. To know how it does on a new field, we would need real soil tests and real harvest results."),
+        note("What a real test would need", "The test rows come from the same synthetic dataset as the training rows. To know how the model does on a new field, we would need real soil tests and real harvest results."),
     ]  # fmt: skip
     return chapter("03", "results", blocks, "03-web-app/README.md and data/Crop_recommendation.csv")
 
@@ -280,7 +280,7 @@ def project_05():
         note("A trap in the dates", "The “release date” belongs to the Spotify album, not to the song. <i>Lag Ja Gale</i> (1964) is dated 2018. So songs dated 1990 or later share one bucket, “mostly re-issues”. Otherwise we would have shown a late-career boom that never happened."),
         live_line("05"),
     ]  # fmt: skip
-    return chapter("05", "project", blocks, "05-clustering/README.md, Dataset and Approach")
+    return chapter("05", "project", blocks, "05-clustering/README.md, Data and Approach")
 
 
 def results_05():
@@ -304,7 +304,7 @@ def results_05():
         plain("How to read it", "Inertia always falls, so look for the bend. The silhouette is highest at 5. Stability compares ten random starts: at k = 5 they find almost the same groups. At k = 3 and 4 the groups depend on luck (0.58 and 0.64)."),
         table("Table 5.1", "The five groups. The names are our interpretation.", ("Mood", "Songs", "What defines it"), moods, numeric=()),
         plain("Limitations", "A second method (agglomerative clustering) agrees only partly: 0.256 on a scale where 1 is identical. The features are Spotify’s own estimates."),
-        note("Interview angle", "<b>“A silhouette of 0.225 is low. Is your clustering bad?”</b> It is honest. Moods flow into each other, and 0.2 to 0.3 is typical for such data. The lesson’s unscaled run scores 0.547, but only because one wide column decides everything."),
+        note("A low score can be the honest one", "Moods flow into each other, so the groups overlap. The lesson’s unscaled run scores 0.547, but only because one wide column decides everything."),
     ]  # fmt: skip
     return chapter("05", "results", blocks, "05-clustering/README.md, Results and Limitations")
 
@@ -391,7 +391,7 @@ def project_07():
         note("A placebo test", "Before we trusted the lockdown estimate, we ran the method on 24 windows in 2019, when nothing special happened. It over-forecast by 2.4%. We corrected for that, and built the interval from its misses."),
         live_line("07"),
     ]  # fmt: skip
-    return chapter("07", "project", blocks, "07-timeseries/README.md, Dataset, Approach and Limitations")
+    return chapter("07", "project", blocks, "07-timeseries/README.md, Data, Approach and Limitations")
 
 
 def results_07():
@@ -412,7 +412,7 @@ def results_07():
             "520px 1fr", rule=True,
         ),
         plain("Limitations", "The impact is a model estimate, not a measurement. There is no weather data. In 12 states the interval includes 0%. A simpler method (last year × growth) gives −19.5%, just outside our interval."),
-        note("Interview angle", "<b>“How can you measure a 2020 without a lockdown?”</b> We cannot, we can only estimate it. Train on the years before, forecast the lockdown months, and compare with what happened. Always give the interval with the number."),
+        note("How the estimate is made", "Nobody can measure a 2020 without a lockdown. We train on the years before, forecast the lockdown months, and compare the forecast with what happened. The interval belongs to the number."),
     ]  # fmt: skip
     return chapter("07", "results", blocks, "07-timeseries/README.md, Results and Limitations")
 
@@ -504,7 +504,7 @@ def project_09():
         note("A missing credit record is its own category", "Filling it with “good” invents a clean record. Filling it with “bad” punishes people for an empty file. So we call it “Unknown”. The data agrees: 74% of them were approved, against 80% with a good record and 8% with a bad one."),
         live_line("09"),
     ]  # fmt: skip
-    return chapter("09", "project", blocks, "09-real-world/README.md, Dataset and Approach")
+    return chapter("09", "project", blocks, "09-real-world/README.md, Data and Approach")
 
 
 def results_09():
@@ -543,11 +543,7 @@ def results_09():
             f"One merged household income cut the gap to {merged:.2f}.",
         ),
         plain("Limitations", "614 applications, only 112 from women: the gender gaps are rough. “Accurate” means agreeing with the past lender. Group cut-offs raise legal questions."),
-        note(
-            "Interview angle",
-            f"<b>“Accuracy did not drop. Is fairness free?”</b> No. Semiurban applicants lost approvals, and the gender gap grew from {with_column:.2f} "
-            f"to {side:.2f}, as we repaired one attribute only. Which gap to close is a choice for people.",
-        ),
+        note("Fairness has a price", f"Semiurban applicants lost approvals, and the gender gap grew from {with_column:.2f} to {side:.2f}, because we repaired one attribute only. Which gap to close is a choice for people."),
     ]  # fmt: skip
     return chapter("09", "results", [f'<div class="dense">{b}</div>' for b in blocks], "09-real-world/README.md and models/fairness_metrics.json")
 
