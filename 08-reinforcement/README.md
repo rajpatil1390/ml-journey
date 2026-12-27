@@ -22,7 +22,6 @@ _Screenshot with the monsoon slider at p = 0.3, taken from the same code that ru
 - **Reaches the optimum:** at every monsoon level tested, Q-learning picks the same route as value iteration, which knows the exact rules.
 - **Shortest is not fastest:** the shortest path takes 36.0 minutes through three jams; the learned route takes 15.0 when it is dry.
 - **The rain changes the policy:** nobody tells the agent the odds, yet from p = 0.2 on it switches to the dry sea-face road.
-- **Seed variance reported:** results over 10 seeds for the dabbawala and 3 for CartPole, including the CartPole seed that missed the threshold.
 
 ## How it works
 
@@ -36,24 +35,17 @@ flowchart LR
     Q --> APP["Streamlit app<br/>loads or trains the table live,<br/>shows the learned route"]
 ```
 
-## Problem and why it matters
+The ideas behind it, in simple English: [the guide's chapter on this module](../docs/ML_JOURNEY_GUIDE.md#module-08-dabbawala-q).
+
+<details>
+<summary><b>The problem and why it matters</b></summary>
 
 Mumbai's dabbawalas deliver some 200,000 home-cooked lunches a day, famously on time. On the last stretch, from the station to the office, the fastest route depends on jams and on how heavy the rain is, and nobody hands the dabbawala the odds. That makes it a **Reinforcement Learning** problem: no labelled data, only an agent that acts, gets a reward (here, minus the minutes spent) and discovers by trial and error which action pays off.
 
-## Dataset
+</details>
 
-| | |
-|---|---|
-| **Dataset** | None: experience comes from simulated environments: our dabbawala grid, the Peter and wolf board, and Gymnasium's CartPole-v1 |
-| **Origin** | Dabbawala grid and Peter board: our own code (`src/dabbawala_env.py`, `src/peter_board.py`, the latter following the lesson's `rlboard.py` by Dmitry Soshnikov, MIT). CartPole: [Gymnasium](https://gymnasium.farama.org) (MIT) |
-| **Provided by** | Microsoft [ML-For-Beginners](https://github.com/microsoft/ML-For-Beginners/tree/main/8-Reinforcement) (MIT License): the lessons and the Peter and wolf idea |
-| **Size** | Dabbawala Q: 200 states (100 cells × chai yes/no) × 4 actions; 2,000 training trips per Q-table. Peter: 64 cells × 4 actions, 5,000 epochs. CartPole: 4 continuous values, cut into up to 72 states; 500 episodes |
-| **Target** | none: the agent maximises its total reward |
-| **In this repo?** | Nothing to download: all experience is simulated. The trained Q-tables are in `models/` |
-
-Dataset and lesson material credited to the [ML-For-Beginners](https://github.com/microsoft/ML-For-Beginners) curriculum by Microsoft.
-
-## Approach
+<details>
+<summary><b>Approach, step by step</b></summary>
 
 | | Lesson track | India track |
 |---|---|---|
@@ -101,6 +93,8 @@ The state is the cell plus one bit: has he had his chai yet? Without it, a repea
 
 </details>
 
+</details>
+
 ## Results
 
 ### India track: average delivery time in minutes
@@ -129,6 +123,9 @@ The state is the cell plus one bit: has he had his chai yet? Without it, a repea
   p = 0.1 is the hardest case: the lane (18.2 min) and the sea face (19 min) are close, so a few unlucky slips during training can tip the choice.
 - **The knobs** (p = 0.1, 2,000 trips, mean over 10 seeds; default 18.4 min, 100% on time): α = 0.01 learns nothing in time (60.0 min, 0% on time); α = 0.5 gets 20.6 min; γ = 0.5 is short-sighted (27.2 min, 80% on time); γ = 0.99 gets 18.3 min; a constant ε = 0.5 gets 22.5 min. ε fixed at 0.05 still works (18.7 min): the table starts at 0 and every real move costs at least −1, so untried moves always look best and get tried anyway.
 
+<details>
+<summary><b>More results: Lesson track</b></summary>
+
 ### Lesson track
 
 | Model | Metric | Score | Notes |
@@ -152,17 +149,9 @@ The full tables are at the end of notebooks 01 and 02 ("Differences vs official 
 
 </details>
 
-## Key ML concepts
+</details>
 
-| Concept | In one line | Learn more |
-|---|---|---|
-| Q-learning and the Q-table | Learn the long-term value of each move by trial and error | [Guide: module 08](../docs/ML_JOURNEY_GUIDE.md#module-08-dabbawala-q) |
-| Exploration and exploitation | Try new streets, or use the best known one | [Guide: module 08](../docs/ML_JOURNEY_GUIDE.md#module-08-dabbawala-q) |
-| BFS and value iteration | Shortest path, and the exact optimum as the answer key | [Guide: module 08](../docs/ML_JOURNEY_GUIDE.md#module-08-dabbawala-q) |
-| Hyperparameters (α, γ, ε) | Settings you choose before training | [Guide: key ideas](../docs/ML_JOURNEY_GUIDE.md#24-key-ideas) |
-| Reinforcement learning on the map of ML | How it differs from learning with labels | [Guide: ML types](../docs/ML_JOURNEY_GUIDE.md#23-the-map-of-ml-types) |
-
-## Limitations and honest notes
+## Limitations
 
 - **A toy grid.** Ten by ten cells with three streets, hand-placed jams and potholes, and fixed tiles. Real Mumbai traffic changes by the minute and by the day; here a jam always costs exactly 9 minutes.
 - **Hand-made rewards.** The minutes, the +20 delivery bonus, the −20 late penalty and the +2 chai bonus are our choices, and the results depend on them. The chai bonus already makes the agent choose a slower route at p = 0.15. A different bonus would move the point where the route switches.
@@ -171,13 +160,27 @@ The full tables are at the end of notebooks 01 and 02 ("Differences vs official 
 - **One seed by default.** The app and the saved tables use seed 0; at p = 0.1, 1 of 10 seeds does not find the best route after 2,000 trips.
 - **CartPole is not reliably solved.** Over three seeds the greedy average is 183, 500 and 500, so seed 0 misses the 195 threshold (the reason is under the lesson track results).
 
-## Tech stack
+## Lessons learned
 
-| Area | Tools |
+- **The reward is the real specification.** We meant "deliver fast", but wrote "−1 per minute, +2 for chai". At p = 0.15 the agent takes a route that is half a minute slower to get its chai, which is exactly what the reward asked for.
+- **Q-learning learns risk on average.** Nobody told the agent that p = 0.3; it felt slips in some trips and not in others, and α = 0.1 turned them into an average. That average was enough to switch to the dry road at the same point that value iteration, which knows p, does.
+- **Exploration is more than ε.** Starting the Q-table at 0 when every move costs −1 makes untried moves look best, so even ε = 0.05 explored the map. The lesson's CartPole has no such push, so there ε has to do all the exploring.
+- **Read the official code critically.** The lesson 1 solution never learns from the move that kills Peter, and the lesson 2 solution's "best" Q-table is just a second name for the final one. Both run without an error, so only reading the code shows it.
+
+## Data and licence
+
+| | |
 |---|---|
-| Learning | NumPy (our own Q-learning, BFS and value iteration), Gymnasium (CartPole) |
-| App | Streamlit, Altair, pandas, Streamlit Community Cloud |
-| Notebooks | Jupyter, Matplotlib |
+| **Dataset** | None: experience comes from simulated environments: our dabbawala grid, the Peter and wolf board, and Gymnasium's CartPole-v1 |
+| **Origin** | Dabbawala grid and Peter board: our own code (`src/dabbawala_env.py`, `src/peter_board.py`, the latter following the lesson's `rlboard.py` by Dmitry Soshnikov, MIT). CartPole: [Gymnasium](https://gymnasium.farama.org) (MIT) |
+| **Provided by** | Microsoft [ML-For-Beginners](https://github.com/microsoft/ML-For-Beginners/tree/main/8-Reinforcement) (MIT License): the lessons and the Peter and wolf idea |
+| **Size** | Dabbawala Q: 200 states (100 cells × chai yes/no) × 4 actions; 2,000 training trips per Q-table. Peter: 64 cells × 4 actions, 5,000 epochs. CartPole: 4 continuous values, cut into up to 72 states; 500 episodes |
+| **Target** | none: the agent maximises its total reward |
+| **In this repo?** | Nothing to download: all experience is simulated. The trained Q-tables are in `models/` |
+
+Dataset and lesson material credited to the [ML-For-Beginners](https://github.com/microsoft/ML-For-Beginners) curriculum by Microsoft.
+
+The code is under the [MIT License](../LICENSE).
 
 ## Run locally
 
@@ -232,17 +235,28 @@ python 08-reinforcement/tests/test_app.py
 └── tests/             # unit tests for src/, AppTest tests for app.py
 ```
 
-## What I learned
+<details>
+<summary><b>Tech stack</b></summary>
 
-- **The reward is the real specification.** We meant "deliver fast", but wrote "−1 per minute, +2 for chai". At p = 0.15 the agent takes a route that is half a minute slower to get its chai, which is exactly what the reward asked for.
-- **Q-learning learns risk on average.** Nobody told the agent that p = 0.3; it felt slips in some trips and not in others, and α = 0.1 turned them into an average. That average was enough to switch to the dry road at the same point that value iteration, which knows p, does.
-- **Exploration is more than ε.** Starting the Q-table at 0 when every move costs −1 makes untried moves look best, so even ε = 0.05 explored the map. The lesson's CartPole has no such push, so there ε has to do all the exploring.
-- **Read the official code critically.** The lesson 1 solution never learns from the move that kills Peter, and the lesson 2 solution's "best" Q-table is just a second name for the final one. Both run without an error, so only reading the code shows it.
+| Area | Tools |
+|---|---|
+| Learning | NumPy (our own Q-learning, BFS and value iteration), Gymnasium (CartPole) |
+| App | Streamlit, Altair, pandas, Streamlit Community Cloud |
+| Notebooks | Jupyter, Matplotlib |
+
+</details>
+
+## Team
+
+| | |
+|---|---|
+| **Built by** | [Raj Patil](https://github.com/rajpatil1390) |
+| **Pair-programmed with and reviewed by** | [Bhavesh Patil](https://github.com/bhaveshvinodpatil20) |
+
+Every change went through a pull request with a review and green CI: [how we work](../CONTRIBUTING.md).
 
 ## Credits
 
 - **Curriculum, lesson structure and the Peter and the wolf idea:** [Microsoft ML-For-Beginners](https://github.com/microsoft/ML-For-Beginners) (MIT License); the lesson's `rlboard.py` by Dmitry Soshnikov was the model for our own board.
 - **CartPole:** [Gymnasium](https://gymnasium.farama.org) by the Farama Foundation (MIT).
 - **Code:** the dabbawala map, rewards and code in this module are our own; we compared them with the lesson's `/solution` afterwards.
-- **Author:** [Raj Patil](https://github.com/rajpatil1390)
-- Built with [Bhavesh Patil](https://github.com/bhaveshvinodpatil20) (pair programming)

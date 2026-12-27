@@ -23,7 +23,6 @@ _Screenshot of the Streamlit app running locally._
 - **Found a leak in the lesson's method:** SMOTE before the split inflates macro F1 by 0.05 to 0.09 for every model except AdaBoost, and it changes the winner.
 - **Indian dishes are recognised best:** recall 0.96, F1 0.94 on real recipes.
 - **Honest about a tie:** the veg model (0.966 macro F1) is not measurably better than a one-line keyword rule (0.958), and the app says so.
-- **Licence respected:** Indian Food 101 is not openly licensed, so only the trained models are in this repo, never the data.
 
 ## How it works
 
@@ -39,50 +38,17 @@ flowchart TD
     VEG --> W
 ```
 
-## Problem and why it matters
+The ideas behind it, in simple English: [the guide's chapter on this module](../docs/ML_JOURNEY_GUIDE.md#module-04-desi-dish-detective).
+
+<details>
+<summary><b>The problem and why it matters</b></summary>
 
 "I have paneer, tomato, cream and garam masala: what am I making, and is it veg?" Cuisine and region are **multi-class classification** (five cuisines, six regions); veg vs non-veg is **binary classification**. The app also shows the limits of the data honestly: the cuisine data has no column for staples like sugar, salt or jaggery, and Indian Food 101 has only 255 dishes.
 
-## Dataset
-
-| | Lesson track | India track |
-|---|---|---|
-| **Dataset** | Asian and Indian cuisines: `data/cuisines.csv` (raw), `data/cleaned_cuisines.csv` (the lesson's SMOTE output, used only to check our cleaning) | [Indian Food 101](https://www.kaggle.com/datasets/nehaprabhavalkar/indian-food-101) (`indian_food.csv`, **not committed**, see below) |
-| **Origin** | Recipes from [Kaggle](https://www.kaggle.com/hoandan/asian-and-indian-cuisines), as credited by the lesson | Neha Prabhavalkar on Kaggle (version 2, 30 Sep 2020), compiled from Wikipedia, Hebbar's Kitchen and Archana's Kitchen; licence **"Data files © Original Authors"** |
-| **Provided by** | Microsoft [ML-For-Beginners](https://github.com/microsoft/ML-For-Beginners/tree/main/4-Classification) (MIT License), copied unchanged | Kaggle, downloaded by hand and used only to train the models locally; not redistributed |
-| **Size** | 2,448 recipes × 380 ingredient columns after cleaning (Korean 799, Indian 598, Chinese 442, Japanese 320, Thai 289) | 255 dishes × 9 columns; 365 raw ingredient spellings → 190 canonical ingredients; 14 dishes have no region |
-| **Target** | `cuisine`: chinese, indian, japanese, korean, thai | `diet` (226 vegetarian, 29 non vegetarian) and `region` (West 74, South 59, North 49, East 31, North East 25, Central 3) |
-| **In this repo?** | Yes, both files | **No, download only.** Only the trained models are committed |
-
-### Licence of Indian Food 101
-
-Its [Kaggle page](https://www.kaggle.com/datasets/nehaprabhavalkar/indian-food-101) gives the licence as **"Data files © Original Authors"** (Kaggle's licence id `copyright-authors`). That is not an open licence: it grants no right to redistribute the data. So:
-
-- **The data is not redistributed.** `data/indian_food.csv` is git-ignored (`04-classification/.gitignore`) and has never been committed.
-- **The models are trained locally on it.** Notebook 02 (or `python -m src.train indian`) reads your local copy and saves only the results of training in `models/`:
-  - `veg_model.joblib` and `region_model.joblib`: the trained models.
-  - `indian_card.json`: cross-validation scores, class names and the 190 canonical ingredient names the models know.
-
-  No dish names, rows or lookup tables are saved. An earlier version of this branch committed a small dish lookup; it has been removed from the branch and its history.
-- **The app ships nothing from the dataset.** It needs only those models, so it runs offline with no dataset file and no network. Its "Why this prediction?" panel is read from the models' coefficients and importances, not from dishes.
-- **Notebook 02's saved outputs show aggregates only** (counts, crosstabs, scores, model weights), never a row of the dataset.
-
-<details>
-<summary><b>Download the data and rebuild the models</b></summary>
-
-1. Download the dataset from its [Kaggle page](https://www.kaggle.com/datasets/nehaprabhavalkar/indian-food-101) (Download button, free Kaggle account), or from PowerShell:
-
-   ```powershell
-   curl.exe -L -o indian-food-101.zip https://www.kaggle.com/api/v1/datasets/download/nehaprabhavalkar/indian-food-101
-   ```
-
-2. Unzip it so that `indian_food.csv` sits in `04-classification/data/` (`*.zip` is git-ignored).
-3. Run `notebooks/02_indian_food.ipynb` top to bottom, or, inside `04-classification/`, run `python -m src.train indian`. Either one rewrites `veg_model.joblib`, `region_model.joblib` and `indian_card.json` in `models/`.
-4. Run the tests, then commit those three files. Never commit `data/indian_food.csv`, and before committing the notebook, check that its outputs still show aggregates only.
-
 </details>
 
-## Approach
+<details>
+<summary><b>Approach, step by step</b></summary>
 
 | | Lesson track | India track |
 |---|---|---|
@@ -144,6 +110,8 @@ Both tracks share one ingredient vocabulary: Hindi and English names map to the 
    - **Veg:** the random forest's feature importances. Importances have no direction, so we add one: how the probability changes when that ingredient is left out. The meat/fish/egg flag alone carries 36% of the forest's importance.
 
 `python -m src.train` (run inside `04-classification/`) rebuilds every model without the notebooks.
+
+</details>
 
 </details>
 
@@ -211,17 +179,7 @@ The full table is in notebook 01, "Differences vs official solution".
 
 On ingredients alone, **veg vs non-veg is easy**, but only once the model is told what meat is. The plain models learn from 29 non-veg dishes and pick up spurious signals instead (mustard oil, garam masala). **Region is hard.** Logistic regression is 5–6× better than the baseline on macro F1, but still wrong almost half the time, and it never gets Central right. The app shows the top regions with their probabilities and calls the result a hint.
 
-## Key ML concepts
-
-| Concept | In one line | Learn more |
-|---|---|---|
-| Multi-class classification | One answer out of several categories | [Guide: module 04](../docs/ML_JOURNEY_GUIDE.md#module-04-desi-dish-detective) |
-| SMOTE and data leakage | Balance only the training part, after the split | [Guide: key ideas](../docs/ML_JOURNEY_GUIDE.md#24-key-ideas) |
-| Class imbalance and macro F1 | Why 89% accuracy can mean nothing | [Guide: metrics](../docs/ML_JOURNEY_GUIDE.md#25-metrics-cheat-sheet) |
-| ONNX export | Run a model without its training library | [Guide: module 04](../docs/ML_JOURNEY_GUIDE.md#module-04-desi-dish-detective) |
-| Data licences | When to commit the data, and when only the model | [Guide: licences](../docs/ML_JOURNEY_GUIDE.md#45-data-licences-commit-the-data-or-only-the-model) |
-
-## Limitations and honest notes
+## Limitations
 
 - **Small, uneven dataset.** Indian Food 101 has 255 dishes, 3 of them Central and 29 non-veg. The CV spread (± 0.03 macro F1) is as large as the gaps between the top models.
 - **The veg model ties with a one-line rule.** Its edge over "non-veg if any ingredient is meat, fish or egg" (0.966 vs 0.958 macro F1) is within noise, so don't read the model as smarter than the rule.
@@ -231,14 +189,53 @@ On ingredients alone, **veg vs non-veg is easy**, but only once the model is tol
 - **One region per dish.** Many dishes are cooked all over India, and the dataset's region isn't always where a dish is best known. Dhokla ingredients come out East (61%) rather than West.
 - **Synonyms are hand-written.** They cover common Hindi and English names and a few South Indian ones, not every regional language. Unknown names are kept as typed, and the models ignore them.
 
-## Tech stack
+## Lessons learned
 
-| Area | Tools |
-|---|---|
-| Models and data | scikit-learn, imbalanced-learn (SMOTE), pandas, NumPy, joblib |
-| Export and serving | skl2onnx, ONNX, ONNX Runtime |
-| App | Streamlit, Streamlit Community Cloud |
-| Notebooks | Jupyter, Matplotlib |
+- **Where SMOTE goes matters.** Balancing before the split puts synthetic copies of test recipes into training, which inflates the scores (up to 0.09 macro F1 here) and changes which model looks best. Split first, then balance only the training part.
+- **Domain knowledge beats a small dataset.** A one-line rule ("meat, fish or egg present") beat every trained veg model until we gave the models that rule as a feature, and even then they only tie with it. With 29 examples, a model can't learn every meat word; it learned mustard oil instead.
+- **Vocabulary is half the work.** The same yogurt is "Curd", "dahi", "दही" and "Greek yogurt". Normalisation shrank 365 spellings to 190 ingredients, and it showed us how many of them the lesson data simply doesn't have.
+- **Check an export, don't trust it.** Converting to ONNX is one call. Comparing labels and probabilities on every recipe is what tells you the app will show the same numbers as the notebook. Lesson code also ages: `multi_class` no longer exists, and `SVC(probability=True)` is deprecated.
+
+## Data and licence
+
+| | Lesson track | India track |
+|---|---|---|
+| **Dataset** | Asian and Indian cuisines: `data/cuisines.csv` (raw), `data/cleaned_cuisines.csv` (the lesson's SMOTE output, used only to check our cleaning) | [Indian Food 101](https://www.kaggle.com/datasets/nehaprabhavalkar/indian-food-101) (`indian_food.csv`, **not committed**, see below) |
+| **Origin** | Recipes from [Kaggle](https://www.kaggle.com/hoandan/asian-and-indian-cuisines), as credited by the lesson | Neha Prabhavalkar on Kaggle (version 2, 30 Sep 2020), compiled from Wikipedia, Hebbar's Kitchen and Archana's Kitchen; licence **"Data files © Original Authors"** |
+| **Provided by** | Microsoft [ML-For-Beginners](https://github.com/microsoft/ML-For-Beginners/tree/main/4-Classification) (MIT License), copied unchanged | Kaggle, downloaded by hand and used only to train the models locally; not redistributed |
+| **Size** | 2,448 recipes × 380 ingredient columns after cleaning (Korean 799, Indian 598, Chinese 442, Japanese 320, Thai 289) | 255 dishes × 9 columns; 365 raw ingredient spellings → 190 canonical ingredients; 14 dishes have no region |
+| **Target** | `cuisine`: chinese, indian, japanese, korean, thai | `diet` (226 vegetarian, 29 non vegetarian) and `region` (West 74, South 59, North 49, East 31, North East 25, Central 3) |
+| **In this repo?** | Yes, both files | **No, download only.** Only the trained models are committed |
+
+### Licence of Indian Food 101
+
+Its [Kaggle page](https://www.kaggle.com/datasets/nehaprabhavalkar/indian-food-101) gives the licence as **"Data files © Original Authors"** (Kaggle's licence id `copyright-authors`). That is not an open licence: it grants no right to redistribute the data. So:
+
+- **The data is not redistributed.** `data/indian_food.csv` is git-ignored (`04-classification/.gitignore`) and has never been committed.
+- **The models are trained locally on it.** Notebook 02 (or `python -m src.train indian`) reads your local copy and saves only the results of training in `models/`:
+  - `veg_model.joblib` and `region_model.joblib`: the trained models.
+  - `indian_card.json`: cross-validation scores, class names and the 190 canonical ingredient names the models know.
+
+  No dish names, rows or lookup tables are saved. An earlier version of this branch committed a small dish lookup; it has been removed from the branch and its history.
+- **The app ships nothing from the dataset.** It needs only those models, so it runs offline with no dataset file and no network. Its "Why this prediction?" panel is read from the models' coefficients and importances, not from dishes.
+- **Notebook 02's saved outputs show aggregates only** (counts, crosstabs, scores, model weights), never a row of the dataset.
+
+<details>
+<summary><b>Download the data and rebuild the models</b></summary>
+
+1. Download the dataset from its [Kaggle page](https://www.kaggle.com/datasets/nehaprabhavalkar/indian-food-101) (Download button, free Kaggle account), or from PowerShell:
+
+   ```powershell
+   curl.exe -L -o indian-food-101.zip https://www.kaggle.com/api/v1/datasets/download/nehaprabhavalkar/indian-food-101
+   ```
+
+2. Unzip it so that `indian_food.csv` sits in `04-classification/data/` (`*.zip` is git-ignored).
+3. Run `notebooks/02_indian_food.ipynb` top to bottom, or, inside `04-classification/`, run `python -m src.train indian`. Either one rewrites `veg_model.joblib`, `region_model.joblib` and `indian_card.json` in `models/`.
+4. Run the tests, then commit those three files. Never commit `data/indian_food.csv`, and before committing the notebook, check that its outputs still show aggregates only.
+
+</details>
+
+The code is under the [MIT License](../LICENSE).
 
 ## Run locally
 
@@ -266,7 +263,7 @@ pip install -r 04-classification/requirements.txt
 streamlit run 04-classification/app.py
 ```
 
-**Retrain:** also run `pip install -r requirements-dev.txt`, then run both notebooks in `04-classification/notebooks/` top to bottom with the virtual environment active. They write the models to `04-classification/models/`. As a shortcut, `cd 04-classification` and run `python -m src.train` to retrain everything without the notebooks. The India track needs `data/indian_food.csv` first (see [Dataset](#dataset)); the lesson track needs nothing extra.
+**Retrain:** also run `pip install -r requirements-dev.txt`, then run both notebooks in `04-classification/notebooks/` top to bottom with the virtual environment active. They write the models to `04-classification/models/`. As a shortcut, `cd 04-classification` and run `python -m src.train` to retrain everything without the notebooks. The India track needs `data/indian_food.csv` first (see [Dataset](#data-and-licence)); the lesson track needs nothing extra.
 
 ### Tests
 
@@ -296,17 +293,29 @@ python 04-classification/tests/test_app.py
 └── tests/             # AppTest tests for app.py, unit tests for src/
 ```
 
-## What I learned
+<details>
+<summary><b>Tech stack</b></summary>
 
-- **Where SMOTE goes matters.** Balancing before the split puts synthetic copies of test recipes into training, which inflates the scores (up to 0.09 macro F1 here) and changes which model looks best. Split first, then balance only the training part.
-- **Domain knowledge beats a small dataset.** A one-line rule ("meat, fish or egg present") beat every trained veg model until we gave the models that rule as a feature, and even then they only tie with it. With 29 examples, a model can't learn every meat word; it learned mustard oil instead.
-- **Vocabulary is half the work.** The same yogurt is "Curd", "dahi", "दही" and "Greek yogurt". Normalisation shrank 365 spellings to 190 ingredients, and it showed us how many of them the lesson data simply doesn't have.
-- **Check an export, don't trust it.** Converting to ONNX is one call. Comparing labels and probabilities on every recipe is what tells you the app will show the same numbers as the notebook. Lesson code also ages: `multi_class` no longer exists, and `SVC(probability=True)` is deprecated.
+| Area | Tools |
+|---|---|
+| Models and data | scikit-learn, imbalanced-learn (SMOTE), pandas, NumPy, joblib |
+| Export and serving | skl2onnx, ONNX, ONNX Runtime |
+| App | Streamlit, Streamlit Community Cloud |
+| Notebooks | Jupyter, Matplotlib |
+
+</details>
+
+## Team
+
+| | |
+|---|---|
+| **Built by** | [Raj Patil](https://github.com/rajpatil1390) |
+| **Pair-programmed with and reviewed by** | [Bhavesh Patil](https://github.com/bhaveshvinodpatil20) |
+
+Every change went through a pull request with a review and green CI: [how we work](../CONTRIBUTING.md).
 
 ## Credits
 
 - **Curriculum, lesson structure and cuisine dataset:** [Microsoft ML-For-Beginners](https://github.com/microsoft/ML-For-Beginners) (MIT License); the cuisine recipes originally come from [Kaggle](https://www.kaggle.com/hoandan/asian-and-indian-cuisines).
 - **Indian dishes:** [Indian Food 101](https://www.kaggle.com/datasets/nehaprabhavalkar/indian-food-101) by Neha Prabhavalkar (Data files © Original Authors). The dataset is not redistributed here; the region and veg models were trained on it locally.
 - **Code:** our own; we compared it with the lesson's `/solution` afterwards.
-- **Author:** [Raj Patil](https://github.com/rajpatil1390)
-- Built with [Bhavesh Patil](https://github.com/bhaveshvinodpatil20) (pair programming)
