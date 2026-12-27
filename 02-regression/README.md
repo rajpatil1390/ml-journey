@@ -13,12 +13,13 @@
 
 ### ▶ [Try the live app](https://ml-journey-pumpkin.streamlit.app/)
 
+![Pumpkin Price Predictor: the predicted price per bushel for a date, variety, city and package](screenshot.png)
+
 ## Highlights
 
 - **Accurate on unseen data:** the final model misses by US$ 1.49 per bushel on average and explains 96% of the price variance on held-out rows.
 - **Chosen by cross-validation, not by luck:** CV shows the polynomial models overfitting with the middle feature sets, which a single test split hides.
 - **Leakage checked:** encoders are fitted on training rows only, and we report that `Package` is both an input and part of the target's conversion.
-- **Compared with the official solution:** RMSE 2.26 vs 2.23, with R² measured on held-out rows instead of training rows.
 
 ## How it works
 
@@ -35,24 +36,17 @@ flowchart LR
     H --> I["Streamlit app<br/>two tabs"]
 ```
 
-## Problem and why it matters
+The ideas behind it, in simple English: [the guide's chapter on this module](../docs/ML_JOURNEY_GUIDE.md#module-02-pumpkin-price-predictor).
+
+<details>
+<summary><b>The problem and why it matters</b></summary>
 
 Someone stocking a pumpkin patch or a farm shop wants to know what a bushel of pumpkins will cost, depending on when, where and what they buy. Price is a number, so this is a **regression** problem: we predict US$ per bushel from the sale date, variety, city and package. The app's second tab answers a smaller question from lesson 4, white or orange, with logistic regression, a classification method that the curriculum teaches with the regression lessons.
 
-## Dataset
+</details>
 
-| | |
-|---|---|
-| **Dataset** | [US pumpkin prices](https://www.kaggle.com/usda/a-year-of-pumpkin-prices) (`US-pumpkins.csv`) |
-| **Origin** | USDA Specialty Crops Terminal Markets Standard Reports (public domain) |
-| **Provided by** | Microsoft [ML-For-Beginners](https://github.com/microsoft/ML-For-Beginners/tree/main/2-Regression) (MIT License) |
-| **Size** | 1,757 raw rows × 26 columns. Price model: 415 rows × 8 columns (bushel packages only). Color model: 991 rows × 6 columns (rows with every field). |
-| **Target** | `Price`, US$ per bushel (average of the low and high price). Color model: `Color`, white (1) or orange (0). |
-| **In this repo?** | Yes. The data is public domain, so nothing needs downloading |
-
-`data/US-pumpkins.csv` is copied unchanged from `2-Regression/data/` in ML-For-Beginners. Dataset and lesson material credited to the [ML-For-Beginners](https://github.com/microsoft/ML-For-Beginners) curriculum by Microsoft.
-
-## Approach
+<details>
+<summary><b>Approach, step by step</b></summary>
 
 This module has only the **lesson track** (lessons 1–4); the India tracks start with module 03. We compare ten price models, from "date only" to "date + variety + city + package", each linear and polynomial, plus two color models.
 
@@ -64,6 +58,8 @@ This module has only the **lesson track** (lessons 1–4); the India tracks star
 3. **Models:** a simple linear regression on the date first (the lesson's baseline), then a degree-2 polynomial version. We then add Variety, City and Package step by step, ten models in all. For color, a logistic regression, compared with a class-balanced version.
 4. **Evaluate:** one 80/20 train/test split (`random_state=0`). MAE, RMSE and R² on the test rows, plus 5-fold cross-validated RMSE on the training rows, which is what we use to pick the model. The color model uses a stratified split and is scored with a classification report, a confusion matrix and ROC AUC.
 5. **Ship:** `python -m src.train` picks the price model with the lowest CV RMSE and refits both models on all their rows. It saves each one to `models/` with joblib as a bundle: the pipeline plus the app's dropdown options, the date range, the test scores and the scikit-learn version. `app.py` serves them in two tabs on Streamlit Community Cloud.
+
+</details>
 
 </details>
 
@@ -96,28 +92,32 @@ Details are in the last cell of each notebook.
 
 </details>
 
-## Key ML concepts
-
-| Concept | In one line | Learn more |
-|---|---|---|
-| Linear and polynomial regression | A straight line, or a curve with cross terms, through the data | [Guide: module 02](../docs/ML_JOURNEY_GUIDE.md#module-02-pumpkin-price-predictor) |
-| One-hot encoding and pipelines | Turn words into 0/1 columns, the same way in training and in the app | [Guide: module 02](../docs/ML_JOURNEY_GUIDE.md#module-02-pumpkin-price-predictor) |
-| Cross-validation and overfitting | Test on several splits to catch a model that learns noise | [Guide: key ideas](../docs/ML_JOURNEY_GUIDE.md#24-key-ideas) |
-| Data leakage | The model sees information it should not have | [Guide: key ideas](../docs/ML_JOURNEY_GUIDE.md#24-key-ideas) |
-| MAE, RMSE, R², precision, recall, ROC AUC | How to score numbers and yes/no answers | [Guide: metrics](../docs/ML_JOURNEY_GUIDE.md#25-metrics-cheat-sheet) |
-
-## Limitations and honest notes
+## Limitations
 
 - **Package is both a feature and part of the target's conversion.** The per-bushel price is computed from the package size (÷ 1.111 for 1 1/9 bushel, × 2 for half-bushels), and `Package` is also a model input. So part of Package's effect, and of the R² gain when it is added (0.86 → 0.93 for the linear model), comes from that conversion rather than from what buyers actually pay.
 - **The dataset is small and US-only.** There are 1,757 raw rows, of which 415 are used for price and 991 for color, all from USDA reports for US city markets in 2016–2017. The price model only saw late August to mid December. Expect weaker results for other countries, years or seasons, and for rare variety, city and package combinations.
 
-## Tech stack
+## Lessons learned
 
-| Area | Tools |
+- **Polynomial features on one-hot columns are interactions.** Squaring a 0/1 column gives the same column, so "Variety, polynomial" scored exactly like "Variety, linear". The real gain came from cross terms such as "this variety in this city".
+- **Packaging mattered as much as the date didn't.** Half-bushel cartons cost about US$ 34 per bushel against about US$ 16 for 1 1/9 bushel cartons, because they hold miniature pumpkins. The date on its own explained only 3% of the price variance.
+- **One lucky test split can mislead.** For two feature sets the polynomial model beat the linear one on the test rows but lost in 5-fold cross-validation: it was fitting noise. We now choose models by CV and report test scores separately, instead of the training-row R² the lesson prints.
+- **A mistake we fixed:** the first version of the app opened on a variety, city and package combination that never appears in the data. We now save the most common real combination with the model and start the app from it, and the app flags any unseen combination.
+
+## Data and licence
+
+| | |
 |---|---|
-| Model and data | scikit-learn, pandas, NumPy, joblib |
-| App | Streamlit, Streamlit Community Cloud |
-| Notebooks | Jupyter, Matplotlib |
+| **Dataset** | [US pumpkin prices](https://www.kaggle.com/usda/a-year-of-pumpkin-prices) (`US-pumpkins.csv`) |
+| **Origin** | USDA Specialty Crops Terminal Markets Standard Reports (public domain) |
+| **Provided by** | Microsoft [ML-For-Beginners](https://github.com/microsoft/ML-For-Beginners/tree/main/2-Regression) (MIT License) |
+| **Size** | 1,757 raw rows × 26 columns. Price model: 415 rows × 8 columns (bushel packages only). Color model: 991 rows × 6 columns (rows with every field). |
+| **Target** | `Price`, US$ per bushel (average of the low and high price). Color model: `Color`, white (1) or orange (0). |
+| **In this repo?** | Yes. The data is public domain, so nothing needs downloading |
+
+`data/US-pumpkins.csv` is copied unchanged from `2-Regression/data/` in ML-For-Beginners. Dataset and lesson material credited to the [ML-For-Beginners](https://github.com/microsoft/ML-For-Beginners) curriculum by Microsoft.
+
+The code is under the [MIT License](../LICENSE).
 
 ## Run locally
 
@@ -178,16 +178,27 @@ python 02-regression/tests/test_app.py
 └── tests/             # unit tests for src/ and models/, offline AppTest tests for app.py
 ```
 
-## What I learned
+<details>
+<summary><b>Tech stack</b></summary>
 
-- **Polynomial features on one-hot columns are interactions.** Squaring a 0/1 column gives the same column, so "Variety, polynomial" scored exactly like "Variety, linear". The real gain came from cross terms such as "this variety in this city".
-- **Packaging mattered as much as the date didn't.** Half-bushel cartons cost about US$ 34 per bushel against about US$ 16 for 1 1/9 bushel cartons, because they hold miniature pumpkins. The date on its own explained only 3% of the price variance.
-- **One lucky test split can mislead.** For two feature sets the polynomial model beat the linear one on the test rows but lost in 5-fold cross-validation: it was fitting noise. We now choose models by CV and report test scores separately, instead of the training-row R² the lesson prints.
-- **A mistake we fixed:** the first version of the app opened on a variety, city and package combination that never appears in the data. We now save the most common real combination with the model and start the app from it, and the app flags any unseen combination.
+| Area | Tools |
+|---|---|
+| Model and data | scikit-learn, pandas, NumPy, joblib |
+| App | Streamlit, Streamlit Community Cloud |
+| Notebooks | Jupyter, Matplotlib |
+
+</details>
+
+## Team
+
+| | |
+|---|---|
+| **Built by** | [Raj Patil](https://github.com/rajpatil1390) |
+| **Pair-programmed with and reviewed by** | [Bhavesh Patil](https://github.com/bhaveshvinodpatil20) |
+
+Every change went through a pull request with a review and green CI: [how we work](../CONTRIBUTING.md).
 
 ## Credits
 
 - **Curriculum, lesson structure and dataset:** [Microsoft ML-For-Beginners](https://github.com/microsoft/ML-For-Beginners) (MIT License). Data: USDA Specialty Crops Terminal Markets Standard Reports (public domain).
 - **Code:** our own; we compared it with the lesson's `/solution` afterwards.
-- **Author:** [Raj Patil](https://github.com/rajpatil1390)
-- Built with [Bhavesh Patil](https://github.com/bhaveshvinodpatil20) (pair programming)
