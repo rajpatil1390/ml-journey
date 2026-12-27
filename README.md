@@ -1,3 +1,5 @@
+<p align="center"><img src="docs/assets/hero.png" alt="ML Journey: eight machine-learning apps, from raw data to a live demo, seven of them on an Indian problem. By Raj Patil and Bhavesh Patil" width="100%"></p>
+
 # ML Journey
 
 > **8 live machine-learning apps built on Microsoft's [ML-For-Beginners](https://github.com/microsoft/ML-For-Beginners), 7 of them with an Indian twist.**
@@ -6,21 +8,18 @@
 [![Live apps: 8](https://img.shields.io/badge/Live_apps-8-2ea44f?logo=streamlit&logoColor=white)](#project-gallery)
 ![Python](https://img.shields.io/badge/Python-3.12-3776AB?logo=python&logoColor=white)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
-
-<p align="center">
-  <a href="https://review-radar-india.streamlit.app/"><img src="06-nlp/screenshot.png" height="135" alt="Review Radar: sentiment of a Hinglish product review"></a>
-  <a href="https://urja-drishti.streamlit.app/"><img src="07-timeseries/screenshot.png" height="135" alt="Urja Drishti: the lockdown's impact on India's electricity demand"></a>
-  <a href="https://dabbawala-q.streamlit.app/"><img src="08-reinforcement/screenshot.png" height="135" alt="Dabbawala Q: the learned tiffin route on a Mumbai grid"></a>
-  <a href="https://nyay-lens.streamlit.app/"><img src="09-real-world/screenshot.png" height="135" alt="Nyay Lens: approval rates per group before and after a fairness repair"></a>
-</p>
+[![Handbook: PDF, 45 pages](https://img.shields.io/badge/Handbook-PDF,_45_pages-14213D)](docs/ML_Journey_Handbook.pdf)
 
 Each project takes one topic from raw data to a live app, with a write-up of what worked, what it was compared against, and what the model cannot do.
 
-**[📘 Read the full ML Journey guide](docs/ML_JOURNEY_GUIDE.md)**: every concept we used, in simple English, with diagrams and interview questions.
-
-**[📗 Read the handbook (PDF, 48 pages)](docs/ML_Journey_Handbook.pdf)**: a 12-page tour of the projects, then the theory, formulas, results and limits of each one, with a source for every number.
+**[📗 The handbook (PDF, 45 pages)](docs/ML_Journey_Handbook.pdf)**: a 12-page tour of the projects, then the theory, formulas, results and limits of each one, with a source for every number.
+**[📘 The guide](docs/ML_JOURNEY_GUIDE.md)**: every concept we used, in simple English, with diagrams.
 
 ## Project gallery
+
+[![The eight apps: Pumpkin Price Predictor, Fasal Salah, Desi Dish Detective, Lata Sur Sangam, Review Radar, Urja Drishti, Dabbawala Q and Nyay Lens](docs/assets/gallery.png)](#projects)
+
+## Projects
 
 | Module | Project | ML type | What it does | Live app | Owner |
 |---|---|---|---|---|---|
@@ -35,12 +34,13 @@ Each project takes one topic from raw data to a live app, with a write-up of wha
 
 [Module 01](01-intro/) holds our notes on the introduction lessons and has no live app.
 
-## Meet the team
+Apps on Streamlit's free hosting sleep when nobody uses them. If one is asleep, press the button on its page and give it a minute.
 
-| | Owns | GitHub |
-|---|---|---|
-| **Raj Patil** | 02 Pumpkin Price Predictor, 04 Desi Dish Detective, 06 Review Radar, 08 Dabbawala Q | [@rajpatil1390](https://github.com/rajpatil1390) |
-| **Bhavesh Patil** | 03 Fasal Salah, 05 Lata Sur Sangam, 07 Urja Drishti, 09 Nyay Lens | [@bhaveshvinodpatil20](https://github.com/bhaveshvinodpatil20) |
+## Results at a glance
+
+![One headline number per project. 02: average error from US$ 9.44 to 1.49 per bushel. 03: 0.993 accuracy on synthetic data. 04: 0.761 macro-F1. 05: silhouette 0.225. 06: macro-F1 from 0.596 to 0.709. 07: minus 15.8% electricity demand in the lockdown. 08: from 24.3 to 19.0 minutes in heavy rain. 09: approval gap from 0.346 to 0.036](docs/assets/results.png)
+
+Each README explains how its number was measured and where it stops being true.
 
 ## Skills demonstrated
 
@@ -85,7 +85,8 @@ The full rules are in [CONTRIBUTING.md](CONTRIBUTING.md). The [engineering secti
 
 </details>
 
-## Tech stack
+<details>
+<summary><b>Tech stack</b></summary>
 
 | Area | Tools |
 |---|---|
@@ -94,6 +95,8 @@ The full rules are in [CONTRIBUTING.md](CONTRIBUTING.md). The [engineering secti
 | Visualisation | Matplotlib, Seaborn, Altair, Plotly |
 | Apps and hosting | Streamlit, Flask, Streamlit Community Cloud |
 | Quality and CI | Ruff, GitHub Actions, branch protection with required reviews |
+
+</details>
 
 ## Run locally
 
@@ -121,7 +124,8 @@ streamlit run 02-regression/app.py
 
 For notebook work and linting: `pip install -r requirements-dev.txt`, then `ruff check .`.
 
-## Repository structure
+<details>
+<summary><b>Repository structure</b></summary>
 
 ```text
 ml-journey/
@@ -131,12 +135,23 @@ ml-journey/
 │   ├── requirements.txt         #   pinned, module-only dependencies
 │   ├── README.md                #   project write-up (from the template)
 │   ├── notebooks/  data/  src/  models/  tests/
-├── docs/                        # ML_JOURNEY_GUIDE.md, the handbook (PDF and handbook/build_handbook.py), README_TEMPLATE.md
+├── docs/                        # ML_JOURNEY_GUIDE.md, the handbook (PDF and handbook/build_handbook.py), README_TEMPLATE.md, assets/
 ├── .github/                     # CI workflow, PR and issue templates
 ├── CONTRIBUTING.md              # working rules: branches, PRs, commits, modules, deploy
 ├── requirements-dev.txt         # dev tools: ruff, jupyterlab
 └── ruff.toml                    # lint config (CI uses it)
 ```
+
+</details>
+
+## Team
+
+| | Owns | GitHub |
+|---|---|---|
+| **Raj Patil** | 02 Pumpkin Price Predictor, 04 Desi Dish Detective, 06 Review Radar, 08 Dabbawala Q | [@rajpatil1390](https://github.com/rajpatil1390) |
+| **Bhavesh Patil** | 03 Fasal Salah, 05 Lata Sur Sangam, 07 Urja Drishti, 09 Nyay Lens | [@bhaveshvinodpatil20](https://github.com/bhaveshvinodpatil20) |
+
+Each module was built by its owner, pair-programmed with the partner, and reviewed in a pull request. Our second project is [ai-journey](https://github.com/bhaveshvinodpatil20/ai-journey): deep learning and Hugging Face.
 
 ## Credits
 
