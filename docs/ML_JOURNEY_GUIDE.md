@@ -13,7 +13,7 @@
   - [2.2 The ML workflow, end to end](#22-the-ml-workflow-end-to-end)
   - [2.3 The map of ML types](#23-the-map-of-ml-types)
   - [2.4 Key ideas](#24-key-ideas)
-  - [2.5 Metrics cheat sheet](#25-metrics-cheat-sheet)
+  - [2.5 Metrics at a glance](#25-metrics-at-a-glance)
 - [3. The eight projects](#3-the-eight-projects)
   - [Module 02: Pumpkin Price Predictor](#module-02-pumpkin-price-predictor)
   - [Module 03: Fasal Salah](#module-03-fasal-salah)
@@ -30,11 +30,7 @@
   - [4.4 Deployment on Streamlit Community Cloud](#44-deployment-on-streamlit-community-cloud)
   - [4.5 Data licences: commit the data, or only the model?](#45-data-licences-commit-the-data-or-only-the-model)
   - [4.6 Testing with AppTest](#46-testing-with-apptest)
-- [5. Interview cheat sheet](#5-interview-cheat-sheet)
-  - [5.1 Sixty-second pitch: Raj](#51-sixty-second-pitch-raj)
-  - [5.2 Sixty-second pitch: Bhavesh](#52-sixty-second-pitch-bhavesh)
-  - [5.3 Top 15 general ML questions](#53-top-15-general-ml-questions)
-  - [5.4 Concept to project lookup](#54-concept-to-project-lookup)
+- [5. Concept to project lookup](#5-concept-to-project-lookup)
 - [6. Glossary](#6-glossary)
 
 ---
@@ -50,7 +46,7 @@
 
 Module 02 was our first project. It has only the lesson track, with US pumpkin prices.
 
-**How to use this guide.** New to ML? Start with [section 2](#2-ml-foundations). Preparing for an interview? Read the project sections and their questions. Every number here comes from the module's README, notebooks or model card.
+**How to use this guide.** New to ML? Start with [section 2](#2-ml-foundations). Want to see how something was built? Go to the [project sections](#3-the-eight-projects). Every number here comes from the module's README, notebooks or model card.
 
 ### All eight projects
 
@@ -196,7 +192,7 @@ In module 02 we saw both. The date alone underfits (R² 0.03). The polynomial mo
 
 **Hyperparameters.** The number of whistles on a pressure cooker. You choose it before cooking; the dal does not choose it for you. Examples: *k* in K-Means (05), C in the Linear SVC (06), α, γ and ε in Q-learning (08).
 
-### 2.5 Metrics cheat sheet
+### 2.5 Metrics at a glance
 
 First, the four kinds of answers a yes/no model can give. These are the real test results of module 02's colour model, where "white" is the class we look for:
 
@@ -225,7 +221,7 @@ So precision is 23 / 26 = 0.885, and recall is 23 / 31 = 0.742.
 
 ## 3. The eight projects
 
-Every project section has the same parts: problem, concepts, how it works, what we did, results, lessons, interview questions, links.
+Every project section has the same parts: problem, concepts, how it works, what we did, results, lessons, links.
 
 ### Module 02: Pumpkin Price Predictor
 
@@ -294,29 +290,6 @@ Colour models:
 - One lucky test split can mislead. We choose models by cross-validation.
 - **Package is both an input and part of the price calculation.** So part of its effect comes from our own conversion, not from what buyers pay.
 - The data is small, US-only, from 2016–2017, and covers late August to mid December.
-
-#### Interview questions
-
-**Q1. Your R² is 0.96. How do you know it is real?**
-It comes from test rows the model never saw. The model was chosen by 5-fold cross-validation on the training rows, not by the test score. The official solution prints R² on its training rows (0.97), which is an easier exam.
-
-**Q2. Did you check for data leakage? (tricky)**
-Yes, in two places. First, the encoders sit inside the pipeline and are fitted on training rows only. Second, we found a softer problem. We compute the price per bushel from the package size: divide by 1.111 for 1 1/9 bushel cartons, multiply by 2 for half-bushels. Package is also a model input. The buyer knows the package in advance, so it is not classic leakage. But part of the R² gain when we add it (0.86 → 0.93 for the linear model) comes from our conversion. We say so in the README. The number without Package is 0.86.
-
-**Q3. The polynomial model won on the test split, but you rejected it for some feature sets. Why?**
-With date + variety + city, its test RMSE was better (3.734 against 4.033), but its CV RMSE was worse (3.946 against 3.511). One split can be lucky; five folds are harder to fool. With Package added, the polynomial model won on both, so we kept that one.
-
-**Q4. Why did polynomial features not help when variety was the only input?**
-Variety is one-hot encoded, so every value is 0 or 1. Squaring 0 or 1 changes nothing, and a pumpkin cannot be two varieties at once. There is nothing new to learn. The gain comes from cross terms, such as variety × city.
-
-**Q5. Why is RMSE larger than MAE?**
-RMSE squares the misses before averaging, so a few big misses pull it up. Ours is 2.26 against an MAE of 1.49, which tells you some predictions are clearly worse than the average one.
-
-**Q6. Is logistic regression a regression?**
-It predicts a probability, which is a number, and then a cut-off turns that into a class. We use it to classify white or orange. The name is historical.
-
-**Q7. `class_weight="balanced"` finds 97% of the white pumpkins. Why not use it?**
-Because only 64% of its "white" calls are right, and accuracy and F1 both drop. The AUC hardly moves (0.977 and 0.974), so the model is not smarter. It only moves the cut-off. If missing a white pumpkin were very costly, we would choose the balanced one.
 
 #### Links
 
@@ -392,29 +365,6 @@ flowchart LR
 - **99% says more about the dataset than about farms.** The data is synthetic: public rainfall, climate and fertiliser data, augmented. Nobody measured real fields.
 - The N, P and K values have no clear unit. Farmers cannot simply type in their Soil Health Card.
 - The model ignores season, irrigation, region and market prices. It is a learning project, not farm advice.
-
-#### Interview questions
-
-**Q1. A test accuracy of 0.993. Is that too good to be true? (tricky)**
-For real farms, yes. The test rows come from the same augmented dataset as the training rows, so the crops are neatly separated. The score says the model separates *this* dataset well. It says nothing about a new field. To know that, we would need real soil tests and real harvest results.
-
-**Q2. Your UFO model has 97% accuracy. Is it good?**
-Better than it was, but the number flatters it. Always answering "us" already gets 0.917. Canada's recall is only 0.46, so it misses about half of the Canadian sightings. That is why we also report macro F1.
-
-**Q3. Why is your UFO model better than the official one?**
-Not because of a better idea. It is still logistic regression. The newer scikit-learn solver trains all classes together, while the old one trained one class against the rest. We say that in the README instead of claiming a clever improvement.
-
-**Q4. What can go wrong between a notebook and a deployed model? (tricky)**
-Three things. The column order can differ. The label numbers can be decoded differently. And the library version can differ. The third one happened to us: the notebook silently used scikit-learn 1.9.0 from the system Python instead of 1.9.1 from our environment. The version field in our model card caught it.
-
-**Q5. Why scale the data for KNN but not for the random forest?**
-KNN measures distances, so a feature with big numbers would dominate. A tree only asks "is this value above or below a cut?", so the scale does not matter.
-
-**Q6. Which features matter most, and how do you know?**
-We shuffled each column and measured the drop in accuracy. Humidity 0.31, N 0.21, rainfall 0.17, K 0.16 and P 0.12 matter. pH (0.01) and temperature (0.005) hardly do, in this dataset.
-
-**Q7. Why show three crops and not one?**
-Many fields suit several crops, and the farmer knows things the model does not, such as prices and water. Three options with probabilities support a decision. One answer looks like an order.
 
 #### Links
 
@@ -507,29 +457,6 @@ flowchart TD
 - The lesson data has no column for 52 of the 190 Indian ingredients, including sugar, salt and jaggery.
 - Shared ingredients confuse the model. A Kerala fish curry comes out Thai 58%, Indian 31%.
 
-#### Interview questions
-
-**Q1. The dataset's licence was not open. What did you do? (tricky)**
-Its Kaggle page says "Data files © Original Authors". That gives no right to share the data. So the CSV is git-ignored and was never committed. We train on our own machine and commit only the models, the scores and the ingredient names. The notebook shows totals, never a row. An earlier version of the branch had a small dish lookup table. We removed it from the branch *and* its history, because deleting a file in a new commit still leaves it in git.
-
-**Q2. What is wrong with applying SMOTE before the train/test split? (tricky)**
-SMOTE builds new rows by mixing real neighbours. If you do it first, some training rows are mixtures of test rows. The model has partly seen the exam. With the split first, the winner changed from random forest to logistic regression. So the leak did not only inflate the scores; it would have made us ship a different model.
-
-**Q3. "Always vegetarian" gets an accuracy of 0.886. Is that good?**
-No. 226 of 255 dishes are vegetarian, so this number is free. Its macro F1 is 0.470, because it finds no non-veg dish at all. That is why we rank by macro F1.
-
-**Q4. Your model only ties with a keyword rule. Why deploy it?**
-It had the highest mean score (0.966 against 0.958), but the difference is within noise, and we say that openly. In a company I would be happy to ship the rule: it is simpler and easier to explain. The real lesson is that domain knowledge beats a small dataset. With only 29 non-veg dishes, the plain models learned signals like mustard oil instead of meat.
-
-**Q5. Why does the region model use 3 folds and not 5?**
-Central has only 3 dishes. Stratified CV needs at least one per fold, so 3 is the maximum. We repeat it 10 times to get a steadier average.
-
-**Q6. Why ONNX, and how do you know the export is correct?**
-ONNX lets the app run the model with a small runtime. The file is 21 KB. Converting is one call, but we did not trust it blindly. We compared both versions on all 2,448 recipes: 100% identical labels, and the largest probability gap was 9.3e-7.
-
-**Q7. How does the app explain a prediction?**
-For the region, it reads the logistic regression coefficients of your ingredients. For veg or non-veg, it uses the forest's feature importances. Importances have no direction, so we leave each ingredient out and see how the probability changes.
-
 #### Links
 
 [Live demo](https://desi-dish-detective.streamlit.app/) · [Folder and README](../04-classification/)
@@ -619,29 +546,6 @@ flowchart LR
 - **Release dates were a trap.** *Lag Ja Gale* (1964) is dated 2018, because the date belongs to the Spotify album.
 - The sample is small: 176 songs from a singer who recorded thousands.
 
-#### Interview questions
-
-**Q1. How did you choose k = 5? (tricky)**
-Three signals agree. The elbow: inertia falls by 77 on the way to 5, then only by 44. The silhouette: 0.225 is the highest from k = 2 to 10. And stability: with ten random seeds, the worst agreement at k = 5 is 0.94. At k = 3 and 4 it is only 0.58 and 0.64. There the groups depend on luck, so mood names would mean nothing.
-
-**Q2. A silhouette of 0.225 is low. Is your clustering bad? (tricky)**
-It is honest. Moods flow into each other, so many songs sit between two groups. For data like this, 0.2 to 0.3 is typical. The groups are useful regions of one cloud, not separate islands. If someone needs clean, separate groups, I would tell them this data does not have them.
-
-**Q3. The lesson got 0.547. So the lesson's model is better?**
-No. It did not scale the data. Popularity runs from 0 to 73, a much wider range than the other inputs, so it decided the clusters alone. One wide column gives a pretty score. After scaling, every feature counts, and the score falls to 0.223. A higher score on a worse question is not a better model.
-
-**Q4. How do you know the mood names are right?**
-We do not, in a strict sense. K-Means gives numbers, not names. We read the average features of each group and chose a name. Nothing here reads the lyrics. The app and the README say the names are our interpretation.
-
-**Q5. The dataset is CC0. Why did you remove the lyrics column?**
-Lyrics belong to their writers and music labels. A person who uploads them to Kaggle with a CC0 tag cannot give that right away. Clustering uses only audio features, so we committed the CSV without the lyrics.
-
-**Q6. Why a second clustering method?**
-To see if the groups depend on the method. They partly do: the ARI between the two is 0.256. Mostly the modern-sound group carries over. That is one more sign that the moods overlap, and we report it.
-
-**Q7. Two moods overlap on your PCA map. Is that a mistake?**
-No. The map has two axes and keeps 55% of the spread. Tempo hardly shows on it. K-Means works in all five dimensions, where the slow romantic and the lilting songs are apart. The map is only for drawing.
-
 #### Links
 
 [Live demo](https://lata-sur-sangam.streamlit.app/) · [Folder and README](../05-clustering/)
@@ -721,29 +625,6 @@ flowchart TD
 - **Neutral is the hard class.** Only 28% of 3-star reviews are recognised; 52% are called positive. Many 3-star reviews just say "good".
 - **Star labels are noisy.** Stars rate the product, not the courier. "Late delivery" on its own comes out positive. The app shows this openly as a known limitation.
 - The Hinglish list has about 30 words and phrases. Sarcasm is not understood.
-
-#### Interview questions
-
-**Q1. Why macro F1 and not accuracy? (tricky)**
-Because 78.1% of the reviews are positive. Look at two rows of our table. VADER has better accuracy than logistic regression (0.817 against 0.786). But its macro F1 is worse (0.596 against 0.670), because it almost never gets neutral right. Accuracy rewards guessing the big class. Macro F1 gives negative, neutral and positive an equal vote.
-
-**Q2. Who owns the review text, and what do you publish? (tricky)**
-The database has an open licence (ODbL 1.0), but the review texts belong to the people who wrote them. So the CSV is git-ignored, and no review from it appears in any notebook output. We publish the trained model, its scores and its vocabulary: single words and word pairs, each found in at least 5 reviews. The README carries the notice the ODbL asks for. The test reviews in the repo are our own.
-
-**Q3. The dataset has a `Review` column. Why did you not use it?**
-It looked like review text, but it is a stock title picked from the star rating. Guessing the label from the title alone is right 96.6% of the time. Training on it would give a great score and a useless model. We use the `Summary` column, which holds the real text.
-
-**Q4. How did you handle duplicate reviews in cross-validation?**
-14% of reviews with 5 or more words appear twice, usually under several product variants. If one copy is in training and one in the test, that is leakage. So copies stay in the same fold. We do not group short texts like "nice product", because thousands of people write them independently. Grouping them made the scores jump around.
-
-**Q5. Why did you keep stop words?**
-Standard lists contain "not", "but" and "very". Those words carry the opinion. In the hotel lesson, removing stop words halved one correlation with the reviewer's score (0.23 → 0.11).
-
-**Q6. Did the Hinglish layer really help, or was it luck?**
-It fixed 9 of the 35 Hinglish reviews and broke 1. We wrote the reviews before testing and did not change the word list afterwards. But 35 reviews is a small test: one review is about 3 percentage points. So the effect is clear, but its exact size is not.
-
-**Q7. Why does neutral have an F1 of only 0.332?**
-Partly the model, partly the labels. People write "good" and give 3 stars. No model can see from the word "good" alone that the stars were 3. Human sentiment labels would be the real fix.
 
 #### Links
 
@@ -838,29 +719,6 @@ The biggest drop was in Dadra & Nagar Haveli (−63.1%), where factories use mos
 - For 12 states the interval includes 0%. There we cannot separate the lockdown from normal ups and downs.
 - The history is short: just over three years before the lockdown.
 
-#### Interview questions
-
-**Q1. What was wrong with the Kaggle dataset? (tricky)**
-Its weeks are real, but in shuffled order, with new date labels written over them. The first hints: dates up to December 2020 in a file that should end in May, and weeks labelled 2019 with lockdown-level demand. For example, the week labelled 30 January to 6 February 2019 is really 29 March to 4 April 2020.
-
-**Q2. How did you prove it?**
-We compared every day with Grid-India's official daily reports, using the values of all 33 states together. 502 of 503 days match a real day exactly. Only 3 of 503 date labels are correct. So the numbers are real and the dates are wrong.
-
-**Q3. Why not just sort the weeks back into order?**
-Because we would have to guess the order from the numbers, and a February 2019 week looks much like a February 2020 week. The official reports have correct dates and more years. We keep the Kaggle file only so that anyone can repeat the check.
-
-**Q4. How can you measure something that never happened, like 2020 without a lockdown? (tricky)**
-We cannot measure it, only estimate it. We train on data up to 14 March 2020 and forecast 25 March to 30 June. The model knows the trend, the yearly cycle and the weekday. The gap between forecast and reality is the estimated impact: −15.8%, with a 90% interval from −19.3% to −8.3%. I always give the interval with the number.
-
-**Q5. Why should anyone trust that estimate?**
-We tested the method first on 24 windows in 2019, when nothing special happened. It should have found no effect. It over-forecast by about 2.4%. We used those misses to correct the result and to build the interval. A second, simpler method (last year × growth) gives a bigger drop, −19.5%, just outside the interval. But both methods rank the states in a similar way (correlation 0.84).
-
-**Q6. SARIMA beats the naive forecast by only 0.05 points. Why use it?**
-For All India it is nearly a tie, and we say so. But SARIMA is best in 16 of 34 states, and it gives prediction intervals. Those held 95% of the actual days. A planner needs the range, not just one number.
-
-**Q7. Why can you not use a normal random train/test split here?**
-A random split would put tomorrow into training and today into the test. The model would know the future. That is leakage. We always test on a period after the training period.
-
 #### Links
 
 [Live demo](https://urja-drishti.streamlit.app/) · [Folder and README](../07-timeseries/)
@@ -943,29 +801,6 @@ The update rule, in words: *new value = old value + α × (what I just learned �
 - Nobody told the agent how heavy the rain is. It felt the slips on average, and changed the route by itself.
 - It is a toy grid with hand-made rewards. Real traffic changes by the minute.
 - The Q-table is for this exact map. Move one jam and it must be trained again.
-
-#### Interview questions
-
-**Q1. Shortest path and fastest path: what is the difference here? (tricky)**
-BFS counts moves. The main road has the fewest moves (9), so BFS takes it, straight through three jams, and needs 36.0 minutes. The pothole lane has 15 moves but takes 15.0 minutes when it is dry. More moves, less time. If you give BFS the jams, it is as good as Q-learning at p = 0 and p = 0.1. In heavy rain it loses by 5.3 minutes, because it still knows nothing about the potholes.
-
-**Q2. Could you solve this without reinforcement learning?**
-Yes, if you know all the rules. Value iteration does, and gives the same answer. Q-learning is for the case where the slip chance is unknown and you can only try. We used value iteration as the answer key.
-
-**Q3. Do you get the same result with every random seed? (tricky)**
-No. At p = 0.1 with 2,000 trips, 9 of 10 seeds find the best route. The lane (18.2 minutes) and the sea-face road (19 minutes) are close, so a few unlucky slips can tip the choice. CartPole shows it more strongly: the same code scored 183.3, 500.0 and 500.0 with three seeds. Seed 0 missed the threshold of 195. If we had reported only seed 1, we would have claimed "solved". In RL, always report several seeds.
-
-**Q4. Why did CartPole seed 0 fail?**
-Our bins look at the pole's angle and angular velocity, and ignore the cart's position. The pole stays up, but the cart drifts off the track. Longer training did not fix it: 1,000 and 2,000 episodes gave 112 and 134. The state was missing information, so more practice could not help.
-
-**Q5. Why does the state include "had chai or not"?**
-The chai tapri gives a bonus on the first visit. Without that one bit, the bonus would look repeatable, and the agent would learn to walk in circles around the tapri. This is called reward hacking.
-
-**Q6. What do α, γ and ε do? What happens with bad values?**
-α is how much one trip changes the table. With 0.01 he learned nothing in time (0% on time). γ is how much later minutes count. With 0.5 he is short-sighted (27.2 minutes, 80% on time). ε is the chance of a random move. We start at 1 and go down to 0.05.
-
-**Q7. Why did ε = 0.05 from the start still work?**
-The table starts at 0, and every real move costs at least −1. So an untried move always looks better than a tried one, and he tries it. This is called optimistic initialisation.
 
 #### Links
 
@@ -1051,29 +886,6 @@ flowchart TD
 - **The cut-off is a fairness decision.** Moving it from 0.50 to 0.70 opens a 35-point gap between areas.
 - **The label is a past decision, not the truth.** We cannot see who would have repaid.
 - The data is small: 614 rows, 112 of them women. Its origin and licence are unknown.
-
-#### Interview questions
-
-**Q1. You removed the gender column. Why was the model still unfair? (tricky)**
-Another column gave gender away. 61% of men have a co-applicant with an income, but only 32% of women, and the model rewards it. That is a proxy. The gender gap at 0.70 went from 0.10 to 0.11, so nothing improved. When we merged both incomes into one household income, it fell to 0.03.
-
-**Q2. Does fairness cost accuracy? (tricky)**
-Here, not much. At the strict cut-off, accuracy moved between −2 and +3 points. At 0.50 the repair cost 0 to 2 points. But somebody still pays. After the area repair, rural approvals rose from 0.51 to 0.70, and semiurban approvals fell from 0.86 to 0.73. The average looks fine; the groups feel it.
-
-**Q3. Can a model satisfy both demographic parity and equalized odds?**
-Not in general, when the groups' past approval rates differ. We saw it. For property area at 0.50, the DP goal shrank the DP gap (0.038 → 0.010) but widened the EO gap (0.105 → 0.150). The EO goal did the opposite. Choosing between them is a decision for people, not for code.
-
-**Q4. Why did you audit at 0.70 and not only at 0.50?**
-At 0.70 model A approves 69% of applicants, the same share as the lender did. At 0.50 it approves 85%. A bad loan also usually costs a bank more than a missed customer. And 0.50 hides the gaps, because the credit record decides nearly everything there. But 0.70 is our choice, so we always show both, and the app has a slider.
-
-**Q5. Is it legal to use different cut-offs for women and men?**
-That is a question for law and policy, not for code. Two people with the same score could get different answers because of their group. A real lender must check this with its compliance team and the applicable rules, for example RBI guidelines. We use it only to measure what a repair would cost. The app never judges an applicant with it.
-
-**Q6. If no model beats a one-line rule, what is the point?**
-The point is the audit. Accuracy said "80%, fine". Only the numbers per group showed who was left out. The rule is also a useful warning: on this data, a complex model is not needed.
-
-**Q7. How did you treat a missing credit history?**
-As its own category, "Unknown". Filling it with "good" invents a clean record. Filling it with "bad" punishes people for an empty file. The data agrees: 74% of the unknowns were approved, against 80% with a good record and 8% with a bad one.
 
 #### Links
 
@@ -1228,49 +1040,7 @@ assert at.subheader[0].value == "The sea-face road"
 
 ---
 
-## 5. Interview cheat sheet
-
-### 5.1 Sixty-second pitch: Raj
-
-> Hi, I'm Raj. With my partner Bhavesh, I built ML Journey: eight live machine learning apps in one GitHub repo. We follow Microsoft's ML-For-Beginners and add an Indian project to almost every topic.
->
-> I built four of them: a price predictor, a dish classifier that understands Hindi ingredient names, a sentiment app for English and Hinglish reviews, and a dabbawala who learns his route with reinforcement learning.
->
-> My favourite lesson came from the dish classifier. The tutorial balanced the data before splitting it. That leaked test information into training. When I fixed the order, the scores dropped and a different model won. Since then, I check for leakage before I trust a score.
->
-> Every app went through a pull request, automatic checks and a review. Every README lists what the model cannot do. I'd be happy to open any of the apps and show you.
-
-### 5.2 Sixty-second pitch: Bhavesh
-
-> Hi, I'm Bhavesh. With my partner Raj, I built ML Journey: eight live machine learning apps in one GitHub repo, most of them about an Indian problem.
->
-> I built four of them: a crop recommender in English and Hindi, a mood map of Lata Mangeshkar's songs, an electricity forecast for Indian states, and a fairness audit of a home-loan model.
->
-> My favourite story is the electricity project. I started with a popular public dataset, and some weeks looked strange. I compared it with the official grid reports. The numbers were real, but only 3 of 503 dates were correct. I changed the source, and then estimated that the lockdown cut demand by about 16 percent, with an honest range around it.
->
-> That is how I like to work: check the data first, compare with a simple baseline, and say clearly what the model cannot know. I also review and merge our pull requests.
-
-### 5.3 Top 15 general ML questions
-
-| # | Question | Short answer | Our example |
-|---|---|---|---|
-| 1 | What is the difference between supervised and unsupervised learning? | Supervised learns from examples with answers. Unsupervised finds groups without answers. | 03 has crop labels; 05 has no mood labels |
-| 2 | Regression or classification? | Number or category. | 02 does both: price (number) and colour (category) |
-| 3 | What is overfitting, and how do you spot it? | The model learns noise. It looks good on one set and worse on new data. Cross-validation shows it. | 02: the polynomial model with the middle feature sets |
-| 4 | Why cross-validation? | One split can be lucky. Several splits give an average and a spread. | 02, 03, 04, 06 and 09 choose or score models with it |
-| 5 | What is data leakage? | The model sees information it will not have in real life. | 04: SMOTE before the split; 06: the title column |
-| 6 | When is accuracy a bad metric? | When one class is much bigger. | 04: "always vegetarian" gets 0.886 |
-| 7 | Precision or recall? | Precision when false alarms are costly, recall when misses are costly. | 02: class weights raise recall to 97% and lower precision to 64% |
-| 8 | What is macro F1? | The plain average of each class's F1. Small classes count as much as big ones. | 06: chosen because neutral is only 8.3% of reviews |
-| 9 | Why do you need a baseline? | Without one, a score means nothing. | 07: naive forecasts; 09: the one-line credit rule |
-| 10 | How do you choose k in K-Means? | Use several signals: elbow, silhouette and stability. | 05: all three point to k = 5 |
-| 11 | When do you need scaling? | When the model uses distances or margins, such as KNN, K-Means or SVM. Trees do not need it. | 05: without scaling, one wide column decided the clusters |
-| 12 | Random forest or logistic regression? | Try both. Forests catch complex patterns; logistic regression is easier to explain and often enough. | 03: the forest wins; 04 and 09: logistic regression is as good or better |
-| 13 | How do you validate a time series model? | Train on the past, test on the future. Never shuffle. | 07: trained on 2017–2019, tested on early 2020 |
-| 14 | What are exploration and exploitation? | Trying something new, or using what you know. You need both. | 08: ε goes from 1 to 0.05 |
-| 15 | How do you check a model for bias? | Compare its results per group, look for proxies, and ask who pays for a repair. | 09: the whole project |
-
-### 5.4 Concept to project lookup
+## 5. Concept to project lookup
 
 | Concept | Where to find it |
 |---|---|

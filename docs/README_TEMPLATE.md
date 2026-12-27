@@ -2,22 +2,13 @@
   MODULE README TEMPLATE
   ======================
   Every project README (modules 02 to 09) follows this file (see CONTRIBUTING.md). Keep the section order.
+  Replace every {{TOKEN}}. Results must be real numbers from the notebook. Put long details in <details> blocks,
+  so that the page stays easy to scan. Delete this comment when the README is final.
 
-  1. Replace every {{TOKEN}}:
-       {{TITLE}}          project name, e.g. "Pumpkin Price Predictor"
-       {{PITCH}}          one line: the problem, the solution, the India angle
-       {{MODULE_NUM}}     two-digit module number, e.g. 02
-       {{MODULE_DIR}}     folder name, e.g. 02-regression
-       {{TOPIC}}          curriculum topic, e.g. Regression
-       {{LIVE_DEMO_URL}}  https://<subdomain>.streamlit.app/
-       {{LESSON_URL}}     link to the matching ML-For-Beginners lesson folder
-       {{GUIDE_ANCHOR}}   the module's heading in docs/ML_JOURNEY_GUIDE.md, e.g. module-02-pumpkin-price-predictor
-       {{AUTHOR}}         [Name](https://github.com/<username>), the module's owner
-       {{PARTNER}}        [Name](https://github.com/<username>)
-  2. Fill every section marked _TODO_. Results must be real numbers from the notebook.
-  3. Add a badge for each main library. Put long details in <details> blocks, so the page stays easy to scan.
-  4. At most one emoji per heading.
-  5. Delete these comments when the README is final.
+  {{TITLE}} project name · {{PITCH}} one line: the problem, the solution, the India angle · {{MODULE_NUM}} e.g. 02 ·
+  {{MODULE_DIR}} e.g. 02-regression · {{TOPIC}} e.g. Regression · {{LIVE_DEMO_URL}} https://<subdomain>.streamlit.app/ ·
+  {{LESSON_URL}} the lesson folder in ML-For-Beginners · {{GUIDE_ANCHOR}} the module's heading in docs/ML_JOURNEY_GUIDE.md ·
+  {{AUTHOR}} and {{PARTNER}} [Name](https://github.com/<username>)
 -->
 
 # {{TITLE}}
@@ -39,60 +30,45 @@
 
 ## Highlights
 
-- _TODO: 3–4 bullets with the strongest results and decisions_
+- **{{HIGHLIGHT_1}}** the strongest honest number, and what it was measured on
+- **{{HIGHLIGHT_2}}** a decision that made the result trustworthy
+- **{{HIGHLIGHT_3}}** something surprising in the data or the comparison
 
 ## How it works
 
-_TODO: a Mermaid flowchart from the data to the app_
+{{MERMAID_DIAGRAM}} from the data to the app, then the problem and the approach in `<details>`.
 
-## Problem and why it matters
-
-_TODO: 2–3 sentences._
-
-## Dataset
-
-| | |
-|---|---|
-| **Dataset** | _TODO: name, linked to its original source_ |
-| **Origin** | _TODO: who collected it, and its licence_ |
-| **Provided by** | Microsoft [ML-For-Beginners]({{LESSON_URL}}) (MIT License) |
-| **Size** | _TODO: rows × columns after cleaning_ |
-| **Target** | _TODO: the column we predict, or "none (unsupervised)"_ |
-| **In this repo?** | _TODO: yes, or download only (with the steps below)_ |
-
-## Approach
-
-| | Lesson track | India track |
-|---|---|---|
-| **What** | _TODO_ | _TODO_ |
-| **Models compared** | _TODO_ | _TODO_ |
-| **In the app** | _TODO_ | _TODO_ |
+The ideas behind it, in simple English: [the guide's chapter on this module](../docs/ML_JOURNEY_GUIDE.md#{{GUIDE_ANCHOR}}).
 
 ## Results
 
 | Model | Metric | Score | Notes |
 |---|---|---|---|
-| _Baseline_ | _TODO_ | _TODO_ | _TODO_ |
-| _Final model_ | _TODO_ | _TODO_ | _TODO_ |
+| _Baseline_ | | | |
+| _Final model_ | | | |
 
-**In plain English:** _TODO: what the numbers mean, and how they compare with the ML-For-Beginners `/solution`._
+**In plain English:** {{MEANING}}, and how it compares with the ML-For-Beginners `/solution`.
 
-## Key ML concepts
+## Limitations
 
-| Concept | In one line | Learn more |
-|---|---|---|
-| _TODO_ | _TODO_ | [Guide: module {{MODULE_NUM}}](../docs/ML_JOURNEY_GUIDE.md#{{GUIDE_ANCHOR}}) |
+- {{LIMITATION}}: what the model cannot do, and what the data cannot show
 
-## Limitations and honest notes
+## Lessons learned
 
-- _TODO: what the model cannot do, and what the data cannot show_
+- {{LESSON}}: a surprise in the data, or a mistake and how it was fixed
 
-## Tech stack
+## Data and licence
 
-| Area | Tools |
+| | |
 |---|---|
-| Model and data | _TODO_ |
-| App | Streamlit, Streamlit Community Cloud |
+| **Dataset** | {{DATASET}}, linked to its original source |
+| **Origin** | who collected it, and its licence |
+| **Provided by** | Microsoft [ML-For-Beginners]({{LESSON_URL}}) (MIT License) |
+| **Size** | rows × columns after cleaning |
+| **Target** | the column we predict, or "none (unsupervised)" |
+| **In this repo?** | yes, or download only (with the steps below) |
+
+The code is under the [MIT License](../LICENSE).
 
 ## Run locally
 
@@ -141,16 +117,15 @@ python {{MODULE_DIR}}/tests/test_app.py
 └── tests/             # AppTest tests for app.py, unit tests for src/
 ```
 
-## What I learned
+## Team
 
-- _TODO: a concept that finally clicked_
-- _TODO: something that surprised us in the data_
-- _TODO: a mistake, and how it was fixed_
+| | |
+|---|---|
+| **Built by** | {{AUTHOR}} |
+| **Pair-programmed with and reviewed by** | {{PARTNER}} |
 
 ## Credits
 
 - **Curriculum and lesson structure:** [Microsoft ML-For-Beginners](https://github.com/microsoft/ML-For-Beginners) (MIT License).
-- **Dataset:** _TODO: author, link and licence_
+- **Dataset:** {{DATASET_AUTHOR}}, link and licence
 - **Code:** our own; we compared it with the lesson's `/solution` afterwards.
-- **Author:** {{AUTHOR}}
-- Built with {{PARTNER}} (pair programming)

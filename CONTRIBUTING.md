@@ -11,7 +11,7 @@ ML-For-Beginners curriculum in 10 days. Every module becomes a deployed mini-pro
 Module owners: Raj owns 02, 04, 06, 08. Bhavesh owns 03, 05, 07, 09. Module 01 (intro) is
 shared by both. The partner who did not write a change reviews it.
 
-These rules are not optional and apply to everyone working in this repo, people and AI assistants alike.
+These rules are not optional and apply to everyone working in this repo.
 If a task conflicts with them, stop and ask before going ahead.
 
 ## 1. Git and branches
@@ -29,7 +29,7 @@ If a task conflicts with them, stop and ask before going ahead.
 
 - **Every change goes through a pull request** into `main`, using `.github/pull_request_template.md`.
 - The **partner reviews**: Raj reviews Bhavesh's PRs and the other way round. Request the partner as reviewer.
-- **Never self-merge.** The author never merges their own PR, and an AI assistant never merges any PR.
+- **Never self-merge.** The author never merges their own PR.
   After approval, the reviewer merges with **Rebase and merge**, never squash, so each
   conventional commit lands on `main` as it is.
 - Link the module's issue in the PR body (`Closes #<n>`).
@@ -110,7 +110,7 @@ Every module folder (`01-intro` … `09-real-world`) has exactly this shape:
 ## 7. Documentation
 
 - **Every module README follows `docs/README_TEMPLATE.md`**: same sections, same order, all
-  `{{TOKENS}}` and _TODO_ markers replaced, real numbers in the Results table.
+  `{{TOKENS}}` replaced, real numbers in the results table.
 - When a module is deployed, update its row in the root `README.md` project gallery (live app link).
 
 ## 8. Useful commands
@@ -122,19 +122,4 @@ pip install -r 02-regression/requirements.txt             # one module's runtime
 streamlit run 02-regression/app.py                        # run an app from the repo root
 ruff check .                                              # lint everything (notebooks too)
 python -c "import ast; ast.parse(open('02-regression/app.py', encoding='utf-8').read())"   # the CI syntax check
-```
-
-## 9. End of every task: SUMMARY REPORT
-
-Finish every task by printing a report in this format:
-
-```text
-SUMMARY REPORT
-- Branch:          <branch name>
-- Files created:   <paths>
-- Files changed:   <paths>
-- Commands run:    <commands that changed state or verified work>
-- Test/run results: <ruff, app smoke run, notebook execution: pass/fail, with numbers>
-- PR:              <link, or "not opened" and why>
-- Failed / unsure: <anything that failed, was skipped, or you were unsure about; "none" only if truly none>
 ```
