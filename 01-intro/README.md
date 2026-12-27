@@ -15,7 +15,7 @@
 
 ## Keep reading
 
-- [ML foundations](../docs/ML_JOURNEY_GUIDE.md#2-ml-foundations): types of ML, key ideas and a metrics cheat sheet, with everyday Indian examples
+- [ML foundations](../docs/ML_JOURNEY_GUIDE.md#2-ml-foundations): types of ML, key ideas and a metrics overview, with everyday Indian examples
 - [Glossary](../docs/ML_JOURNEY_GUIDE.md#6-glossary): every technical term in one line
 
 ## Credits
