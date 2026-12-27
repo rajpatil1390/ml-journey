@@ -23,7 +23,6 @@ _Screenshot of the deployed app: the Fairness audit tab, by property area at the
 - **The cut-off is a fairness decision:** moving it from 0.50 to 0.70 turns a 15-point gap in past decisions (semiurban vs rural) into 35 points.
 - **Deleting the gender column did not help:** co-applicant income gives gender away. Merging two income columns cut the gender gap to 0.03.
 - **Repairs measured, not just claimed:** at the strict cut-off the gaps shrink a lot, accuracy moves between −2 and +3 points, and we show who pays.
-- **Privacy first:** the data has no licence, so we publish only trained models and group averages, never an applicant.
 
 ## How it works
 
@@ -40,35 +39,17 @@ flowchart TD
     PUB --> APP["Streamlit app"]
 ```
 
-## Problem and why it matters
+The ideas behind it, in simple English: [the guide's chapter on this module](../docs/ML_JOURNEY_GUIDE.md#module-09-nyay-lens).
+
+<details>
+<summary><b>The problem and why it matters</b></summary>
 
 A bank wants a model that says yes or no to home loans. It learns from past decisions, so if the past was unfair to some people, the model can repeat that, and hide it behind a good accuracy score. It is a **real-world ML** problem because a wrong answer here is not a bad number but a family without a home.
 
-## Dataset
-
-| | |
-|---|---|
-| **Dataset** | [Loan Prediction Problem Dataset](https://www.kaggle.com/datasets/altruistdelhite04/loan-prediction-problem-dataset) on Kaggle, uploaded by altruistdelhite04 |
-| **Origin** | Practice data for a home-loan approval exercise. Who collected it, when, and whether the rows are real people is not documented. **Licence: unknown** |
-| **Provided by** | Kaggle. The lessons come from Microsoft [ML-For-Beginners](https://github.com/microsoft/ML-For-Beginners/tree/main/9-Real-World) (MIT License) and have no dataset |
-| **Size** | 614 rows × 13 columns. Missing: Credit_History 50, Self_Employed 32, LoanAmount 22, Dependents 15, Loan_Amount_Term 14, Gender 13, Married 3 |
-| **Target** | `Loan_Status`: did the lender approve the loan? 422 yes (69%), 192 no |
-| **In this repo?** | **No, download only.** Only trained models and group averages are committed |
-
-**The data is not in this repo.** Without a licence we may not share it, so `data/` is git-ignored. We publish only the trained models (weights, no rows) and group averages. No notebook output, picture or file shows a single applicant.
-
-<details>
-<summary><b>Download the data to run the notebooks</b></summary>
-
-1. Sign in to Kaggle and open the [dataset page](https://www.kaggle.com/datasets/altruistdelhite04/loan-prediction-problem-dataset).
-2. Click **Download** and unzip the file. (Downloading from the table preview can leave out columns; you need all 13.)
-3. Put `train_u6lujuX_CVtuZ9i.csv` in `09-real-world/data/`. The test file has no `Loan_Status` and is not used.
-
 </details>
 
-The app and the tests do not need it.
-
-## Approach
+<details>
+<summary><b>Approach, step by step</b></summary>
 
 | | Lesson track | India track |
 |---|---|---|
@@ -112,6 +93,8 @@ The words we use:
 `ThresholdOptimizer` closes a gap by giving each group its own cut-off. Two people with the same score can then get different answers only because one is a woman and the other a man, or because one lives in a village. That makes the group results more equal and treats the individuals differently.
 
 Whether a lender may do that is a question of law and policy, not of code. Group-specific thresholds can raise legal and policy questions; any real lender would need to review this with its compliance team and the applicable regulations (for India, e.g. RBI guidelines). `ExponentiatedGradient` sets no cut-offs per group, but our version still has the sensitive columns as inputs, so the same question applies. We use both to **measure** what a repair would cost; the app never uses them to judge an applicant.
+
+</details>
 
 ## Results
 
@@ -161,6 +144,9 @@ Strict cut-off (0.70). Before: model A, one cut-off for everybody. After: `Thres
 
 Somebody pays for the repair: semiurban applicants are approved less often than before.
 
+<details>
+<summary><b>More results: The trade-off, The Responsible AI dashboard</b></summary>
+
 ### The trade-off: accuracy against fairness
 
 <details>
@@ -199,17 +185,9 @@ Model A on a 30% test set (185 people), in `notebooks/02_rai_dashboard.ipynb`. T
 
 More views: [group metrics by property area](images/rai_model_overview.png) and [feature importance](images/rai_feature_importance.png). The dashboard's counterfactual view draws one dot per applicant, so we publish only its summary: the credit record was changed in 94% of the flipped decisions, every other column in fewer than 30%.
 
-## Key ML concepts
+</details>
 
-| Concept | In one line | Learn more |
-|---|---|---|
-| Demographic parity and equalized odds | Two definitions of fair that can conflict | [Guide: module 09](../docs/ML_JOURNEY_GUIDE.md#module-09-nyay-lens) |
-| Proxies | A column that gives a deleted one away | [Guide: module 09](../docs/ML_JOURNEY_GUIDE.md#module-09-nyay-lens) |
-| Mitigation | Repair a gap with group cut-offs or by retraining | [Guide: module 09](../docs/ML_JOURNEY_GUIDE.md#module-09-nyay-lens) |
-| Baselines | A one-line rule that no model beats on accuracy | [Guide: key ideas](../docs/ML_JOURNEY_GUIDE.md#24-key-ideas) |
-| ROC AUC | How well the model ranks, without a cut-off | [Guide: metrics](../docs/ML_JOURNEY_GUIDE.md#25-metrics-cheat-sheet) |
-
-## Limitations and honest notes
+## Limitations
 
 - **Small data.** 614 rows, 112 of them women. The intervals are wide: the gender gap at 0.70 could be anywhere from about 0 to 0.19.
 - **Unknown origin and licence.** We do not know who collected the rows, when, or whether they describe real people in India. The amounts have no stated currency; we read them as rupees. Nothing here says anything about a real Indian bank.
@@ -220,14 +198,39 @@ More views: [group metrics by property area](images/rai_model_overview.png) and 
 - **The repairs use the group itself.** Different cut-offs for women and men [may be illegal](#group-specific-cut-offs-a-legal-and-policy-question), and `ThresholdOptimizer` also decides some cases near the cut-off by a coin toss.
 - **Counterfactuals describe the model, not a bank.** "Add a co-applicant income of ₹750" moves our model; it promises nothing in real life.
 
-## Tech stack
+## Lessons learned
 
-| Area | Tools |
+- **Accuracy can hide everything.** 80.5% looked fine, and a one-line rule does as well. Only the numbers per group showed who was paying.
+- **Deleting a column does not delete the information.** Without the gender column the gender gap stayed, because co-applicant income carries it. Merging two columns did more than removing three.
+- **The cut-off is a fairness decision.** Moving it from 0.50 to 0.70 looks like a technical setting and opens a 35-point gap.
+- **Fairness is a choice, not a score.** Two reasonable definitions pulled in opposite directions on the same data.
+- **Check the file first.** The first download was the test file without labels, the second one lacked three columns. `load_raw()` now checks that every column is there.
+
+## Data and licence
+
+| | |
 |---|---|
-| Model and data | scikit-learn, pandas, NumPy, joblib |
-| Fairness | Fairlearn, Microsoft's Responsible AI dashboard (notebook 02) |
-| App | Streamlit, Altair, Streamlit Community Cloud |
-| Notebooks | Jupyter, Matplotlib |
+| **Dataset** | [Loan Prediction Problem Dataset](https://www.kaggle.com/datasets/altruistdelhite04/loan-prediction-problem-dataset) on Kaggle, uploaded by altruistdelhite04 |
+| **Origin** | Practice data for a home-loan approval exercise. Who collected it, when, and whether the rows are real people is not documented. **Licence: unknown** |
+| **Provided by** | Kaggle. The lessons come from Microsoft [ML-For-Beginners](https://github.com/microsoft/ML-For-Beginners/tree/main/9-Real-World) (MIT License) and have no dataset |
+| **Size** | 614 rows × 13 columns. Missing: Credit_History 50, Self_Employed 32, LoanAmount 22, Dependents 15, Loan_Amount_Term 14, Gender 13, Married 3 |
+| **Target** | `Loan_Status`: did the lender approve the loan? 422 yes (69%), 192 no |
+| **In this repo?** | **No, download only.** Only trained models and group averages are committed |
+
+**The data is not in this repo.** Without a licence we may not share it, so `data/` is git-ignored. We publish only the trained models (weights, no rows) and group averages. No notebook output, picture or file shows a single applicant.
+
+<details>
+<summary><b>Download the data to run the notebooks</b></summary>
+
+1. Sign in to Kaggle and open the [dataset page](https://www.kaggle.com/datasets/altruistdelhite04/loan-prediction-problem-dataset).
+2. Click **Download** and unzip the file. (Downloading from the table preview can leave out columns; you need all 13.)
+3. Put `train_u6lujuX_CVtuZ9i.csv` in `09-real-world/data/`. The test file has no `Loan_Status` and is not used.
+
+</details>
+
+The app and the tests do not need it.
+
+The code is under the [MIT License](../LICENSE).
 
 ## Run locally
 
@@ -255,7 +258,7 @@ pip install -r 09-real-world/requirements.txt
 streamlit run 09-real-world/app.py
 ```
 
-**Retrain:** download the data (see [Dataset](#dataset)), run `pip install -r requirements-dev.txt`, and run `notebooks/01_nyay_lens.ipynb` top to bottom (about 4 minutes). It rewrites `09-real-world/models/`.
+**Retrain:** download the data (see [Dataset](#data-and-licence)), run `pip install -r requirements-dev.txt`, and run `notebooks/01_nyay_lens.ipynb` top to bottom (about 4 minutes). It rewrites `09-real-world/models/`.
 
 <details>
 <summary><b>Notebook 02: the Responsible AI dashboard (Python 3.11)</b></summary>
@@ -300,13 +303,26 @@ python 09-real-world/tests/test_app.py
 └── tests/                     # unit tests for src/ and models/, offline AppTest tests for app.py
 ```
 
-## What I learned
+<details>
+<summary><b>Tech stack</b></summary>
 
-- **Accuracy can hide everything.** 80.5% looked fine, and a one-line rule does as well. Only the numbers per group showed who was paying.
-- **Deleting a column does not delete the information.** Without the gender column the gender gap stayed, because co-applicant income carries it. Merging two columns did more than removing three.
-- **The cut-off is a fairness decision.** Moving it from 0.50 to 0.70 looks like a technical setting and opens a 35-point gap.
-- **Fairness is a choice, not a score.** Two reasonable definitions pulled in opposite directions on the same data.
-- **Check the file first.** The first download was the test file without labels, the second one lacked three columns. `load_raw()` now checks that every column is there.
+| Area | Tools |
+|---|---|
+| Model and data | scikit-learn, pandas, NumPy, joblib |
+| Fairness | Fairlearn, Microsoft's Responsible AI dashboard (notebook 02) |
+| App | Streamlit, Altair, Streamlit Community Cloud |
+| Notebooks | Jupyter, Matplotlib |
+
+</details>
+
+## Team
+
+| | |
+|---|---|
+| **Built by** | [Bhavesh Patil](https://github.com/bhaveshvinodpatil20) |
+| **Pair-programmed with and reviewed by** | [Raj Patil](https://github.com/rajpatil1390) |
+
+Every change went through a pull request with a review and green CI: [how we work](../CONTRIBUTING.md).
 
 ## Credits
 
@@ -314,5 +330,3 @@ python 09-real-world/tests/test_app.py
 - **Dataset:** [Loan Prediction Problem Dataset](https://www.kaggle.com/datasets/altruistdelhite04/loan-prediction-problem-dataset) on Kaggle, uploaded by altruistdelhite04 (licence unknown, not redistributed here).
 - **Tools:** [Fairlearn](https://fairlearn.org) and the [Responsible AI Toolbox](https://github.com/microsoft/responsible-ai-toolbox) (both MIT).
 - **Notes and code:** our own.
-- **Author:** [Bhavesh Patil](https://github.com/bhaveshvinodpatil20)
-- Built with [Raj Patil](https://github.com/rajpatil1390) (pair programming)

@@ -23,7 +23,6 @@ _Screenshot of the Streamlit app running locally._
 - **Strong on held-out rows:** the random forest reaches 0.993 test accuracy and macro F1, with 3 of 440 held-out fields wrong.
 - **Honest about why:** the dataset is synthetic, so the score says how well the model separates *this* dataset, not how it would do on new farms.
 - **One model, two web apps:** the same saved model runs in Flask (as in the lesson) and in Streamlit (deployed).
-- **A version bug caught by the model card:** the first training run silently used scikit-learn 1.9.0 instead of 1.9.1.
 
 ## How it works
 
@@ -40,33 +39,17 @@ flowchart LR
     ST --> O["Top 3 crops<br/>English + Hindi"]
 ```
 
-## Problem and why it matters
+The ideas behind it, in simple English: [the guide's chapter on this module](../docs/ML_JOURNEY_GUIDE.md#module-03-fasal-salah).
+
+<details>
+<summary><b>The problem and why it matters</b></summary>
 
 Choosing a crop that suits the soil and climate is one of the biggest decisions an Indian farmer makes each season, and soil test values are increasingly available through Soil Health Cards. Given the soil test and the season's temperature, humidity and rainfall, which crop should the farmer sow? This is a **multi-class classification** problem (22 crops), and the module's real topic is the **web app** around it: saving a trained model and serving it to users through a form.
 
-## Dataset
-
-| | India track | Lesson track |
-|---|---|---|
-| **Dataset** | [Crop Recommendation Dataset](https://www.kaggle.com/datasets/atharvaingle/crop-recommendation-dataset/data) (`data/Crop_recommendation.csv`, committed) | UFO sightings ([`ufos.csv`](https://github.com/microsoft/ML-For-Beginners/blob/main/3-Web-App/1-Web-App/data/ufos.csv), 80,332 reports; not committed, see below) |
-| **Origin** | Atharva Ingle on Kaggle, built by augmenting public Indian rainfall, climate and fertiliser data; [Apache License 2.0](https://www.apache.org/licenses/LICENSE-2.0) | [NUFORC](https://nuforc.org), the National UFO Reporting Center |
-| **Provided by** | Kaggle (downloaded, unchanged) | Microsoft [ML-For-Beginners](https://github.com/microsoft/ML-For-Beginners/tree/main/3-Web-App/1-Web-App) (MIT License) |
-| **Size** | 2,200 rows × 8 columns; no missing values or duplicates; 22 crops × 100 rows each | 25,863 rows × 4 columns after cleaning (sightings of 1–60 seconds with a country) |
-| **Target** | `label`, one of 22 crops (rice, maize, chickpea, … coffee) | `Country`, one of 5 (au, ca, de, gb, us) |
-| **In this repo?** | Yes, unchanged | No. The notebook loads it from the source (see below) |
-
-Inputs of the India track: `N`, `P`, `K` (ratios of nitrogen, phosphorus and potassium content in the soil, as the dataset states; no unit given), `temperature` (°C), `humidity` (relative, %), `ph` (soil pH) and `rainfall` (mm).
-
-**Credit and license:** the crop dataset is the [Crop Recommendation Dataset](https://www.kaggle.com/datasets/atharvaingle/crop-recommendation-dataset/data) by Atharva Ingle, published on Kaggle under the [Apache License 2.0](https://www.apache.org/licenses/LICENSE-2.0). That license allows redistribution with attribution and a copy of or link to the license, so the unchanged CSV is committed in `data/`.
-
-<details>
-<summary><b>Where the UFO data comes from</b></summary>
-
-**Where the UFO data comes from:** `ufos.csv` (14 MB) is not committed; `data/ufos.csv` is git-ignored (`03-web-app/.gitignore`). `notebooks/01_ufo_lesson.ipynb` reads it from the read-only ML-For-Beginners clone next to this repo (`../ML-For-Beginners/3-Web-App/1-Web-App/data/ufos.csv`, seen from the repo root) when that exists. Otherwise it downloads the same file from [GitHub](https://raw.githubusercontent.com/microsoft/ML-For-Beginners/main/3-Web-App/1-Web-App/data/ufos.csv), so the notebook also runs without the clone, given an internet connection. Dataset and lesson material credited to the [ML-For-Beginners](https://github.com/microsoft/ML-For-Beginners) curriculum by Microsoft.
-
 </details>
 
-## Approach
+<details>
+<summary><b>Approach, step by step</b></summary>
 
 | | Lesson track | India track |
 |---|---|---|
@@ -94,6 +77,8 @@ Inputs of the India track: `N`, `P`, `K` (ratios of nitrogen, phosphorus and pot
 
 </details>
 
+</details>
+
 ## Results
 
 ### India track: crop recommender
@@ -109,6 +94,9 @@ Inputs of the India track: `N`, `P`, `K` (ratios of nitrogen, phosphorus and pot
 
 **In plain English:** the forest's three test mistakes are between crops that grow in similar conditions: rice taken for jute (both need heavy rain and warmth), lentil for moth bean, and one black gram field for maize. Permutation importance (accuracy drop when a feature is shuffled) ranks humidity (0.31), N (0.21), rainfall (0.17), K (0.16) and P (0.12) far above pH (0.01) and temperature (0.005). The lesson has no crop solution to compare with; the comparison below is for the lesson track.
 
+<details>
+<summary><b>More results: Lesson track</b></summary>
+
 ### Lesson track: UFO country
 
 Compared with the lesson's `/solution` on the same cleaning and split.
@@ -123,30 +111,44 @@ Compared with the lesson's `/solution` on the same cleaning and split.
 
 Other differences: we keep the fitted `LabelEncoder` and decode with `inverse_transform` instead of a hard-coded country list, predict from a DataFrame with the training column names, close the pickle file with `with`, and read the form fields by name in our Flask app instead of by their order.
 
-## Key ML concepts
+</details>
 
-| Concept | In one line | Learn more |
-|---|---|---|
-| Random forest, KNN | Many trees vote, or copy the most similar fields | [Guide: module 03](../docs/ML_JOURNEY_GUIDE.md#module-03-fasal-salah) |
-| Permutation importance | Shuffle a column and see how much the score drops | [Guide: module 03](../docs/ML_JOURNEY_GUIDE.md#module-03-fasal-salah) |
-| Cross-validation and scaling | Compare models fairly; put features on the same footing | [Guide: key ideas](../docs/ML_JOURNEY_GUIDE.md#24-key-ideas) |
-| Accuracy and macro F1 | When accuracy is fair, and when it flatters | [Guide: metrics](../docs/ML_JOURNEY_GUIDE.md#25-metrics-cheat-sheet) |
-| Deployment | From a saved model to a live app | [Guide: deployment](../docs/ML_JOURNEY_GUIDE.md#44-deployment-on-streamlit-community-cloud) |
-
-## Limitations and honest notes
+## Limitations
 
 - **Small dataset.** 2,200 rows, 100 per crop, is little for 22 classes and 7 inputs. The scores come from rows drawn from the same source, so they say how well the model separates *this* dataset, not how it would do on new farms.
 - **Synthetic, not real-field data.** The dataset was built by augmenting public rainfall, climate and fertiliser data for India, not by measuring real fields and recording what grew well. Real fields are messier: soil tests vary, seasons overlap, and many fields suit several crops. That is why the probabilities here are so confident (often 98–100%) and the test accuracy is near perfect.
 - **Unclear units.** N, P and K are only described as "ratios" in the soil; they do not match Soil Health Card values in kg/ha, and the rainfall period is not stated. Users cannot simply type in their own soil report.
 - **Missing context.** The model ignores season (kharif, rabi, zaid), irrigation, region, market prices and what neighbours grow. It is a learning project, not agronomic advice: farmers should check with their Soil Health Card and local Krishi Vigyan Kendra.
 
-## Tech stack
+## Lessons learned
 
-| Area | Tools |
-|---|---|
-| Model and data | scikit-learn, pandas, NumPy, joblib, pickle |
-| Apps | Streamlit (deployed on Streamlit Community Cloud), Flask (local) |
-| Notebooks | Jupyter, Matplotlib |
+- **The hand-over is the hard part.** A web app only works if it builds the input row exactly as the model was trained: same columns, same order, same label encoding. Saving the `LabelEncoder` and keeping the input definitions in `src/crops.py` lets the notebook, Flask and Streamlit all agree.
+- **High accuracy can hide problems.** The UFO model's 97% sounds great until you see that always answering "us" already gets 92% and Canada is missed half the time. On the crop data, 99% says more about a tidy, augmented dataset than about real farms.
+- **A pickle must load in the same scikit-learn version.** The first training run silently used the system Python (scikit-learn 1.9.0) instead of the project's virtual environment (1.9.1), because the Jupyter kernel started a bare `python`. The model card's version field caught it; re-running with the environment active fixed it.
+
+## Data and licence
+
+| | India track | Lesson track |
+|---|---|---|
+| **Dataset** | [Crop Recommendation Dataset](https://www.kaggle.com/datasets/atharvaingle/crop-recommendation-dataset/data) (`data/Crop_recommendation.csv`, committed) | UFO sightings ([`ufos.csv`](https://github.com/microsoft/ML-For-Beginners/blob/main/3-Web-App/1-Web-App/data/ufos.csv), 80,332 reports; not committed, see below) |
+| **Origin** | Atharva Ingle on Kaggle, built by augmenting public Indian rainfall, climate and fertiliser data; [Apache License 2.0](https://www.apache.org/licenses/LICENSE-2.0) | [NUFORC](https://nuforc.org), the National UFO Reporting Center |
+| **Provided by** | Kaggle (downloaded, unchanged) | Microsoft [ML-For-Beginners](https://github.com/microsoft/ML-For-Beginners/tree/main/3-Web-App/1-Web-App) (MIT License) |
+| **Size** | 2,200 rows × 8 columns; no missing values or duplicates; 22 crops × 100 rows each | 25,863 rows × 4 columns after cleaning (sightings of 1–60 seconds with a country) |
+| **Target** | `label`, one of 22 crops (rice, maize, chickpea, … coffee) | `Country`, one of 5 (au, ca, de, gb, us) |
+| **In this repo?** | Yes, unchanged | No. The notebook loads it from the source (see below) |
+
+Inputs of the India track: `N`, `P`, `K` (ratios of nitrogen, phosphorus and potassium content in the soil, as the dataset states; no unit given), `temperature` (°C), `humidity` (relative, %), `ph` (soil pH) and `rainfall` (mm).
+
+**Credit and license:** the crop dataset is the [Crop Recommendation Dataset](https://www.kaggle.com/datasets/atharvaingle/crop-recommendation-dataset/data) by Atharva Ingle, published on Kaggle under the [Apache License 2.0](https://www.apache.org/licenses/LICENSE-2.0). That license allows redistribution with attribution and a copy of or link to the license, so the unchanged CSV is committed in `data/`.
+
+<details>
+<summary><b>Where the UFO data comes from</b></summary>
+
+**Where the UFO data comes from:** `ufos.csv` (14 MB) is not committed; `data/ufos.csv` is git-ignored (`03-web-app/.gitignore`). `notebooks/01_ufo_lesson.ipynb` reads it from the read-only ML-For-Beginners clone next to this repo (`../ML-For-Beginners/3-Web-App/1-Web-App/data/ufos.csv`, seen from the repo root) when that exists. Otherwise it downloads the same file from [GitHub](https://raw.githubusercontent.com/microsoft/ML-For-Beginners/main/3-Web-App/1-Web-App/data/ufos.csv), so the notebook also runs without the clone, given an internet connection. Dataset and lesson material credited to the [ML-For-Beginners](https://github.com/microsoft/ML-For-Beginners) curriculum by Microsoft.
+
+</details>
+
+The code is under the [MIT License](../LICENSE).
 
 ## Run locally
 
@@ -181,7 +183,7 @@ pip install -r 03-web-app/flask_app/requirements.txt
 python 03-web-app/flask_app/app.py      # then open http://127.0.0.1:5000
 ```
 
-**Retrain:** also run `pip install -r requirements-dev.txt`, then run the notebook in `03-web-app/notebooks/` top to bottom with the virtual environment active. It writes the model to `03-web-app/models/`. The lesson notebook needs either the `../ML-For-Beginners` clone or an internet connection for `ufos.csv` (see [Dataset](#dataset)).
+**Retrain:** also run `pip install -r requirements-dev.txt`, then run the notebook in `03-web-app/notebooks/` top to bottom with the virtual environment active. It writes the model to `03-web-app/models/`. The lesson notebook needs either the `../ML-For-Beginners` clone or an internet connection for `ufos.csv` (see [Dataset](#data-and-licence)).
 
 ### Tests
 
@@ -207,16 +209,28 @@ python 03-web-app/tests/test_flask_app.py
 └── tests/             # AppTest tests for app.py, Flask test-client tests for flask_app/
 ```
 
-## What I learned
+<details>
+<summary><b>Tech stack</b></summary>
 
-- **The hand-over is the hard part.** A web app only works if it builds the input row exactly as the model was trained: same columns, same order, same label encoding. Saving the `LabelEncoder` and keeping the input definitions in `src/crops.py` lets the notebook, Flask and Streamlit all agree.
-- **High accuracy can hide problems.** The UFO model's 97% sounds great until you see that always answering "us" already gets 92% and Canada is missed half the time. On the crop data, 99% says more about a tidy, augmented dataset than about real farms.
-- **A pickle must load in the same scikit-learn version.** The first training run silently used the system Python (scikit-learn 1.9.0) instead of the project's virtual environment (1.9.1), because the Jupyter kernel started a bare `python`. The model card's version field caught it; re-running with the environment active fixed it.
+| Area | Tools |
+|---|---|
+| Model and data | scikit-learn, pandas, NumPy, joblib, pickle |
+| Apps | Streamlit (deployed on Streamlit Community Cloud), Flask (local) |
+| Notebooks | Jupyter, Matplotlib |
+
+</details>
+
+## Team
+
+| | |
+|---|---|
+| **Built by** | [Bhavesh Patil](https://github.com/bhaveshvinodpatil20) |
+| **Pair-programmed with and reviewed by** | [Raj Patil](https://github.com/rajpatil1390) |
+
+Every change went through a pull request with a review and green CI: [how we work](../CONTRIBUTING.md).
 
 ## Credits
 
 - **Curriculum, lesson structure and UFO dataset:** [Microsoft ML-For-Beginners](https://github.com/microsoft/ML-For-Beginners) (MIT License). UFO sightings originally from [NUFORC](https://nuforc.org).
 - **Crop dataset:** [Crop Recommendation Dataset](https://www.kaggle.com/datasets/atharvaingle/crop-recommendation-dataset/data) by Atharva Ingle (Apache License 2.0).
 - **Code:** our own; we compared it with the lesson's `/solution` afterwards.
-- **Author:** [Bhavesh Patil](https://github.com/bhaveshvinodpatil20)
-- Built with [Raj Patil](https://github.com/rajpatil1390) (pair programming)
