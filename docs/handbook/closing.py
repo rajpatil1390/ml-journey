@@ -1,4 +1,4 @@
-"""The last pages: engineering, revision, sources and the live links."""
+"""The last pages: engineering, sources and the live links."""
 
 from components import MODULES, Flow, columns, figure, note, owner_line, page, plain, table, title
 from kit import PROJECTS, REPO, qr, short_url
@@ -27,7 +27,7 @@ def engineering_1():
         figure("Figure 10.1", flow.svg("The automatic checks on a pull request"), "The checks on GitHub Actions. A change to the docs skips the module checks."),
         plain("What the app check does", "It installs only the packages of that module, starts the app without a browser, and fails if the app raises an error. A missing package shows up here, not in front of a user."),
         plain("Three deployment rules", "<b>Load the model with a path relative to the app file.</b> The cloud starts from the repo root. <b>Train with the same scikit-learn version that the app installs.</b> Otherwise the saved model may not load. <b>Pin every package.</b> The app should still start next month."),
-        note("Interview angle", "<b>“What can go wrong between a notebook and a deployed model?”</b> The column order can differ, the labels can be decoded differently, and the library version can differ. The third one happened to us in chapter 3. The version in our model card caught it."),
+        note("The bug behind the version rule", "In module 03, the first training run silently used an older scikit-learn from the system Python and not the one from our environment. The version field in the model card caught it."),
     ]  # fmt: skip
     return page("engineering-1", "nav", "Chapter 10: Engineering", "Checks and deployment", blocks, f"{GUIDE}, section 4, and .github/workflows/ci.yml")
 
@@ -55,78 +55,6 @@ def engineering_2():
         ),
     ]  # fmt: skip
     return page("engineering-2", "nav", "Chapter 10: Engineering", "Licences and tests", blocks, f"{GUIDE}, sections 4.5 and 4.6")
-
-
-def revision_1():
-    lines = {
-        "02": ("Add inputs one by one, and choose by cross-validation.", "1.49", "US$ average miss"),
-        "03": ("A high score on synthetic data says little about farms.", "0.993", "test accuracy"),
-        "04": ("Split first, then balance. The order changed the winner.", "0.761", "macro-F1"),
-        "05": ("Pick k with several signals. A low score can be honest.", "0.225", "silhouette"),
-        "06": ("Macro-F1 gives the small class an equal vote.", "0.709", "macro-F1"),
-        "07": ("Check the dates first. Give the interval with the number.", "−15.8%", "demand, estimated"),
-        "08": ("The agent maximises the reward you wrote.", "19.0", "minutes in the rain"),
-        "09": ("Deleting a column does not delete the information.", "0.036", "approval gap, repaired"),
-    }
-    rows = [
-        (
-            f'<b class="t-{PROJECTS[m][1]}" style="color:var(--c)" data-n="label">{int(m)}</b>',
-            f"<b>{PROJECTS[m][0]}</b><br>{idea}",
-            f"<b>{value}</b><br>{unit}",
-        )
-        for m, (idea, value, unit) in lines.items()
-    ]
-    habits = (
-        "<b>Baseline first.</b> Without one, a score means nothing. <b>Look for leaks</b> before you trust a good score. "
-        "<b>Read the licence</b> and the dates of a dataset. <b>Show the spread:</b> folds, seeds or an interval. "
-        "<b>Say what the model cannot do.</b>"
-    )
-    blocks = [
-        title("Every chapter in one line", "Read this page the evening before an interview."),
-        f'<div class="recap">{table("Table R1", "One idea and one number per project.", ("", "Project and idea", "Number"), rows)}</div>',
-        note("Five habits worth keeping", habits),
-    ]
-    return page("revision-1", "nav", "Revision", "Summaries", blocks, f"{GUIDE} and 09-real-world/README.md")
-
-
-QUESTIONS = [
-    ("Supervised or unsupervised learning?", "Supervised learns from examples with answers (crops, chapter 3). Unsupervised finds groups without them (songs, chapter 5)."),
-    ("Regression or classification?", "A number or a category. Chapter 2 does both: a price and a colour."),
-    ("What is overfitting?", "The model learns noise. It looks good in training and worse on new data. Cross-validation shows it."),
-    ("Why cross-validation?", "One split can be lucky. Several splits give an average and a spread."),
-    ("What is data leakage?", "The model sees information it will not have in real life, such as SMOTE before the split (chapter 4)."),
-    ("When is accuracy a bad metric?", "When one class is much bigger. In chapter 4, “always vegetarian” gets 0.886 and learns nothing."),
-    ("Precision or recall?", "Precision when false alarms are costly, recall when misses are. In chapter 2, class weights raise recall to 97% and lower precision to 64%."),
-    ("What is macro-F1?", "The plain average of each class’s F1. Small classes count as much as big ones."),
-    ("Why do you need a baseline?", "Without one, a score means nothing. In chapter 9, no model beats a one-line credit rule on accuracy."),
-    ("How do you choose k in K-Means?", "Use several signals: elbow, silhouette and stability. In chapter 5, all three favour k = 5."),
-    ("When do you need scaling?", "When the model uses distances or margins, such as KNN, K-Means or SVM. Trees do not need it."),
-    ("Random forest or logistic regression?", "Try both. Forests catch complex patterns. Logistic regression is easier to explain, and often enough (chapters 4 and 9)."),
-    ("How do you validate a time series model?", "Train on the past, test on the future, and never shuffle. Chapter 7 trains on 2017 to 2019 and tests on early 2020."),
-    ("Exploration or exploitation?", "Trying something new, or using what you know. You need both. In chapter 8, the share of random moves falls from 1 to 0.05."),
-    ("How do you check a model for bias?", "Compare its results per group, look for proxies, and ask who pays for a repair (chapter 9)."),
-]  # fmt: skip
-
-
-def questions(key, first, last, heading, extra=()):
-    rows = [
-        f'<div class="qa"><span class="k" data-n="label">{i}</span><p><b>{q}</b><br>{a}</p></div>'
-        for i, (q, a) in enumerate(QUESTIONS, 1)
-        if first <= i <= last
-    ]
-    return page(key, "nav", "Revision", f"Questions {first} to {last}", [title(heading, size=50), *rows, *extra], f"{GUIDE}, section 5.3")
-
-
-def revision_2():
-    return questions("revision-2", 1, 8, "Top 15 interview questions")
-
-
-def revision_3():
-    tip = note(
-        "How to use an answer",
-        "Give the short answer first. Then add one sentence from a project you know well, with its number and its limit.",
-    )
-    return questions("revision-3", 9, 15, "Top 15 questions, continued", (tip,))
 
 
 SOURCES = [  # pages, number, file, where in the file
@@ -180,9 +108,6 @@ def back():
 PAGES = {
     "engineering-1": engineering_1,
     "engineering-2": engineering_2,
-    "revision-1": revision_1,
-    "revision-2": revision_2,
-    "revision-3": revision_3,
     "sources": sources,
     "back": back,
 }

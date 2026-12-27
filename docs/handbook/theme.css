@@ -103,7 +103,7 @@ tr.best td { font-weight: 700; }
 .apps b { font-size: 24px; }
 
 /* ---- Contents, questions ---- */
-.toc a { display: grid; grid-template-columns: 44px 1fr auto; gap: 14px; padding: 14px 0; border-top: 1px solid var(--hair); }
+.toc a { display: grid; grid-template-columns: 44px 1fr auto; gap: 14px; padding: 17px 0; border-top: 1px solid var(--hair); }
 .toc .k { font-weight: 700; color: var(--c); }
 .toc .p { font-variant-numeric: tabular-nums; font-weight: 600; }
 .qa { display: grid; grid-template-columns: 44px 1fr; gap: 12px; border-top: 1.5px solid var(--rule); padding-top: 12px; }

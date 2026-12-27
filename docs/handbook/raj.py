@@ -136,7 +136,7 @@ def results_02():
             "500px 1fr", rule=True,
         ),
         plain("Limitations", "We compute the price per bushel from the package size, and package is also an input. So part of its gain (R² 0.86 → 0.93) comes from our own conversion. The data is small, US-only, and covers late August to mid December."),
-        note("Interview angle", "<b>“Your R² is 0.96. How do you know it is real?”</b> It comes from rows the model never saw, and we chose the model by cross-validation on the training rows, not by the test score. The official solution prints R² on its training rows, which is an easier exam."),
+        note("Why the score can be trusted", "We chose the model by cross-validation on the training rows, not by its test score. The official solution prints R² on its training rows, which is an easier exam."),
     ]  # fmt: skip
     return chapter("02", "results", blocks, "02-regression/README.md, Results and Limitations")
 
@@ -236,9 +236,9 @@ def results_04():
             plain("How to read it", "Indian is the easiest cuisine to spot. The veg model only ties with a rule that looks for meat, fish or egg. Region is hard: it is wrong almost half the time."),
             plain("Limitations", "Only 29 dishes are non-veg, and Central India has 3 dishes. The lesson data has no column for sugar, salt or jaggery."),
         ),
-        note("Interview angle", "<b>“Your veg model ties with a one-line rule. Why deploy it?”</b> It had the highest mean, but the 0.008 gap is within noise, and the app says so. In a company I would ship the rule: it is simpler and easier to explain."),
+        note("A tie, and the app says so", "The veg model had the highest mean, but its lead of 0.008 over the rule is within noise. The rule is simpler and easier to explain, so the app shows both facts to the user."),
     ]  # fmt: skip
-    return chapter("04", "results", blocks, "04-classification/README.md, Results and Dataset")
+    return chapter("04", "results", blocks, "04-classification/README.md, Results and Data")
 
 
 # ---- Chapter 6: Review Radar ----
@@ -320,7 +320,7 @@ def project_06():
         note("The column we did not use", "One column looked like review text, but it was a stock title picked from the star rating. It gives away the label 96.6% of the time. It would give a great score and a useless model."),
         live_line("06"),
     ]  # fmt: skip
-    return chapter("06", "project", blocks, "06-nlp/README.md, Dataset and Approach")
+    return chapter("06", "project", blocks, "06-nlp/README.md, Data and Approach")
 
 
 def results_06():
@@ -344,7 +344,7 @@ def results_06():
             plain("Side test, not the headline", "Does the Hinglish layer help? On our own 35 Hinglish and Hindi reviews, yes, and it helps the word lists just as much. But 35 is a small test: one review is about 3 points."),
             "520px 1fr", rule=True,
         ),
-        note("Interview angle", "<b>“Why macro-F1 and not accuracy?”</b> Because 78.1% of the reviews are positive. VADER beats logistic regression on accuracy (0.817 against 0.786) but loses on macro-F1 (0.596 against 0.670), because it almost never gets neutral right."),
+        note("Why macro-F1 and not accuracy", "78.1% of the reviews are positive. VADER beats logistic regression on accuracy (0.817 against 0.786) but loses on macro-F1 (0.596 against 0.670), because it almost never gets neutral right."),
     ]  # fmt: skip
     return chapter("06", "results", blocks, "06-nlp/README.md, Results")
 
@@ -403,7 +403,7 @@ def project_08():
         note("The answer key", "Value iteration knows all the rules and computes the best possible route. The agent never sees it. We use it only to check what the agent learned."),
         live_line("08"),
     ]  # fmt: skip
-    return chapter("08", "project", blocks, "08-reinforcement/README.md, Dataset and Approach")
+    return chapter("08", "project", blocks, "08-reinforcement/README.md, Data and Approach")
 
 
 def results_08():
@@ -425,7 +425,7 @@ def results_08():
         ),
         table("Table 8.3", "Share of 10 random seeds that find the best route.", ("Training trips", *head), seeds, numeric=(1, 2, 3)),
         plain("The reward we wrote, not the goal we meant", "At p = 0.15 the agent still takes the pothole lane (19.5 minutes), although the sea face is faster (19.0). The chai bonus is worth more to it than half a minute."),
-        note("Interview angle", "<b>“Could you solve this without reinforcement learning?”</b> Yes, if you know all the rules: value iteration gives the same routes. Q-learning is for the case where the slip chance is unknown and you can only try."),
+        note("When learning is worth it", "With all the rules known, value iteration gives the same routes. Q-learning is for the case where the slip chance is unknown and the agent can only try."),
     ]  # fmt: skip
     return chapter("08", "results", blocks, "08-reinforcement/README.md, Results and Limitations")
 

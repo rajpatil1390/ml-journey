@@ -144,11 +144,7 @@ def steps():
         title("From a question to a live app", "Training the model is only one of eight steps. Many of our surprises came from the other seven."),
         figure("Figure 1.3", flow.svg("The eight steps of an ML project"), "The eight steps. If the evaluation is not good enough, go back to the features."),
         table("Table 1.2", "Where each step mattered most for us.", ("Step", "Module", "What happened"), rows),
-        note(
-            "Interview angle",
-            "<b>“Walk me through an ML project.”</b> Use these eight steps, and give one real problem you met at two of them. "
-            "Problems and fixes are more convincing than a list of tools.",
-        ),
+        note("One rule across all eight steps", "Every function that touches the data is written once, in one shared file, and imported by the notebook and by the app. So training and the live app cannot drift apart."),
     ]
     return foundation(3, "The workflow", blocks, f"{GUIDE}, section 2.2")
 

@@ -24,9 +24,6 @@ PLAN = [
     *(f"{m}-{part}" for m in MODULES for part in ("concept", "project", "results")),
     "engineering-1",
     "engineering-2",
-    "revision-1",
-    "revision-2",
-    "revision-3",
     "sources",
     "back",
 ]

@@ -319,19 +319,18 @@ def contents():
         name, colour, *_ = PROJECTS[m]
         rows += entry(colour, int(m), f"<b>{name}:</b> {IDEAS[m]}", f"{m}-concept", f"{m}-results")
     rows += entry("nav", "10", "<b>Engineering:</b> checks, deployment, tests, licences", "engineering-1", "engineering-2")
-    rows += entry("nav", "", "<b>Revision:</b> summaries and 15 interview questions", "revision-1", "revision-3")
     rows += entry("nav", "", "<b>Sources and numbers</b>", "sources") + entry("nav", "", "<b>All live links</b>", "back")
     blocks = [
         title(
             "Read on for the deep dive",
-            "Part B explains how each project works and what its results really say. It is written for students "
-            "who are learning ML or preparing for interviews.",
+            "Part B explains how each project works and what its results really say. It is written for readers "
+            "who want to see the method behind each app.",
         ),
         f'<div class="toc" data-n="label">{rows}</div>',
         note(
             "Every project chapter has three pages",
             "First the <b>concept</b>, with a figure and a formula. Then the <b>project</b>: its pipeline, its data and the "
-            "licence. Last the <b>results</b>, with limitations and one interview question.",
+            "licence. Last the <b>results</b>, with limitations.",
         ),
     ]
     return page("contents", "nav", "Part A: Overview", "Contents of Part B", blocks, "the chapters themselves")
